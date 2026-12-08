@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprende Disfrutando</title>
+  <!-- Favicon SVG inline con destello morado/índigo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%239333ea'/%3E%3Cstop offset='100%25' stop-color='%23c026d3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12l4.5 15.5L52 32l-15.5 4.5L32 52l-4.5-15.5L12 32l15.5-4.5z' fill='%23ffffff'/%3E%3Ccircle cx='47' cy='17' r='3.5' fill='%23f5d0fe'/%3E%3C/svg%3E" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Lora (editorial cálida) e Inter (lectura cristalina) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            ink: '#1E293B',
+            warmcard: '#FFFFFF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Escalado fluido de fuente para accesibilidad (A / A+ / A++) */
+    html {
+      font-size: 16px;
+      transition: font-size 0.2s ease;
+    }
+    html.font-large {
+      font-size: 18.5px;
+    }
+    html.font-xlarge {
+      font-size: 21px;
+    }
+
+    /* Animaciones suaves para transiciones de capítulos y tarjetas */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-chapter {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    /* Ocultar barra de scroll horizontal en pestañas manteniendo desplazamiento táctil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-paper text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-purple-200 selection:text-slate-900 transition-colors duration-300">
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) PARA COPIADO Y AVISOS (Sin usar alert()) -->
+  <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+  <!-- BOTÓN FLOTANTE PARA SUBIR ARRIBA AL HACER SCROLL -->
+  <button
+    id="btn-scroll-top"
+    onclick="scrollToTop()"
+    aria-label="Subir al inicio de la página"
+    title="Subir arriba"
+    class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-xl border border-purple-300/40 flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+    <span>Subir</span>
+  </button>
+
+  <!-- BARRA SUPERIOR STICKY: IDENTIDAD, CAMALEÓN Y ACCESIBILIDAD -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/95 backdrop-blur-md border-b border-purple-100 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo / Título -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-base sm:text-lg leading-tight block text-slate-900 dark:text-white">Guía y Ayuda de IA</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 block">Fundamentos atemporales · Sin tecnicismos</span>
+        </div>
+      </div>
+
+      <!-- Controles de Lectura: Tamaño de letra + Protege vista -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-purple-50 dark:bg-slate-800 p-1 rounded-xl border border-purple-200/70 dark:border-slate-700" role="group" aria-label="Tamaño de letra">
+          <button onclick="setFontSize('normal')" id="btn-font-normal" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" title="Letra normal">A</button>
+          <button onclick="setFontSize('large')" id="btn-font-large" class="px-2.5 py-1.5 rounded-lg text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra grande">A+</button>
+          <button onclick="setFontSize('xlarge')" id="btn-font-xlarge" class="px-2.5 py-1.5 rounded-lg text-base font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra muy grande">A++</button>
+        </div>
+
+        <button onclick="toggleDarkMode()" id="btn-eye-care" class="px-3 py-2 rounded-xl bg-purple-100 dark:bg-purple-900/60 border border-purple-200 dark:border-purple-700 text-purple-900 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-800/70 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold shadow-sm" title="Activar o desactivar modo descanso visual" aria-label="Protege vista">
+          <span id="eye-care-icon">👁️</span>
+          <span id="eye-care-label">Protege vista</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SELECTOR CAMALEÓNICO DE PERFIL -->
+    <div class="bg-purple-50/60 dark:bg-slate-900/95 border-t border-purple-100 dark:border-slate-800 px-4 py-2">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-purple-800/80 dark:text-purple-300 flex items-center gap-1.5 shrink-0">
+          <span>🦎</span> Modo Camaleón (adapta ejemplos):
+        </span>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="persona-selector">
+          <button onclick="setPersona('leisure', true)" data-persona="leisure" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm">
+            🌿 Tiempo Libre y Disfrute
+          </button>
+          <button onclick="setPersona('curious', true)" data-persona="curious" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
+            🚀 Mentes Curiosas
+          </button>
+          <button onclick="setPersona('home', true)" data-persona="home" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
+            🏡 Vida Práctica y Hogar
+          </button>
+          <button onclick="setPersona('creative', true)" data-persona="creative" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
+            🎨 Taller Creativo
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-10 space-y-8">
+
+    <!-- SECCIÓN 0: INTRODUCCIÓN EFECTO WOOOW -->
+    <section id="hero-intro" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50 via-purple-50/80 to-fuchsia-50/50 dark:from-slate-900 dark:via-purple-950/30 dark:to-slate-900 border border-purple-200/80 dark:border-purple-500/30 p-6 sm:p-10 shadow-sm transition-all duration-300">
+      <div class="flex flex-col lg:flex-row gap-8 items-start justify-between">
+        <div class="space-y-4 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-semibold">
+              <span>✨ Bienvenida a la revolución más amable de la historia</span>
+            </div>
+            <button onclick="switchChapter(6)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 text-xs font-bold hover:bg-purple-100 dark:hover:bg-slate-700 transition">
+              <span id="hero-persona-badge">🌿 Perfil: Tiempo Libre y Disfrute</span>
+              <span>· Ir a sus ejemplos →</span>
+            </button>
+          </div>
+
+          <h1 id="hero-title" class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+            Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)
+          </h1>
+
+          <div id="hero-body" class="space-y-3 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+            <p>
+              Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.
+            </p>
+            <p>
+              Piensa en <strong>Gemini</strong> (o ChatGPT) no como un programa informático frío, sino como <strong>un compañero de tertulia incansable</strong>: alguien que se ha leído todas las bibliotecas del mundo, que sabe cocinar, planificar viajes, traducir cartas difíciles del banco, contar historias y charlar contigo a las tres de la tarde o a las dos de la madrugada. Nunca tiene prisa, nunca se cansa si le pides que te repita algo tres veces y nunca te juzga.
+            </p>
+          </div>
+
+          <!-- Regla de oro para practicar -->
+          <div class="mt-4 p-4 rounded-2xl bg-white/85 dark:bg-slate-950/70 border border-purple-200/80 dark:border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl shrink-0">🪟</span>
+              <div class="text-sm">
+                <strong class="text-slate-900 dark:text-white block">El secreto para aprender sin agobios: "Las Dos Ventanas"</strong>
+                <span class="text-slate-600 dark:text-slate-400">Ten esta guía abierta en un lado y <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-purple-700 dark:text-purple-400 hover:text-purple-600">gemini.google.com</a> en otro (o cambia de app en el móvil). Pulsa <strong>"Copiar"</strong> en cualquier ejemplo y pégalo allí.</span>
+              </div>
+            </div>
+            <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm transition shadow-sm">
+              <span>Abrir Gemini</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN POR CAPÍTULOS (TABS CLAROS Y ORDENADOS) -->
+    <nav aria-label="Capítulos de la guía" class="space-y-2">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Elige un capítulo para explorar a tu ritmo</span>
+        <span id="chapter-counter" class="text-xs font-bold text-purple-700 dark:text-purple-400">Página 1 de 7</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="chapter-nav">
+        <button onclick="switchChapter(1)" data-chapter="1" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md">
+          <span class="text-lg">🛸</span>
+          <span class="text-xs font-bold leading-snug">1. Ciencia Ficción y Niveles</span>
+        </button>
+        <button onclick="switchChapter(2)" data-chapter="2" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400">
+          <span class="text-lg">🧠</span>
+          <span class="text-xs font-bold leading-snug">2. Cómo Funciona y Datos</span>
+        </button>
+        <button onclick="switchChapter(3)" data-chapter="3" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400">
+          <span class="text-lg">⚙️</span>
+          <span class="text-xs font-bold leading-snug">3. Procesos, Agentes y Voz</span>
+        </button>
+        <button onclick="switchChapter(4)" data-chapter="4" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400">
+          <span class="text-lg">👓</span>
+          <span class="text-xs font-bold leading-snug">4. Gafas, Gadgets y Robots</span>
+        </button>
+        <button onclick="switchChapter(5)" data-chapter="5" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400">
+          <span class="text-lg">🔋</span>
+          <span class="text-xs font-bold leading-snug">5. Límites, Consumo y Precio</span>
+        </button>
+        <button onclick="switchChapter(6)" data-chapter="6" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400">
+          <span class="text-lg">🪄</span>
+          <span class="text-xs font-bold leading-snug">6. Taller Práctico Gemini</span>
+        </button>
+        <button onclick="switchChapter(7)" data-chapter="7" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400 col-span-2 sm:col-span-1">
+          <span class="text-lg">🔭</span>
+          <span class="text-xs font-bold leading-snug">7. Evolución, Cine y Futuro</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- CAPÍTULO 1: DE LA CIENCIA FICCIÓN A TU BOLSILLO + NIVELES DE IA       -->
+    <!-- ===================================================================== -->
+    <article id="chapter-1" class="chapter-panel animate-chapter space-y-8">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 1 · Perder el miedo</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">¡Pero si esto ya lo habíamos visto en la tele!</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            La Inteligencia Artificial parece algo recién aterrizado de otro planeta, pero en realidad <strong>llevas décadas imaginándola</strong>. Lo que antes eran dibujos animados o películas de cine hoy cabe en la palma de tu mano. Mira estas similitudes:
+          </p>
+        </div>
+
+        <!-- Tarjetas de Cultura Pop y Nostalgia -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🚀</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">Años 60</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Los Supersónicos (The Jetsons)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <strong>En la serie:</strong> Hablaban por pantallas de televisión, tenían a <em>Robotina</em> limpiando la casa y relojes que respondían preguntas.
+            </p>
+            <p class="text-sm text-emerald-700 dark:text-emerald-400 font-medium pt-1 border-t border-stone-200 dark:border-slate-700">
+              <strong>Hoy en tu casa:</strong> Videollamadas por WhatsApp, robots aspiradores inteligentes y Gemini respondiendo en tu móvil o reloj.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🤖</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">1977</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Star Wars (C-3PO y R2-D2)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <strong>En la película:</strong> Un droide educado y algo charlatán que dominaba millones de idiomas y costumbres, ayudando a entender cualquier mensaje.
+            </p>
+            <p class="text-sm text-emerald-700 dark:text-emerald-400 font-medium pt-1 border-t border-stone-200 dark:border-slate-700">
+              <strong>Hoy en tu casa:</strong> Gemini es tu C-3PO personal: traduce cualquier idioma al instante, resume textos largos y te explica cosas difíciles con paciencia.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🚗</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Años 80</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">El Coche Fantástico (KITT)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <strong>En la serie:</strong> Michael Knight hablaba a su reloj: <em>"KITT, búscame la ruta más rápida y dime quién es esa persona"</em>.
+            </p>
+            <p class="text-sm text-emerald-700 dark:text-emerald-400 font-medium pt-1 border-t border-stone-200 dark:border-slate-700">
+              <strong>Hoy en tu casa:</strong> Los coches modernos llevan asistentes por voz conectados a internet que buscan direcciones, leen mensajes y conversan contigo.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">⚡</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">1985 / 1989</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Regreso al Futuro</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <strong>En la película:</strong> Casas controladas por voz (<em>"¡Luces!"</em>), pantallas planas gigantes y gafas inteligentes en la mesa del comedor.
+            </p>
+            <p class="text-sm text-emerald-700 dark:text-emerald-400 font-medium pt-1 border-t border-stone-200 dark:border-slate-700">
+              <strong>Hoy en tu casa:</strong> Altavoces inteligentes, televisores conectados y gafas con cámara e IA integrada que te hablan al oído.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Los 5 Niveles de la Inteligencia Artificial -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-stone-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Escalera del conocimiento</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Los Niveles de la IA (Para no confundir churras con merinas)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Cuando en las noticias hablen de IA, recuerda que no todas son iguales. Pulsa cada nivel para ver dónde estamos hoy:
+          </p>
+        </div>
+
+        <div class="space-y-3" id="ai-levels-list">
+          <div class="p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/60 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">NIVEL 1 · LA ESPECIALISTA (Ya existía hace años)</span>
+              <h4 class="font-bold text-slate-900 dark:text-white">IA Estrecha o de una sola tarea</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Sabe hacer <strong>una sola cosa</strong> muy bien: jugar al ajedrez, recomendarte una película en Netflix o filtrar correo basura. Si le pides una receta, no sabe.</p>
+            </div>
+            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">Superado</span>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl border-2 border-purple-400 dark:border-purple-500/60 bg-purple-50/50 dark:bg-purple-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-purple-700 dark:text-purple-400 block">NIVEL 2 · LA CONVERSADORA (Donde estás jugando ahora)</span>
+              <h4 class="font-bold text-slate-900 dark:text-white">IA Generativa y Multimodal (Gemini, ChatGPT)</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Entiende lenguaje humano, ve fotos, escucha tu voz y <strong>crea cosas nuevas</strong> (textos, dibujos, canciones, resúmenes) sobre cualquier tema.</p>
+            </div>
+            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white shadow-sm">★ Estás aquí</span>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 dark:border-emerald-500/50 bg-emerald-50/40 dark:bg-emerald-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 block">NIVEL 3 · LA PENSADORA Y AYUDANTE (Lo más actual)</span>
+              <h4 class="font-bold text-slate-900 dark:text-white">IA Razonadora y Agentes</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Antes de responder, "se detiene a pensar" paso a paso para no equivocarse y puede usar herramientas (buscar en internet, leer archivos, organizar tareas).</p>
+            </div>
+            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm">Disponible hoy</span>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl border-2 border-indigo-300 dark:border-indigo-500/50 bg-indigo-50/40 dark:bg-indigo-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-400 block">NIVEL 4 · EL SIGUIENTE GRAN SALTO (Casi aquí)</span>
+              <h4 class="font-bold text-slate-900 dark:text-white">AGI (Inteligencia Artificial General)</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Sistemas capaces de razonar, planificar y aprender cualquier tarea intelectual al nivel humano (o superior) con autonomía. Ya no es ciencia ficción lejana: los principales laboratorios están avanzando a toda velocidad hacia ella y ya vemos sus primeros destellos.</p>
+            </div>
+            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm">Muy cerca</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- CAPÍTULO 2: CÓMO FUNCIONA (TRANSFORMERS, CAJA NEGRA, NUBE Y DATOS)    -->
+    <!-- ===================================================================== -->
+    <article id="chapter-2" class="chapter-panel hidden animate-chapter space-y-8">
+      <!-- 1. Transformers: La cerradura vs La luz encendida -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 2 · Sin fórmulas matemáticas</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">¿Qué son los "Transformers" y por qué ahora es tan lista?</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            La tecnología que hizo posible Gemini y ChatGPT se llama <strong>Transformer</strong> (inventada por ingenieros de Google en 2017). Prueba este interruptor para entender por qué cambió el mundo:
+          </p>
+        </div>
+
+        <!-- Simulador visual Cerradura vs Luz -->
+        <div class="p-5 rounded-2xl bg-purple-50/50 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setTransformerMode('old')" id="btn-tf-old" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm border border-purple-200 dark:border-slate-600">
+              🔦 Antes: Mirar por la cerradura
+            </button>
+            <button onclick="setTransformerMode('new')" id="btn-tf-new" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-purple-600 text-white shadow-sm">
+              💡 Ahora (Transformer): Encender toda la luz
+            </button>
+          </div>
+
+          <div id="tf-display" class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/30 space-y-3">
+            <div class="text-sm font-mono bg-stone-100 dark:bg-slate-800 p-3 rounded-lg text-slate-800 dark:text-slate-200">
+              Frase: "Fui al <span class="bg-purple-200 dark:bg-purple-500/40 px-1.5 py-0.5 rounded font-bold">banco</span> a sentarme porque me dolían los pies."
+            </div>
+            <p id="tf-explanation" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+              <strong>Con la luz encendida (Transformer):</strong> La IA lee <em>toda la frase a la vez</em>. Conecta la palabra <strong>"banco"</strong> con <strong>"sentarme"</strong> y <strong>"pies"</strong>, así que sabe al instante que hablas de un asiento del parque y no de una sucursal bancaria. Por eso entiende el doble sentido, el humor y el contexto como una persona.
+            </p>
+          </div>
+        </div>
+
+        <!-- Caja Transparente vs Caja Negra -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <div class="p-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/50 dark:bg-slate-800/40 space-y-2">
+            <div class="text-2xl">🧮</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Caja Transparente (Una Calculadora)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Un programador escribió reglas exactas: <em>"Si pulsan 2 + 2, muestra 4"</em>. Puedes abrir el código y ver cada engranaje. Nunca se equivoca, pero tampoco sabe inventar un cuento.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl border border-purple-300 dark:border-purple-500/40 bg-purple-50/40 dark:bg-purple-950/20 space-y-2">
+            <div class="text-2xl">🎁</div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Caja Negra (La IA Moderna)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Nadie le programó reglas de gramática una a una. Le dieron millones de libros para que <strong>aprendiera sola</strong>, igual que tú reconoces la cara de una amiga sin poder explicar en 500 reglas cómo lo hace tu cerebro.
+            </p>
+            <p class="text-xs font-semibold text-purple-800 dark:text-purple-300 pt-1">
+              ⚠️ Ojo: Como improvisa palabras que "suenan bien", a veces inventa un dato con total seguridad (se llama "alucinar"). Si es un dato médico o legal, compruébalo siempre.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Móvil vs PC, Nube vs Local y Privacidad -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">¿Dónde vive el cerebro de la IA? Móvil, PC, Nube y tus Datos</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800/50 space-y-2">
+            <span class="text-2xl">☁️</span>
+            <h4 class="font-bold text-slate-900 dark:text-white">IA en la Nube (Gemini / ChatGPT)</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              El cerebro <strong>no está dentro de tu móvil</strong> (si estuviera dentro, tu teléfono pesaría toneladas y ardería). Tu móvil es solo un "walkie-talkie" que habla por internet con superordenadores gigantescos.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-2">
+            <span class="text-2xl">📱</span>
+            <h4 class="font-bold text-slate-900 dark:text-white">IA Local (Dentro de tu aparato)</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Son pequeños "cerebritos" que ya vienen dentro de los móviles y PCs modernos para tareas rápidas <strong>sin internet</strong>: quitar el fondo de una foto, mejorar el sonido o pasar tu voz a texto.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/50 space-y-2">
+            <span class="text-2xl">💻</span>
+            <h4 class="font-bold text-slate-900 dark:text-white">¿Por qué en móvil va así y en PC asá?</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              El cerebro de detrás es el mismo, pero cambia la comodidad: <strong>el móvil</strong> es genial para hablarle por voz y usar la cámara; <strong>el ordenador</strong> es mucho mejor para leer largo y editar textos en pantalla grande.
+            </p>
+          </div>
+        </div>
+
+        <!-- Privacidad y qué hacen con tus datos -->
+        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🛡️</span>
+            <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Privacidad: ¿Qué hacen esos servidores con mis datos?</h4>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Tus conversaciones viajan cifradas (como una carta en sobre cerrado). Por defecto, las empresas pueden revisar conversaciones de forma anónima para entrenar y mejorar la IA, pero <strong>puedes desactivarlo en 2 clics</strong> en los ajustes de Gemini (<em>"Actividad en las aplicaciones de Gemini"</em>).
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">
+              <strong>✅ Úsala sin miedo para:</strong> Aficiones, recetas, viajes, resumir libros, aprender idiomas o entender cartas generales (tapando tu nombre).
+            </div>
+            <div class="p-3 rounded-xl bg-rose-100/70 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200">
+              <strong>🚫 Nunca le escribas:</strong> Contraseñas, números de tarjeta bancaria, claves del banco ni tu DNI completo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- CAPÍTULO 3: PROCESOS, AUTOMATIZACIONES, AGENTES E IA DE VOZ           -->
+    <!-- ===================================================================== -->
+    <article id="chapter-3" class="chapter-panel hidden animate-chapter space-y-8">
+      <!-- Procesos y Automatizaciones -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 3 · El secreto de la eficiencia</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Procesos, Automatizaciones y Agentes de IA</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Hoy todo el mundo habla de "automatizar" y de "agentes". Entenderlo te dará una visión privilegiada de hacia dónde va el mundo:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 text-xs font-bold">1. EL PROCESO</span>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">La receta paso a paso</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Un <strong>proceso</strong> es simplemente una secuencia ordenada de pasos para lograr un resultado.
+            </p>
+            <p class="text-xs bg-white dark:bg-slate-900 p-3 rounded-xl border border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+              <em>Ejemplo:</em> Hacer una tortilla de patatas (1. Pelar patatas → 2. Freírlas → 3. Batir huevos → 4. Cuajar). Eso es un proceso.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 text-xs font-bold">2. LA AUTOMATIZACIÓN</span>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Fichas de dominó solas</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              <strong>Automatizar</strong> es conectar los pasos para que ocurran solos sin que tú tengas que empujar cada ficha cada vez.
+            </p>
+            <p class="text-xs bg-white dark:bg-slate-900 p-3 rounded-xl border border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+              <em>¿Por qué se hace?</em> Para ahorrar horas de trabajo aburrido y evitar despistes humanos (como que las fotos de tu móvil se guarden solas en la nube cada noche).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-300 dark:border-purple-500/40 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold">3. EL AGENTE DE IA</span>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">El mayordomo con manos</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Una automatización antigua era rígida; si algo cambiaba, se atascaba. Un <strong>Agente de IA</strong> tiene cerebro + herramientas: decide qué paso dar y usa programas por ti.
+            </p>
+            <p class="text-xs bg-white dark:bg-slate-900 p-3 rounded-xl border border-purple-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+              <em>Diferencia clave:</em> Un chatbot te escribe la receta; un <strong>Agente</strong> busca qué ingredientes tienes, te prepara la lista y te organiza el menú de la semana en un documento.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- IA de Voz y los "Vendedores Telefónicos" -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-stone-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex items-start gap-3">
+          <span class="text-3xl">📞</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Ojo al teléfono · Cultura actual</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">La IA de Voz y los nuevos "Vendedores Telefónicos"</h3>
+          </div>
+        </div>
+
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+          ¿Has notado que la voz de <strong>Gemini Live</strong> suena tan natural que parece una persona respirando y entonando al otro lado? Esa misma tecnología de <strong>IA conversacional por voz</strong> ya la usan muchas empresas para llamar por teléfono (vendedores telefónicos virtuales, confirmación de citas médicas o atención al cliente).
+        </p>
+
+        <div class="p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/50 space-y-3">
+          <h4 class="font-bold text-rose-900 dark:text-rose-200 text-sm sm:text-base">🛡️ Escudo práctico: Cómo detectar una IA al teléfono y protegerte</h4>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-rose-600">1.</span>
+              <span><strong>La pausa de medio segundo:</strong> Aunque su voz sea humana, suele tardar un instante fijo en responder después de que tú te calles, y nunca se enfada ni pierde la compostura si le cambias de tema de golpe.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-rose-600">2.</span>
+              <span><strong>La prueba del sentido del humor:</strong> Si dudas de si es una persona o una máquina comercial, hazle una pregunta inesperada fuera de guion (ej. <em>"¿Qué tiempo hace hoy en tu oficina?"</em>). Las IAs comerciales suelen volver enseguida a su guion de venta.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-rose-600">3.</span>
+              <span><strong>Regla de oro contra estafas de voz:</strong> Hoy la IA puede imitar voces humanas. Si recibes una llamada urgente pidiendo dinero o códigos bancarios (incluso si parece un familiar), <strong>cuelga y llama tú directamente</strong> al número habitual de esa persona.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- CAPÍTULO 4: GADGETS, GAFAS Y ROBOTS QUE YA EXISTEN                    -->
+    <!-- ===================================================================== -->
+    <article id="chapter-4" class="chapter-panel hidden animate-chapter space-y-8">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 4 · Más allá de la pantalla</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Gafas, Gadgets y Robots que ya se pueden usar</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            La IA está saliendo de los ordenadores para meterse en objetos cotidianos. Estos son los inventos reales que ya existen (sin humo ni ciencia ficción):
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Gafas Inteligentes -->
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">🕶️</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Ya a la venta</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Gafas Inteligentes con IA</h3>
+            <p class="text-xs font-semibold text-purple-700 dark:text-purple-400">Ejemplos reales: Ray-Ban Meta, gafas con Android XR</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Parecen gafas normales de sol o de ver, pero esconden una microcámara y altavoces diminutos en las patillas. Vas paseando por otra ciudad, miras un monumento o un menú en otro idioma y dices en voz baja: <em>"¿Qué estoy mirando?"</em>, y la IA te lo susurra al oído sin sacar el móvil.
+            </p>
+          </div>
+
+          <!-- Colgantes y Grabadoras IA -->
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">🎙️</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Muy útiles</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Pines, Colgantes y Grabadoras IA</h3>
+            <p class="text-xs font-semibold text-purple-700 dark:text-purple-400">Ejemplos reales: Plaud Note, Limitless Pendant</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Son pequeños broches o tarjetas finas que se pegan detrás del móvil. Si vas a una consulta médica compleja o a una charla interesante (pidiendo permiso antes), graban la conversación y la IA te entrega un <strong>resumen ordenado por puntos</strong> para que no olvides ni un detalle.
+            </p>
+          </div>
+
+          <!-- Robots Domésticos -->
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">🦾</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">En plena evolución</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Robots Domésticos y Humanoides</h3>
+            <p class="text-xs font-semibold text-purple-700 dark:text-purple-400">Ejemplos reales: Roborock con visión IA, Amazon Astro, robots humanoides (Figure, Optimus)</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Hoy los robots aspiradores con IA ya "ven" si hay un cable o un calcetín y lo esquivan. Mientras tanto, en fábricas y laboratorios ya están entrenando robots con dos piernas y manos capaces de doblar ropa, recoger platos o acompañar en tareas del hogar en los próximos años.
+            </p>
+          </div>
+
+          <!-- Tu propio móvil con cámara en vivo -->
+          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-300 dark:border-purple-500/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">📱</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-600 text-white">¡Ya lo tienes!</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">El mejor gadget: Tu móvil con "Gemini Live"</h3>
+            <p class="text-xs font-semibold text-purple-800 dark:text-purple-300">Gratis dentro de la app de Gemini</p>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              No hace falta comprar nada. Abre Gemini en el móvil, pulsa el icono de las ondas de voz y activa la cámara: puedes enfocar una planta con hojas amarillas, una lavadora que marca un error raro o el cuadro de un museo y charlar en directo sobre lo que ve.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- CAPÍTULO 5: LÍMITES REALES, CONSUMO Y GRATIS VS DE PAGO               -->
+    <!-- ===================================================================== -->
+    <article id="chapter-5" class="chapter-panel hidden animate-chapter space-y-8">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 5 · Las reglas del juego</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">¿Qué consume, por qué hay límites y cuándo merece la pena pagar?</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Entender por qué a veces te pone un freno o por qué "se despista" en conversaciones eternas te ahorrará el 100% de las frustraciones.
+          </p>
+        </div>
+
+        <!-- 1. Consumo real -->
+        <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800/50 flex flex-col sm:flex-row gap-4 items-start">
+          <span class="text-3xl shrink-0">⚡</span>
+          <div class="space-y-1">
+            <h3 class="font-bold text-slate-900 dark:text-white">¿Por qué dicen que la IA consume tanta energía?</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Cada vez que pulsas "Enviar", miles de procesadores en centros de datos gigantescos hacen millones de cálculos en un segundo para redactar tu respuesta. Eso requiere mucha electricidad y agua para refrigerar las máquinas (una pregunta a la IA gasta unas 10 veces más electricidad que una búsqueda clásica en Google). Por eso las empresas ponen límites diarios en las cuentas gratuitas.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Simulador Interactivo de la Mochila de Memoria (Ventana de Contexto) -->
+        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">🎒 El límite secreto: La "Mochila de Memoria" (Contexto)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Pulsa el botón para simular qué pasa cuando llevas 3 semanas hablando en el mismo chat:</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="addMemoryLoad()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition shadow-sm">
+                + Añadir más charla al chat
+              </button>
+              <button onclick="resetMemoryLoad()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
+                ✨ Abrir Chat Nuevo
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="w-full h-4 bg-stone-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="memory-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 25%"></div>
+            </div>
+            <p id="memory-status" class="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+              Mochila al 25%: La IA recuerda perfectamente todo lo que habéis hablado desde el principio.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Gratis vs De Pago -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl border-2 border-emerald-400 dark:border-emerald-600/60 bg-white dark:bg-slate-900 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 text-xs font-bold">VERSIÓN GRATUITA (0 €)</span>
+              <span class="text-xl">🌟</span>
+            </div>
+            <h3 class="font-bold text-xl text-slate-900 dark:text-white">Suficiente para el 95% del disfrute</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>✅ Conversaciones ilimitadas de texto y voz (Gemini Live).</li>
+              <li>✅ Adjuntar fotos y documentos para que te los explique.</li>
+              <li>✅ Crear imágenes y usar el editor Canvas.</li>
+              <li>⚠️ <strong>Límite:</strong> Si le pides muchas imágenes o tareas muy pesadas seguidas, te dirá <em>"descansa un rato"</em> hasta más tarde.</li>
+            </ul>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/70 dark:bg-slate-800/50 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300 text-xs font-bold">VERSIÓN DE PAGO (~20 €/mes)</span>
+              <span class="text-xl">🚀</span>
+            </div>
+            <h3 class="font-bold text-xl text-slate-900 dark:text-white">¿Para qué y cuándo se paga?</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>🔹 Acceso prioritario a los modelos más "pensadores" (razonamiento complejo).</li>
+              <li>🔹 Mochila de memoria gigante: puedes subir libros enteros de 500 páginas de golpe.</li>
+              <li>🔹 Muchas más imágenes, vídeos y funciones integradas dentro de Gmail y Google Docs (más almacenamiento en la nube incluido).</li>
+              <li>💡 <strong>Consejo de gurú:</strong> Empieza gratis. Solo paga un mes si algún día sientes que se te queda corto.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- CAPÍTULO 6: TALLER PRÁCTICO Y LABORATORIO DE PROMPTS CAMALEÓNICOS     -->
+    <!-- ===================================================================== -->
+    <article id="chapter-6" class="chapter-panel hidden animate-chapter space-y-8">
+
+      <!-- 1. Simulador Interactivo: Cómo mejorar una petición -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 6 · Práctica simultánea</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">El arte de pedir: Transforma una respuesta sosa en magia</h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+            La IA no lee la mente: si le pides poco, te da algo genérico. Pulsa los botones de abajo para ver cómo mejora su respuesta al añadirle ingredientes:
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="prompt-builder-steps">
+          <button onclick="setPromptStep(1)" data-step="1" class="pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-600 text-white shadow-sm transition">
+            1. Petición sosa (Novato)
+          </button>
+          <button onclick="setPromptStep(2)" data-step="2" class="pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+            2. + Contexto y Gustos
+          </button>
+          <button onclick="setPromptStep(3)" data-step="3" class="pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+            3. + Rol y Formato (Gurú)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-2">
+            <span class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Lo que tú escribes en Gemini:</span>
+            <p id="sim-prompt-text" class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">
+              "Dime qué puedo hacer hoy."
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-500/30 space-y-2">
+            <span class="text-xs font-bold uppercase text-purple-700 dark:text-purple-400">Lo que Gemini te responde:</span>
+            <p id="sim-response-text" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              "Puedes leer un libro, salir a caminar, ver una película, cocinar algo rico o llamar a un amigo." <em>(Aburrido y muy general, ¿verdad?)</em>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Batería de Ejemplos Reales Listos para Copiar (Dinámicos según Perfil Camaleón) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Práctica directa · 1 clic para copiar</span>
+              <span id="chapter6-persona-pill" class="px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 text-xs font-bold">🌿 Tiempo Libre y Disfrute</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Ejemplos reales adaptados a tu perfil</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Cambia el selector de <strong>Modo Camaleón</strong> arriba del todo y verás cómo cambian estas tarjetas para probar todas las funciones de Gemini (Texto, Fotos, Voz, Canvas, Imágenes y Música).
+            </p>
+          </div>
+        </div>
+
+        <!-- Contenedor dinámico de tarjetas de prompts -->
+        <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Se rellena automáticamente por JavaScript según el perfil elegido -->
+        </div>
+      </div>
+
+      <!-- 3. Los 3 Trucos Cinturón Negro Atemporales -->
+      <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Sabiduría atemporal · Nunca caduca</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold">Los 3 Trucos "Cinturón Negro" para cualquier IA</h3>
+          <p class="text-sm text-purple-100/80">Cambien lo que cambien los botones dentro de 5 años, estas tres frases siempre funcionarán:</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="text-xl">🎤</span>
+              <h4 class="font-bold text-purple-300">1. "Entrevístame tú"</h4>
+              <p class="text-xs text-slate-200 leading-relaxed">Cuando no sepas qué pedir o cómo explicarte, deja que la IA te haga preguntas primero.</p>
+              <p class="text-xs italic bg-black/30 p-2.5 rounded-xl text-slate-200">"Quiero preparar [X], pero no sé por dónde empezar. Hazme preguntas de una en una hasta que tengas toda la información para darme la mejor solución."</p>
+            </div>
+            <button onclick="copyPromptText('Quiero preparar [escribe aquí tu idea], pero no sé por dónde empezar. Hazme preguntas de una en una hasta que tengas toda la información para darme la mejor solución.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-sm">
+              Copiar truco
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="text-xl">🎚️</span>
+              <h4 class="font-bold text-purple-300">2. El botón de cambiar el tono</h4>
+              <p class="text-xs text-slate-200 leading-relaxed">Si te responde con un testamento o con palabras muy técnicas, corrígele con naturalidad.</p>
+              <p class="text-xs italic bg-black/30 p-2.5 rounded-xl text-slate-200">"Me ha parecido muy largo y técnico. Explícamelo de nuevo en 5 líneas sencillas, como si se lo contaras a un amigo tomando un café."</p>
+            </div>
+            <button onclick="copyPromptText('Me ha parecido muy largo y técnico. Explícamelo de nuevo en 5 líneas sencillas, como si se lo contaras a un amigo tomando un café.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-sm">
+              Copiar truco
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="text-xl">🔍</span>
+              <h4 class="font-bold text-purple-300">3. "Revísate a ti mismo"</h4>
+              <p class="text-xs text-slate-200 leading-relaxed">Para evitar que se invente datos (caja negra), pídele que dude de su propia respuesta.</p>
+              <p class="text-xs italic bg-black/30 p-2.5 rounded-xl text-slate-200">"Revisa tu respuesta anterior con ojo crítico. ¿Hay algún dato del que no estés 100% seguro o que pueda estar desactualizado? Dímelo con sinceridad."</p>
+            </div>
+            <button onclick="copyPromptText('Revisa tu respuesta anterior con ojo crítico. ¿Hay algún dato del que no estés 100% seguro o que pueda estar desactualizado? Dímelo con sinceridad.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-sm">
+              Copiar truco
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- CAPÍTULO 7: EVOLUCIÓN REAL, HYPE, CINE Y PROYECCIÓN A FUTURO          -->
+    <!-- ===================================================================== -->
+    <article id="chapter-7" class="chapter-panel hidden animate-chapter space-y-8">
+
+      <!-- 1. Gráfico Interactivo: Evolución desde 1950 vs Curvas de Hype -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 7 · Perspectiva histórica y visión de futuro</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Más de 75 años de camino: Evolución real frente al "Hype"</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Aunque parezca un invento de ayer por la mañana, la Inteligencia Artificial lleva <strong>más de siete décadas cocinándose a fuego lento</strong>. Lo que cambia por épocas es el <strong>"Hype"</strong> (el ruido mediático y las expectativas exageradas). Pulsa cada punto del gráfico para recorrer su historia real:
+          </p>
+        </div>
+
+        <!-- Leyenda visual del gráfico -->
+        <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+          <span class="inline-flex items-center gap-2 text-purple-700 dark:text-purple-300">
+            <span class="w-4 h-1.5 rounded-full bg-purple-600 inline-block"></span>
+            Progreso Científico Real (constante y acumulativo)
+          </span>
+          <span class="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400">
+            <span class="w-4 h-1.5 rounded-full bg-amber-500 border-b border-dashed inline-block"></span>
+            Ruido Mediático / "Hype" (subidas de euforia e "inviernos")
+          </span>
+        </div>
+
+        <!-- Gráfico SVG Responsivo e Interactivo -->
+        <div class="p-4 sm:p-6 rounded-2xl bg-purple-50/40 dark:bg-slate-800/70 border border-purple-100 dark:border-slate-700 space-y-4">
+          <div class="w-full overflow-x-auto no-scrollbar">
+            <svg viewBox="0 0 760 250" class="w-full min-w-[540px] h-auto select-none" role="img" aria-label="Gráfico interactivo de evolución de la IA y curvas de hype desde 1950">
+              <!-- Cuadrícula suave de fondo -->
+              <line x1="50" y1="205" x2="720" y2="205" stroke="currentColor" class="text-slate-300 dark:text-slate-600" stroke-width="1.5" />
+              <line x1="50" y1="150" x2="720" y2="150" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-dasharray="4 4" stroke-width="1" />
+              <line x1="50" y1="95" x2="720" y2="95" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-dasharray="4 4" stroke-width="1" />
+              <line x1="50" y1="40" x2="720" y2="40" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-dasharray="4 4" stroke-width="1" />
+
+              <!-- Curva de Hype (Euforias e Inviernos de la IA) -->
+              <path d="M 70 190 Q 130 95, 180 105 T 290 185 T 400 115 T 510 165 T 615 48 T 700 75"
+                    fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" />
+
+              <!-- Curva de Progreso Tecnológico Real -->
+              <path d="M 70 195 C 160 190, 240 182, 330 168 C 420 152, 510 120, 615 62 C 655 40, 685 28, 705 22"
+                    fill="none" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round" />
+
+              <!-- Hitos Interactivos (6 nodos) -->
+              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(0)">
+                <circle cx="70" cy="195" r="14" fill="transparent" />
+                <circle id="tnode-ring-0" cx="70" cy="195" r="9" fill="#7c3aed" stroke="#ffffff" stroke-width="2.5" />
+                <text x="70" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">1950</text>
+                <text x="70" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Turing</text>
+              </g>
+
+              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(1)">
+                <circle cx="185" cy="186" r="14" fill="transparent" />
+                <circle id="tnode-ring-1" cx="185" cy="186" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="185" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">1956</text>
+                <text x="185" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Nace el nombre</text>
+              </g>
+
+              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(2)">
+                <circle cx="305" cy="172" r="14" fill="transparent" />
+                <circle id="tnode-ring-2" cx="305" cy="172" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="305" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">Años 70-80</text>
+                <text x="305" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Inviernos IA</text>
+              </g>
+
+              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(3)">
+                <circle cx="435" cy="146" r="14" fill="transparent" />
+                <circle id="tnode-ring-3" cx="435" cy="146" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="435" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">1997-2012</text>
+                <text x="435" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Ajedrez y Redes</text>
+              </g>
+
+              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(4)">
+                <circle cx="575" cy="84" r="14" fill="transparent" />
+                <circle id="tnode-ring-4" cx="575" cy="84" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="575" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">2017 - Hoy</text>
+                <text x="575" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Transformers</text>
+              </g>
+
+              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(5)">
+                <circle cx="700" cy="24" r="14" fill="transparent" />
+                <circle id="tnode-ring-5" cx="700" cy="24" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="700" y="226" text-anchor="middle" class="fill-purple-700 dark:fill-purple-300 text-[11px] font-bold">Mañana</text>
+                <text x="700" y="240" text-anchor="middle" class="fill-purple-600 dark:fill-purple-400 text-[10px]">Horizonte IA</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Botones rápidos de época (por si se navega desde móvil pequeño) -->
+          <div class="flex flex-wrap gap-1.5" id="timeline-pills">
+            <button onclick="selectTimelineNode(0)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white transition">1950 · Turing</button>
+            <button onclick="selectTimelineNode(1)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">1956 · Dartmouth</button>
+            <button onclick="selectTimelineNode(2)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">70-80 · Inviernos IA</button>
+            <button onclick="selectTimelineNode(3)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">1997-2012 · Deep Blue</button>
+            <button onclick="selectTimelineNode(4)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">2017-Hoy · El Despegue</button>
+            <button onclick="selectTimelineNode(5)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">Horizonte Futuro</button>
+          </div>
+
+          <!-- Ficha explicativa del hito seleccionado -->
+          <div id="timeline-detail-card" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/30 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="td-era" class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">1950 · La primera gran pregunta</span>
+              <span id="td-hype" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Nivel de Hype: Curiosidad científica</span>
+            </div>
+            <h3 id="td-title" class="font-bold text-lg text-slate-900 dark:text-white">Alan Turing plantea: "¿Pueden pensar las máquinas?"</h3>
+            <p id="td-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Mucho antes de que existieran los ordenadores personales o internet, el matemático británico Alan Turing diseñó el famoso <strong>"Test de Turing"</strong>: si conversas por escrito con alguien detrás de una cortina y no sabes si es humano o máquina, esa máquina demuestra comportamiento inteligente. ¡Llevamos 75 años construyendo lo que hoy usas en tu móvil!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Cuando la IA se fue viendo en el Cine (Películas icónicas vs Realidad) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">El espejo de la gran pantalla</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Cómo el cine nos fue preparando (y dónde exageró)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            El cine siempre usó la IA para contar historias emocionantes, alimentando tanto la fascinación como el miedo. Mira cómo evolucionó en la pantalla:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🎞️</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200">1927 · Metrópolis</span>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white">El primer sueño mecánico</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              En pleno cine mudo ya apareció <em>María</em>, la primera mujer-robot de la historia del cine. Hace casi un siglo la humanidad ya imaginaba máquinas con aspecto humano.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🔴</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">1968 · 2001: Odisea del Espacio</span>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white">HAL 9000 y la voz serena</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Stanley Kubrick imaginó un ordenador que hablaba con voz tranquila, jugaba al ajedrez y leía los labios. Hoy hablar con Gemini Live recuerda a aquella conversación fluida (pero sin dramas espaciales).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🦾</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">1982-1984 · Blade Runner y Terminator</span>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white">El "Hype" del miedo de Hollywood</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Nos hicieron creer que la IA llegaría en forma de robots rebeldes. En la vida real, la IA no tiene deseos ni ambiciones: es una herramienta matemática que obedece tus instrucciones.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-500/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">🎧</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-600 text-white">2013 · Her (Ella)</span>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white">La película que acertó de pleno</h4>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              Mostró un futuro sin naves espaciales donde llevas un asistente conversacional en el bolsillo que te escucha por el auricular, organiza tus recuerdos y charla contigo como un amigo cercano. <strong>Ese futuro ya ha llegado.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PROYECCIÓN A FUTURO: EN QUÉ NOS VEMOS (FRIGOS, ROBOTS Y ASISTENTES TOP) -->
+      <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/25 text-purple-200 text-xs font-bold uppercase tracking-wider">
+            <span>🔮 Proyección a futuro · En qué nos vemos</span>
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold">Tres cosas cotidianas que cambiarán nuestra forma de vivir</h3>
+          <p class="text-sm sm:text-base text-purple-100/85 leading-relaxed">
+            Más allá de escribir textos en una pantalla, la Inteligencia Artificial va a integrarse de forma silenciosa en nuestro hogar. Pulsa en cada tarjeta para comparar <strong>cómo es hoy</strong> frente a <strong>en qué nos veremos muy pronto</strong>:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Pilar 1: Frigoríficos y Cocina Inteligente -->
+          <div class="p-5 rounded-2xl bg-white/10 border border-white/15 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">❄️</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200">1. Hogar y Salud</span>
+              </div>
+              <h4 class="font-bold text-lg text-white">Frigoríficos y Despensa que cuidan de ti</h4>
+              <div class="flex gap-1.5 bg-black/30 p-1 rounded-xl">
+                <button onclick="setFutureMode(0, 'today')" id="fut-btn-0-today" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition">Hoy</button>
+                <button onclick="setFutureMode(0, 'tomorrow')" id="fut-btn-0-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition">En qué nos vemos</button>
+              </div>
+              <p id="fut-text-0" class="text-sm text-purple-100 leading-relaxed">
+                <strong>El frigorífico sabrá lo que tienes dentro y lo que necesita tu cuerpo:</strong> cámaras internas y sensores detectarán qué alimentos van a caducar para que no tires comida, cruzarán tus gustos con tus analíticas médicas (por ejemplo, bajo en sal) y te sugerirán la cena exacta o prepararán el pedido al súper automáticamente.
+              </p>
+            </div>
+            <div class="text-xs text-purple-300 border-t border-white/10 pt-3">
+              💡 <em>Para pensar:</em> Menos desperdicio de comida y alimentación personalizada sin esfuerzo.
+            </div>
+          </div>
+
+          <!-- Pilar 2: Robots Compañeros y del Hogar -->
+          <div class="p-5 rounded-2xl bg-white/10 border border-white/15 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">🤖</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200">2. Autonomía Física</span>
+              </div>
+              <h4 class="font-bold text-lg text-white">Robots Compañeros y Ayudantes en Casa</h4>
+              <div class="flex gap-1.5 bg-black/30 p-1 rounded-xl">
+                <button onclick="setFutureMode(1, 'today')" id="fut-btn-1-today" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition">Hoy</button>
+                <button onclick="setFutureMode(1, 'tomorrow')" id="fut-btn-1-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition">En qué nos vemos</button>
+              </div>
+              <p id="fut-text-1" class="text-sm text-purple-100 leading-relaxed">
+                <strong>De limpiar el suelo a echar una mano real en casa:</strong> robots domésticos ágiles capaces de recoger la mesa, doblar la ropa, cargar las bolsas pesadas de la compra o detectar si alguien sufre una caída y avisar al instante. Permitirán vivir en nuestra propia casa con total independencia y dignidad muchos más años.
+              </p>
+            </div>
+            <div class="text-xs text-purple-300 border-t border-white/10 pt-3">
+              💡 <em>Para pensar:</em> La verdadera "Robotina" de Los Supersónicos hecha realidad.
+            </div>
+          </div>
+
+          <!-- Pilar 3: Asistentes Personales Proactivos -->
+          <div class="p-5 rounded-2xl bg-white/10 border border-white/15 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">✨</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-fuchsia-400/20 text-fuchsia-200">3. Tiempo y Calma</span>
+              </div>
+              <h4 class="font-bold text-lg text-white">Asistentes Personales Proactivos ("Muy Top")</h4>
+              <div class="flex gap-1.5 bg-black/30 p-1 rounded-xl">
+                <button onclick="setFutureMode(2, 'today')" id="fut-btn-2-today" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition">Hoy</button>
+                <button onclick="setFutureMode(2, 'tomorrow')" id="fut-btn-2-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition">En qué nos vemos</button>
+              </div>
+              <p id="fut-text-2" class="text-sm text-purple-100 leading-relaxed">
+                <strong>Un jefe de gabinete discreto que te devuelve horas de vida:</strong> ya no tendrás que pedirle cada cosa. Filtrará llamadas comerciales molestas antes de que suene el teléfono, te resumirá por la mañana solo las noticias de tus temas favoritos y te recordará: <em>"Hoy es el santo de tu amiga Rosa, ¿quieres que le enviemos una postal?"</em>.
+              </p>
+            </div>
+            <div class="text-xs text-purple-300 border-t border-white/10 pt-3">
+              💡 <em>Para pensar:</em> Menos tiempo mirando pantallas y más tiempo disfrutando la vida real.
+            </div>
+          </div>
+        </div>
+
+        <!-- Reflexión final para quedarse pensando -->
+        <div class="p-5 rounded-2xl bg-black/30 border border-purple-400/30 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <span class="text-3xl shrink-0">💭</span>
+          <div class="space-y-1">
+            <h4 class="font-serif font-bold text-base sm:text-lg text-purple-200">Una reflexión final para llevar contigo:</h4>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Las máquinas cada vez sabrán calcular mejor, recordar más datos y hacer más tareas repetitivas. Pero <strong>la curiosidad, el afecto, el sentido del humor, el saber escuchar a un amigo y el disfrutar de una buena sobremesa</strong> siguen siendo 100% nuestros. Usa la IA para que se ocupe de lo pesado, y quédate tú con lo mejor de la vida.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- BARRA DE PAGINACIÓN INFERIOR COMPLETA Y CÓMODA -->
+    <nav aria-label="Paginación de capítulos" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-purple-100 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <button onclick="switchChapter(currentChapter - 1)" id="btn-page-prev" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-purple-50 dark:bg-slate-800 hover:bg-purple-100 dark:hover:bg-slate-700 text-purple-900 dark:text-purple-200 font-semibold text-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+        <span>←</span>
+        <span>Anterior</span>
+      </button>
+
+      <!-- Números de página -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" id="pagination-numbers">
+        <button onclick="switchChapter(1)" data-page="1" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm">1</button>
+        <button onclick="switchChapter(2)" data-page="2" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">2</button>
+        <button onclick="switchChapter(3)" data-page="3" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">3</button>
+        <button onclick="switchChapter(4)" data-page="4" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">4</button>
+        <button onclick="switchChapter(5)" data-page="5" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">5</button>
+        <button onclick="switchChapter(6)" data-page="6" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">6</button>
+        <button onclick="switchChapter(7)" data-page="7" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">7</button>
+      </div>
+
+      <button onclick="switchChapter(currentChapter + 1)" id="btn-page-next" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+        <span>Siguiente</span>
+        <span>→</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- PIE DE PÁGINA AMABLE CON FIRMA -->
+  <footer class="border-t border-purple-100 dark:border-slate-800 mt-12 py-8 px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 space-y-3">
+    <p class="max-w-xl mx-auto">
+      Hecho para aprender sin prisas, experimentar con curiosidad y disfrutar de la tecnología con criterio propio.
+    </p>
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 dark:bg-slate-900 border border-purple-200/70 dark:border-slate-800 text-purple-900 dark:text-purple-300 font-semibold text-xs shadow-sm">
+      <span>✨ Created by Vittorio Adesso</span>
+    </div>
+  </footer>
+
+  <!-- LÓGICA INTERACTIVA DE LA APLICACIÓN -->
+  <script>
+    // =========================================================================
+    // 1. DATOS CAMALEÓNICOS POR PERFIL (Intro + Batería de Prompts Reales)
+    // =========================================================================
+    const PERSONA_DATA = {
+      leisure: {
+        label: "🌿 Tiempo Libre y Disfrute",
+        title: "Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)",
+        introHtml: `
+          <p>Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.</p>
+          <p>Piensa en <strong>Gemini</strong> como <strong>un compañero de tertulia incansable</strong>: alguien que se ha leído todas las bibliotecas del mundo, que sabe cocinar, planificar viajes tranquilos, traducir cartas difíciles del banco y charlar sobre historia o cine a cualquier hora. Nunca tiene prisa y nunca te juzga.</p>
+        `,
+        simSteps: [
+          {
+            prompt: `"Dime qué puedo hacer hoy."`,
+            response: `"Puedes leer un libro, salir a caminar, ver una película, cocinar algo rico o llamar a un amigo." <em class="opacity-75">(Muy soso y general, ¿verdad?)</em>`
+          },
+          {
+            prompt: `"Tengo una tarde libre tranquila en casa, me encanta la historia, el cine clásico y cocinar algo dulce pero sencillo."`,
+            response: `"¡Qué planazo! Puedes preparar un bizcocho de limón tradicional mientras escuchas un pódcast de historia y luego ver 'El Golpe' o 'Casablanca'." <em class="opacity-75">(¡Mucho más cercano!)</em>`
+          },
+          {
+            prompt: `"Actúa como un anfitrión cultural con mucho encanto. Tengo una tarde libre en casa y me gusta la historia y el cine clásico. Recomiéndame: 1) Una película inolvidable sin destripar el final, 2) Una curiosidad histórica real sobre esa época, y 3) Una bebida o merienda sencilla para acompañarla."`,
+            response: `"1) Te propongo <strong>'Testigo de cargo' (1957)</strong> de Billy Wilder... 2) Curiosidad: Marlene Dietrich guardó el secreto del final hasta el estreno... 3) Acompáñalo con un té Earl Grey con unas pastas de mantequilla." <em class="opacity-75">(¡Magia pura!)</em>`
+          }
+        ],
+        prompts: [
+          {
+            badge: "📄 Adjuntar Foto o PDF",
+            title: "El Traductor de Burocracia y Análisis",
+            how: "Haz una foto con el móvil a una carta del banco o informe médico (tapando tu nombre), pulsa '+' en Gemini para adjuntarla y pega esto:",
+            text: "Hazme de traductor paciente. Explícame qué dice este documento en un lenguaje cotidiano y claro, sin tecnicismos. Divídelo en: 1) Qué significa en resumen, 2) Si hay algo importante a lo que prestar atención, y 3) Tres preguntas inteligentes que debería hacerle a mi médico o al banco."
+          },
+          {
+            badge: "✈️ Viajes y Cultura",
+            title: "Escapada Cultural a Ritmo Tranquilo",
+            how: "Pega este texto cambiando el destino y luego pídele cambios si quieres ajustar algo:",
+            text: "Quiero hacer una escapada de 4 días en primavera por [Asturias / Toledo / Andalucía]. Viajo tranquila, me gusta la historia, los paseos bonitos sin cuestas imposibles y comer bien en sitios tradicionales (nada de comida rápida). Hazme un itinerario día por día con ritmo relajado."
+          },
+          {
+            badge: "📝 Documento Canvas",
+            title: "Escribir Recuerdos, Cartas o Discursos",
+            how: "Gemini abrirá una hoja editable a la derecha (Canvas) donde podréis ir puliendo el texto juntos:",
+            text: "Abre un documento en Canvas. Quiero escribir una carta emotiva y con un toque de humor para el cumpleaños de alguien muy especial. Hazme primero 4 preguntas breves sobre esa persona para que el texto quede muy personal."
+          },
+          {
+            badge: "🎙️ Gemini Live (Voz)",
+            title: "Tertulia Literaria o de Cine de Viva Voz",
+            how: "Pulsa el icono de ondas de voz en el móvil y dile algo así mientras paseas o tomas un café:",
+            text: "Acabo de terminar de leer [Título de un libro] y me ha encantado por cómo retrata a los personajes. Recomiéndame 3 libros parecidos que enganchen desde el principio, sin destriparme el final, y dime por qué crees que me gustarán."
+          },
+          {
+            badge: "🎨 Creación de Imágenes",
+            title: "Pintar Postales y Jardines Soñados",
+            how: "Pídele que dibuje cualquier escena que imagines para enviarla por WhatsApp:",
+            text: "Dibuja una ilustración estilo acuarela luminosa de un jardín mediterráneo lleno de lavanda y limoneros, con una mesa de madera y dos tazas de té bajo una pérgola al atardecer."
+          },
+          {
+            badge: "🎵 Música y Letras",
+            title: "Componer una Canción Personalizada",
+            how: "Crea la letra de una canción divertida para celebrar una comida familiar o un aniversario:",
+            text: "Escríbeme la letra de una canción alegre estilo bolero o rumba suave celebrando que ya no suena el despertador por las mañanas y empieza una etapa para disfrutar. Incluye estribillo pegadizo."
+          }
+        ]
+      },
+
+      curious: {
+        label: "🚀 Mentes Curiosas",
+        title: "Tu laboratorio de exploración: pregunta sin límites y crea mundos",
+        introHtml: `
+          <p>Imagina tener un profesor particular que sabe de dinosaurios, cohetes espaciales, videojuegos, idiomas y experimentos científicos, y al que puedes hacerle <strong>mil preguntas seguidas</strong> sin que jamás se aburra.</p>
+          <p>Con <strong>Gemini</strong> no se trata de que te haga los deberes (así no se aprende nada), sino de usarlo como <strong>un compañero de aventuras</strong>: pídele que te rete con acertijos, que te explique cosas difíciles como si fueran un videojuego o que cree historias donde tú eres el protagonista.</p>
+        `,
+        simSteps: [
+          {
+            prompt: `"Explícame los agujeros negros."`,
+            response: `"Un agujero negro es una región del espacio-tiempo con una gravedad tan intensa que nada, ni siquiera la luz, puede escapar de él." <em class="opacity-75">(Suena a enciclopedia aburrida)</em>`
+          },
+          {
+            prompt: `"Explícame qué es un agujero negro para alguien de 12 años usando ejemplos divertidos."`,
+            response: `"Imagina que el espacio es una cama elástica y pones una bola de bolos súper pesada en el centro: todo lo que pase cerca caerá hacia ella..." <em class="opacity-75">(¡Mucho más visual!)</em>`
+          },
+          {
+            prompt: `"Actúa como el comandante de una nave espacial. Explícame qué pasaría si nos acercamos a un agujero negro usando una metáfora cotidiana, y al final hazme una pregunta tipo test para ver si he entendido cómo funciona."`,
+            response: `"¡Atención a bordo! Imagina un río cuya corriente se acelera tanto cerca de una cascada que ni el mejor nadador puede volver atrás... Pregunta de control: ¿Qué le pasaría al tiempo si nos acercamos?" <em class="opacity-75">(¡Aprender jugando!)</em>`
+          }
+        ],
+        prompts: [
+          {
+            badge: "🧠 Aprender Jugando",
+            title: "El Profesor que te Reta",
+            how: "Ideal para estudiar cualquier tema difícil convirtiéndolo en un juego de preguntas:",
+            text: "Quiero aprender sobre [la Antigua Roma / cómo funciona la electricidad / las fracciones]. Explícamelo en 3 pasos súper visuales con ejemplos de la vida real y luego hazme un reto de 3 preguntas, de una en una, esperando mi respuesta."
+          },
+          {
+            badge: "🌍 Idiomas sin Vergüenza",
+            title: "Compañero de Conversación en Inglés",
+            how: "Úsalo por voz con Gemini Live o escribiendo para perder el miedo a hablar:",
+            text: "Vamos a practicar inglés. Simula que estamos en una cafetería de Londres y tú eres el camarero. Háblame con frases cortas y naturales, y si cometo algún fallo importante, corrígeme con amabilidad entre paréntesis."
+          },
+          {
+            badge: "📝 Documento Canvas",
+            title: "Aventura Interactiva 'Elige tu Camino'",
+            how: "Crea una historia donde tú tomas las decisiones en cada capítulo:",
+            text: "Abre un documento en Canvas y crea el primer capítulo de una historia de misterio y ciencia ficción donde yo soy el protagonista. Al final del capítulo dame 3 opciones (A, B o C) y espera a que yo elija cómo continúa."
+          },
+          {
+            badge: "📸 Cámara y Ciencia",
+            title: "Detective de la Naturaleza",
+            how: "Haz una foto a un insecto, una roca o una nube rara, adjúntala con '+' y pregunta:",
+            text: "¿Qué es exactamente lo que aparece en esta foto? Dime 3 datos curiosos que casi nadie sepa sobre ello y si es completamente inofensivo."
+          },
+          {
+            badge: "🎨 Creación de Imágenes",
+            title: "Diseñar Personajes o Escenarios",
+            how: "Convierte tus ideas en ilustraciones estilo cómic o película animada:",
+            text: "Crea una ilustración estilo película de animación 3D de un pequeño robot explorador con mochila descubriendo una biblioteca secreta dentro de un árbol gigante iluminado por luciérnagas."
+          },
+          {
+            badge: "🎵 Música y Letras",
+            title: "Rap o Canción para Memorizar",
+            how: "La música ayuda a memorizar cualquier lista difícil:",
+            text: "Inventa la letra de una canción pegadiza estilo rap suave para ayudarme a memorizar los planetas del sistema solar en orden y una característica clave de cada uno."
+          }
+        ]
+      },
+
+      home: {
+        label: "🏡 Vida Práctica y Hogar",
+        title: "Orden en casa, ahorro de tiempo y cero dolores de cabeza",
+        introHtml: `
+          <p>El día a día está lleno de pequeñas tareas que roban energía: pensar qué cenar, entender una factura de la luz, organizar una compra o redactar una reclamación educada pero firme.</p>
+          <p>Piensa en <strong>Gemini</strong> como <strong>el organizador doméstico más eficiente que hayas tenido</strong>: le enseñas una foto de tu nevera, le pasas un contrato largo para que busque la letra pequeña o le pides que te planifique la semana en segundos.</p>
+        `,
+        simSteps: [
+          {
+            prompt: `"Hazme un menú semanal."`,
+            response: `"Lunes: Lentejas. Martes: Pollo a la plancha. Miércoles: Pescado al horno..." <em class="opacity-75">(Genérico y sin lista de la compra)</em>`
+          },
+          {
+            prompt: `"Hazme un menú de cenas saludables para 5 días, rápidas de preparar en menos de 20 minutos."`,
+            response: `"Lunes: Tortilla de espinacas. Martes: Crema de calabacín y tostada de salmón..." <em class="opacity-75">(Mucho más adaptado a tu tiempo)</em>`
+          },
+          {
+            prompt: `"Actúa como un nutricionista práctico. Créame un menú de cenas ligeras de lunes a viernes (máximo 20 minutos de cocina) para 2 personas. Al final, agrúpame todos los ingredientes en una lista de la compra ordenada por pasillos del supermercado."`,
+            response: `"Aquí tienes tu plan semanal equilibrado... Y tu lista ordenada: <strong>Verdulería:</strong> 2 calabacines, espinacas... <strong>Pescadería:</strong> 2 lomos de merluza..." <em class="opacity-75">(¡Listo para ir a comprar!)</em>`
+          }
+        ],
+        prompts: [
+          {
+            badge: "📸 Foto de la Nevera",
+            title: "Cocina de Aprovechamiento al Instante",
+            how: "Abre la nevera, haz una foto, adjúntala en Gemini con '+' y pega:",
+            text: "Mira lo que tengo en la nevera. Sugiéreme 2 recetas sabrosas, fáciles y saludables para cenar hoy sin tener que bajar a comprar nada. Dime los pasos de forma clara y rápida."
+          },
+          {
+            badge: "📄 PDF o Foto de Factura",
+            title: "Cazador de Letra Pequeña",
+            how: "Adjunta una factura, póliza o contrato (ocultando datos bancarios) y pide:",
+            text: "Analiza este documento como si fueras un asesor de confianza. Resúmeme en 5 puntos qué estoy pagando, si hay alguna permanencia o subida escondida y qué debería preguntar para ahorrar."
+          },
+          {
+            badge: "📝 Documento Canvas",
+            title: "Redactar una Reclamación Impecable",
+            how: "Abre Canvas para preparar un correo firme, educado y con peso legal:",
+            text: "Abre un documento en Canvas. Necesito redactar un correo de reclamación a [empresa de telefonía / aerolínea / tienda] porque [explica qué pasó]. Hazlo muy educado, firme, claro y dejando constancia de los hechos."
+          },
+          {
+            badge: "🛠️ Arreglos del Hogar",
+            title: "Manual de Instrucciones Visual",
+            how: "Haz una foto al símbolo que parpadea en la lavadora o caldera y pregunta:",
+            text: "Este piloto de mi electrodoméstico [marca y modelo si lo sabes] está encendido. ¿Qué significa según el manual y qué comprobaciones seguras puedo hacer yo antes de llamar al técnico?"
+          },
+          {
+            badge: "🎨 Decoración y Espacio",
+            title: "Visualizar Cambios en una Habitación",
+            how: "Pídele ideas visuales antes de comprar muebles o pintar:",
+            text: "Genera una imagen realista de un salón pequeño y luminoso decorado en tonos beige, madera clara y plantas verdes, aprovechando muy bien el espacio junto a una ventana."
+          },
+          {
+            badge: "🎙️ Gemini Live (Voz)",
+            title: "Asistente Manos Libres en la Cocina",
+            how: "Activa el modo voz en el móvil mientras tienes las manos manchadas cocinando:",
+            text: "Voy a hacer una salsa bechamel desde cero. Guíame paso a paso: dime el primer paso y espera a que yo te diga 'listo' antes de pasar al siguiente."
+          }
+        ]
+      },
+
+      creative: {
+        label: "🎨 Taller Creativo",
+        title: "Tu estudio creativo sin límites: escribe, diseña y compón",
+        introHtml: `
+          <p>Nunca ha sido tan fácil sacar las ideas de tu cabeza y darles forma real. Ya quieras escribir un relato, diseñar invitaciones, preparar una presentación o componer una canción, la pantalla en blanco ya no da miedo.</p>
+          <p>Piensa en <strong>Gemini</strong> como <strong>un equipo creativo a tu servicio</strong>: un editor que pule tus textos respetando tu estilo, un ilustrador que boceta tus ideas al instante y un productor que te ayuda a estructurar cualquier proyecto.</p>
+        `,
+        simSteps: [
+          {
+            prompt: `"Escríbeme un cuento corto."`,
+            response: `"Había una vez un bosque encantado donde vivía un pequeño zorro..." <em class="opacity-75">(Típico cuento genérico sin alma)</em>`
+          },
+          {
+            prompt: `"Escríbeme un relato corto ambientado en una librería antigua de Madrid en un día de lluvia."`,
+            response: `"El sonido de la lluvia golpeaba los cristales de la librería de Don Anselmo cuando sonó la campanilla..." <em class="opacity-75">(Mucho mejor ambientado)</em>`
+          },
+          {
+            prompt: `"Actúa como un editor literario. Escribe el inicio (300 palabras) de un relato de misterio ambientado en una librería antigua de Madrid en un día de lluvia, con un tono elegante y envolvente, terminando en un giro que deje ganas de seguir leyendo."`,
+            response: `"El agua resbalaba por el letrero dorado mientras Clara cerraba el paraguas. Sobre el mostrador no había ningún cliente, solo un libro abierto por la página 142 con su propio nombre escrito a lápiz..." <em class="opacity-75">(¡Nivel profesional!)</em>`
+          }
+        ],
+        prompts: [
+          {
+            badge: "📝 Documento Canvas",
+            title: "Taller de Escritura Colaborativa",
+            how: "Canvas permite seleccionar un párrafo y pedirle que lo haga más poético, corto o divertido:",
+            text: "Abre un documento en Canvas. Tengo esta idea para un artículo o relato: [escribe tu idea en 2 líneas]. Créame un esquema en 4 bloques y redacta el primer borrador dejando espacio para que yo lo edite."
+          },
+          {
+            badge: "🎨 Creación de Imágenes",
+            title: "Carteles, Portadas e Ilustraciones",
+            how: "Describe el estilo artístico, la luz y los colores para obtener resultados espectaculares:",
+            text: "Crea una ilustración editorial minimalista y elegante para la portada de un cuaderno de viajes: una maleta vintage abierta de la que salen mapas antiguos, una brújula dorada y flores silvestres sobre fondo crema."
+          },
+          {
+            badge: "🎵 Música y Letras",
+            title: "Letra + Estilo Musical Listo para Probar",
+            how: "Genera la estructura musical completa para usarla después en generadores de audio:",
+            text: "Escríbeme la letra original de una canción acústica íntima sobre el paso del tiempo y las amistades que duran toda la vida. Añade al principio una descripción del ritmo, instrumentos y estilo vocal."
+          },
+          {
+            badge: "🧠 Lluvia de Ideas",
+            title: "El Método de los 6 Sombreros",
+            how: "Pon a prueba cualquier proyecto personal o evento desde varios ángulos:",
+            text: "Quiero organizar [un club de lectura / un taller / un proyecto personal]. Analiza la idea desde 3 puntos de vista: 1) Lo más ilusionante, 2) Los posibles problemas prácticos, y 3) Tres ideas originales para hacerlo inolvidable."
+          },
+          {
+            badge: "📄 Análisis de Estilo",
+            title: "Aprender de tus Autores Favoritos",
+            how: "Pega un fragmento de un texto tuyo para recibir consejos constructivos:",
+            text: "Lee este texto que he escrito. No lo reescribas entero; dime qué es lo que mejor funciona y dame 3 sugerencias concretas para darle más ritmo y fuerza emocional: [pega tu texto]."
+          },
+          {
+            badge: "🎙️ Gemini Live (Voz)",
+            title: "Entrevista Creativa en Voz Alta",
+            how: "Ideal para grabar tus memorias o estructurar un proyecto hablando sin escribir:",
+            text: "Quiero ordenar mis ideas para un proyecto creativo. Hazme preguntas una a una sobre lo que quiero lograr, toma nota mental de mis respuestas y al final hazme un resumen estructurado."
+          }
+        ]
+      }
+    };
+
+    // Estado global de la aplicación
+    let currentPersona = 'leisure';
+    let currentChapter = 1;
+    let memoryPercent = 25;
+
+    // =========================================================================
+    // 3. CONTROL DE ACCESIBILIDAD, SUBIR ARRIBA Y PERFIL CAMALEÓNICO
+    // =========================================================================
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleScrollVisibility() {
+      const btn = document.getElementById('btn-scroll-top');
+      if (!btn) return;
+      if (window.scrollY > 240) {
+        btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        btn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      } else {
+        btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        btn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      }
+    }
+
+    function setFontSize(size) {
+      const html = document.documentElement;
+      html.classList.remove('font-large', 'font-xlarge');
+      if (size === 'large') html.classList.add('font-large');
+      if (size === 'xlarge') html.classList.add('font-xlarge');
+
+      const map = {
+        normal: 'btn-font-normal',
+        large: 'btn-font-large',
+        xlarge: 'btn-font-xlarge'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (key === size) {
+          el.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        } else {
+          el.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900';
+        }
+      });
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      const icon = document.getElementById('eye-care-icon');
+      const label = document.getElementById('eye-care-label');
+      if (icon && label) {
+        icon.textContent = isDark ? '☀️' : '👁️';
+        label.textContent = isDark ? 'Modo día' : 'Protege vista';
+      }
+      showToast(isDark ? 'Modo Protege vista activado para descansar los ojos.' : 'Modo día claro activado.');
+    }
+
+    function setPersona(personaKey, userTriggered = false) {
+      currentPersona = personaKey;
+      const data = PERSONA_DATA[personaKey];
+      if (!data) return;
+
+      // Actualizar botones superiores
+      document.querySelectorAll('.persona-btn').forEach(btn => {
+        if (btn.dataset.persona === personaKey) {
+          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm';
+        } else {
+          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400';
+        }
+      });
+
+      // Actualizar Hero Intro e indicadores de perfil activo
+      document.getElementById('hero-title').textContent = data.title;
+      document.getElementById('hero-body').innerHTML = data.introHtml;
+
+      const heroBadge = document.getElementById('hero-persona-badge');
+      if (heroBadge) heroBadge.textContent = `Perfil: ${data.label}`;
+
+      const chap6Pill = document.getElementById('chapter6-persona-pill');
+      if (chap6Pill) chap6Pill.textContent = data.label;
+
+      // Actualizar Simulador del Capítulo 6
+      setPromptStep(1);
+
+      // Renderizar tarjetas de ejemplos prácticos del Capítulo 6
+      const grid = document.getElementById('prompts-grid');
+      grid.innerHTML = '';
+      data.prompts.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 flex flex-col justify-between gap-4 hover:border-purple-400 transition';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-bold">${item.badge}</span>
+              <span class="text-xs text-slate-400 font-mono">#${idx + 1}</span>
+            </div>
+            <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${item.title}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${item.how}</p>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-100 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 italic leading-relaxed">
+              "${item.text}"
+            </div>
+          </div>
+          <button type="button" class="copy-card-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" /></svg>
+            <span>Copiar ejemplo para Gemini</span>
+          </button>
+        `;
+        card.querySelector('.copy-card-btn').addEventListener('click', () => copyPromptText(item.text));
+        grid.appendChild(card);
+      });
+
+      // Si el usuario pulsó un botón de Modo Camaleón, subir arriba, resaltar portada y avisar
+      if (userTriggered) {
+        scrollToTop();
+        const heroEl = document.getElementById('hero-intro');
+        if (heroEl) {
+          heroEl.classList.add('ring-4', 'ring-purple-400/60');
+          setTimeout(() => heroEl.classList.remove('ring-4', 'ring-purple-400/60'), 1400);
+        }
+        showToast(`Modo Camaleón: "${data.label}" activado. Portada y ejemplos actualizados.`);
+      }
+    }
+
+    // =========================================================================
+    // 3. CONTROL DE PERFIL CAMALEÓNICO
+    // =========================================================================
+    function setPersona(personaKey) {
+      currentPersona = personaKey;
+      const data = PERSONA_DATA[personaKey];
+      if (!data) return;
+
+      // Actualizar botones superiores
+      document.querySelectorAll('.persona-btn').forEach(btn => {
+        if (btn.dataset.persona === personaKey) {
+          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm';
+        } else {
+          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400';
+        }
+      });
+
+      // Actualizar Hero Intro
+      document.getElementById('hero-title').textContent = data.title;
+      document.getElementById('hero-body').innerHTML = data.introHtml;
+
+      // Actualizar Simulador del Capítulo 6
+      setPromptStep(1);
+
+      // Renderizar tarjetas de ejemplos prácticos del Capítulo 6
+      const grid = document.getElementById('prompts-grid');
+      grid.innerHTML = '';
+      data.prompts.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 flex flex-col justify-between gap-4 hover:border-purple-400 transition';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-bold">${item.badge}</span>
+              <span class="text-xs text-slate-400 font-mono">#${idx + 1}</span>
+            </div>
+            <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${item.title}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${item.how}</p>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-100 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 italic leading-relaxed">
+              "${item.text}"
+            </div>
+          </div>
+          <button type="button" class="copy-card-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" /></svg>
+            <span>Copiar ejemplo para Gemini</span>
+          </button>
+        `;
+        card.querySelector('.copy-card-btn').addEventListener('click', () => copyPromptText(item.text));
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 4. NAVEGACIÓN POR CAPÍTULOS Y PAGINACIÓN
+    // =========================================================================
+    function switchChapter(num) {
+      const totalChapters = 7;
+      if (num < 1 || num > totalChapters) return;
+      currentChapter = num;
+      document.getElementById('chapter-counter').textContent = `Página ${num} de ${totalChapters}`;
+
+      // Mostrar solo el capítulo seleccionado
+      document.querySelectorAll('.chapter-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById(`chapter-${num}`);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+      }
+
+      // Actualizar estilos de botones superiores de capítulo
+      document.querySelectorAll('.chap-btn').forEach(btn => {
+        const btnNum = parseInt(btn.dataset.chapter, 10);
+        const spanClass = btnNum === 7 ? ' col-span-2 sm:col-span-1' : '';
+        if (btnNum === num) {
+          btn.className = `chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md${spanClass}`;
+        } else {
+          btn.className = `chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400${spanClass}`;
+        }
+      });
+
+      // Actualizar barra de paginación inferior
+      document.querySelectorAll('.page-num-btn').forEach(btn => {
+        const pNum = parseInt(btn.dataset.page, 10);
+        if (pNum === num) {
+          btn.className = 'page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm';
+        } else {
+          btn.className = 'page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100 dark:hover:bg-slate-700';
+        }
+      });
+
+      const prevBtn = document.getElementById('btn-page-prev');
+      const nextBtn = document.getElementById('btn-page-next');
+      if (prevBtn) prevBtn.disabled = (num === 1);
+      if (nextBtn) nextBtn.disabled = (num === totalChapters);
+
+      // Desplazar suavemente hacia la barra de navegación
+      const navEl = document.getElementById('chapter-nav');
+      if (navEl) {
+        const y = navEl.getBoundingClientRect().top + window.scrollY - 125;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVIDADES ESPECÍFICAS DE CAPÍTULOS
+    // =========================================================================
+    // Capítulo 2: Simulador Transformer (Cerradura vs Luz)
+    function setTransformerMode(mode) {
+      const btnOld = document.getElementById('btn-tf-old');
+      const btnNew = document.getElementById('btn-tf-new');
+      const explanation = document.getElementById('tf-explanation');
+
+      if (mode === 'old') {
+        btnOld.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-purple-600 text-white shadow-sm';
+        btnNew.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm border border-purple-200 dark:border-slate-600';
+        explanation.innerHTML = `<strong>Mirando por la cerradura (Antes de 2017):</strong> Los programas antiguos leían palabra por palabra de izquierda a derecha. Al llegar a <em>"Fui al banco..."</em>, todavía no sabían el final de la frase y muchas veces traducían "banco" como una entidad financiera, metiendo la pata.`;
+      } else {
+        btnNew.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-purple-600 text-white shadow-sm';
+        btnOld.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm border border-purple-200 dark:border-slate-600';
+        explanation.innerHTML = `<strong>Con la luz encendida (Transformer):</strong> La IA lee <em>toda la frase a la vez</em>. Conecta la palabra <strong>"banco"</strong> con <strong>"sentarme"</strong> y <strong>"pies"</strong>, así que sabe al instante que hablas de un asiento del parque y no de una sucursal bancaria. Por eso entiende el doble sentido, el humor y el contexto como una persona.`;
+      }
+    }
+
+    // Capítulo 5: Simulador de Mochila de Memoria (Contexto)
+    function updateMemoryUI() {
+      const bar = document.getElementById('memory-bar');
+      const status = document.getElementById('memory-status');
+      bar.style.width = `${memoryPercent}%`;
+
+      if (memoryPercent <= 50) {
+        bar.className = 'h-full bg-emerald-500 transition-all duration-300';
+        status.className = 'text-sm font-medium text-emerald-700 dark:text-emerald-400';
+        status.textContent = `Mochila al ${memoryPercent}%: La IA recuerda perfectamente todo lo que habéis hablado desde el principio.`;
+      } else if (memoryPercent < 100) {
+        bar.className = 'h-full bg-purple-500 transition-all duration-300';
+        status.className = 'text-sm font-medium text-purple-700 dark:text-purple-400';
+        status.textContent = `Mochila al ${memoryPercent}%: El chat empieza a ser muy largo. Si cambias de tema ahora, puede mezclar ideas antiguas.`;
+      } else {
+        bar.className = 'h-full bg-rose-500 transition-all duration-300';
+        status.className = 'text-sm font-bold text-rose-700 dark:text-rose-400';
+        status.textContent = `¡Mochila llena al 100%! La IA empieza a olvidar lo que le dijiste el primer día. Truco: Pulsa "Abrir Chat Nuevo".`;
+      }
+    }
+
+    function addMemoryLoad() {
+      memoryPercent = Math.min(100, memoryPercent + 25);
+      updateMemoryUI();
+    }
+
+    function resetMemoryLoad() {
+      memoryPercent = 10;
+      updateMemoryUI();
+      showToast('¡Chat nuevo abierto! Memoria limpia y fresca para un nuevo tema.');
+    }
+
+    // Capítulo 6: Simulador de Prompt (Novato -> Gurú)
+    function setPromptStep(step) {
+      const steps = PERSONA_DATA[currentPersona].simSteps;
+      const item = steps[step - 1];
+      if (!item) return;
+
+      document.getElementById('sim-prompt-text').textContent = item.prompt;
+      document.getElementById('sim-response-text').innerHTML = item.response;
+
+      document.querySelectorAll('.pstep-btn').forEach(btn => {
+        if (parseInt(btn.dataset.step, 10) === step) {
+          btn.className = 'pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+        }
+      });
+    }
+
+    // Capítulo 7: Línea Temporal de Evolución y Hype
+    const TIMELINE_MILESTONES = [
+      {
+        era: '1950 · La primera gran pregunta',
+        hype: 'Nivel de Hype: Curiosidad científica',
+        title: 'Alan Turing plantea: "¿Pueden pensar las máquinas?"',
+        desc: 'Mucho antes de que existieran los ordenadores personales o internet, el matemático británico Alan Turing diseñó el famoso "Test de Turing": si conversas por escrito con alguien detrás de una cortina y no sabes si es humano o máquina, esa máquina demuestra comportamiento inteligente. ¡Llevamos más de 75 años construyendo lo que hoy usas en tu móvil!'
+      },
+      {
+        era: '1956 · El bautizo oficial',
+        hype: 'Nivel de Hype: Primer gran entusiasmo',
+        title: 'Conferencia de Dartmouth: Nace el término "Inteligencia Artificial"',
+        desc: 'Un grupo de jóvenes científicos se reunió un verano en Estados Unidos convencidos de que en pocos años lograrían que las máquinas tradujeran idiomas y razonaran como personas. Tenían razón en la dirección, aunque tardaría décadas de paciencia en hacerse realidad.'
+      },
+      {
+        era: 'Años 70 y 80 · Los "Inviernos de la IA"',
+        hype: 'Nivel de Hype: Bajón y silencio mediático',
+        title: 'Cuando se prometió demasiado pronto y tocó investigar en silencio',
+        desc: 'Como los ordenadores de aquella época tenían menos memoria que un reloj digital actual, las promesas exageradas se enfriaron y se retiraron fondos. A esas épocas se les llamó "Inviernos de la IA". Pero por debajo, los científicos siguieron creando las redes neuronales artificiales.'
+      },
+      {
+        era: '1997 - 2012 · El despertar de los datos',
+        hype: 'Nivel de Hype: Sorpresa mundial puntual',
+        title: 'De ganar al ajedrez (Deep Blue) a reconocer fotos',
+        desc: 'En 1997 una máquina venció al campeón mundial de ajedrez Gary Kasparov calculando millones de jugadas por segundo. Años después, gracias a internet y a tarjetas gráficas potentes, la IA aprendió por fin a distinguir un gato de un perro en una fotografía.'
+      },
+      {
+        era: '2017 - Hoy · La revolución de los Transformers',
+        hype: 'Nivel de Hype: Máximo histórico en todo el mundo',
+        title: 'La IA aprende a conversar, ver y crear contigo',
+        desc: 'Con la invención de la arquitectura Transformer (2017) y la potencia actual, la IA dejó de ser cosa de laboratorios para entrar en el bolsillo de cualquier persona. Hoy Gemini entiende tu voz, lee documentos, dibuja y razona paso a paso.'
+      },
+      {
+        era: 'Horizonte Futuro · La integración invisible',
+        hype: 'Nivel de Hype: De la novedad a la normalidad cotidiana',
+        title: 'Cuando dejaremos de llamarlo "IA" y será como la electricidad',
+        desc: 'Igual que hoy nadie dice "voy a usar un aparato con electricidad" sino "voy a poner una lavadora", dentro de unos años la IA estará integrada de forma natural y discreta en nuestros hogares, electrodomésticos, coches y asistentes personales.'
+      }
+    ];
+
+    function selectTimelineNode(idx) {
+      const item = TIMELINE_MILESTONES[idx];
+      if (!item) return;
+
+      document.getElementById('td-era').textContent = item.era;
+      document.getElementById('td-hype').textContent = item.hype;
+      document.getElementById('td-title').textContent = item.title;
+      document.getElementById('td-desc').textContent = item.desc;
+
+      // Actualizar nodos del SVG
+      for (let i = 0; i < TIMELINE_MILESTONES.length; i++) {
+        const ring = document.getElementById(`tnode-ring-${i}`);
+        if (ring) {
+          if (i === idx) {
+            ring.setAttribute('r', '9');
+            ring.setAttribute('fill', '#7c3aed');
+            ring.setAttribute('stroke', '#ffffff');
+          } else {
+            ring.setAttribute('r', '7');
+            ring.setAttribute('fill', '#ffffff');
+            ring.setAttribute('stroke', '#7c3aed');
+          }
+        }
+      }
+
+      // Actualizar botones rápidos
+      document.querySelectorAll('.tpill-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white transition';
+        } else {
+          btn.className = 'tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition';
+        }
+      });
+    }
+
+    // Capítulo 7: Comparador Hoy vs Mañana en los 3 pilares del futuro
+    const FUTURE_PILLARS = [
+      {
+        today: '<strong>Hoy:</strong> Algunos frigoríficos llevan una pantalla en la puerta o te avisan si dejas la puerta abierta, pero tú sigues apuntando la lista en un papel y revisando fechas de caducidad a mano.',
+        tomorrow: '<strong>El frigorífico sabrá lo que tienes dentro y lo que necesita tu cuerpo:</strong> cámaras internas y sensores detectarán qué alimentos van a caducar para que no tires comida, cruzarán tus gustos con tus analíticas médicas (por ejemplo, bajo en sal) y te sugerirán la cena exacta o prepararán el pedido al súper automáticamente.'
+      },
+      {
+        today: '<strong>Hoy:</strong> Tenemos robots aspiradores redondos que limpian el suelo muy bien y esquivan cables, pero no tienen brazos ni pueden recoger objetos del suelo ni ayudar en otras tareas.',
+        tomorrow: '<strong>De limpiar el suelo a echar una mano real en casa:</strong> robots domésticos ágiles capaces de recoger la mesa, doblar la ropa, cargar las bolsas pesadas de la compra o detectar si alguien sufre una caída y avisar al instante. Permitirán vivir en nuestra propia casa con total independencia y dignidad muchos más años.'
+      },
+      {
+        today: '<strong>Hoy:</strong> Tú tienes que abrir la aplicación, escribir o hablar primero y pedirle cada tarea una por una; si no le preguntas, el asistente espera quieto.',
+        tomorrow: '<strong>Un jefe de gabinete discreto que te devuelve horas de vida:</strong> ya no tendrás que pedirle cada cosa. Filtrará llamadas comerciales molestas antes de que suene el teléfono, te resumirá por la mañana solo las noticias de tus temas favoritos y te recordará: <em>"Hoy es el santo de tu amiga Rosa, ¿quieres que le enviemos una postal?"</em>.'
+      }
+    ];
+
+    function setFutureMode(pillarIdx, mode) {
+      const data = FUTURE_PILLARS[pillarIdx];
+      if (!data) return;
+
+      const textEl = document.getElementById(`fut-text-${pillarIdx}`);
+      const btnToday = document.getElementById(`fut-btn-${pillarIdx}-today`);
+      const btnTomorrow = document.getElementById(`fut-btn-${pillarIdx}-tomorrow`);
+
+      if (textEl) textEl.innerHTML = data[mode];
+      if (btnToday && btnTomorrow) {
+        if (mode === 'today') {
+          btnToday.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition';
+          btnTomorrow.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition';
+        } else {
+          btnTomorrow.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition';
+          btnToday.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition';
+        }
+      }
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('scroll', handleScrollVisibility, { passive: true });
+    window.addEventListener('DOMContentLoaded', () => {
+      setPersona('leisure', false);
+      selectTimelineNode(0);
+      switchChapter(1);
+      handleScrollVisibility();
+    });
+  </script>
+</body>
+</html>
