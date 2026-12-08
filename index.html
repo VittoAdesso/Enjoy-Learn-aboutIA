@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aprende Disfrutando</title>
+  <title>Guía y Ayuda de Inteligencia Artificial · Aprende Disfrutando</title>
   <!-- Favicon SVG inline con destello morado/índigo -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%239333ea'/%3E%3Cstop offset='100%25' stop-color='%23c026d3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12l4.5 15.5L52 32l-15.5 4.5L32 52l-4.5-15.5L12 32l15.5-4.5z' fill='%23ffffff'/%3E%3Ccircle cx='47' cy='17' r='3.5' fill='%23f5d0fe'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
@@ -73,6 +73,97 @@
   <!-- NOTIFICACIÓN FLOTANTE (TOAST) PARA COPIADO Y AVISOS -->
   <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
 
+  <!-- MENÚ DESPLEGABLE DE CAPÍTULOS (HAMBURGUESA / ÍNDICE RÁPIDO PARA MÓVIL Y ESCRITORIO) -->
+  <div id="chapter-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <!-- Fondo oscuro que cierra el menú al tocar fuera -->
+    <div onclick="toggleChapterDrawer(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- Panel lateral deslizable con botones grandes y claros -->
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white dark:bg-slate-900 shadow-2xl border-l border-purple-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto z-10">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-purple-100 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Índice de la guía</span>
+            <h2 id="drawer-title" class="font-serif text-xl font-bold text-slate-900 dark:text-white">Elige un capítulo</h2>
+          </div>
+          <button onclick="toggleChapterDrawer(false)" class="px-3.5 py-2 rounded-xl bg-purple-50 dark:bg-slate-800 hover:bg-purple-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition flex items-center gap-1.5" aria-label="Cerrar índice">
+            <span>✕</span>
+            <span>Cerrar</span>
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          Toca cualquier tarjeta para saltar directamente a ese tema:
+        </p>
+
+        <!-- Listado grande y táctil de los 7 capítulos -->
+        <div class="space-y-2.5" id="drawer-chapters-list">
+          <button onclick="switchChapter(1)" data-drawer-chapter="1" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md">
+            <span class="text-2xl shrink-0">🛸</span>
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-sm block">1. Ciencia Ficción y Niveles</span>
+              <span class="text-xs opacity-85 block truncate">De Los Supersónicos a la IA actual</span>
+            </div>
+          </button>
+
+          <button onclick="switchChapter(2)" data-drawer-chapter="2" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
+            <span class="text-2xl shrink-0">🧠</span>
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-sm block">2. Cómo Funciona y Datos</span>
+              <span class="text-xs opacity-75 block truncate">Transformers, caja negra, nube y privacidad</span>
+            </div>
+          </button>
+
+          <button onclick="switchChapter(3)" data-drawer-chapter="3" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
+            <span class="text-2xl shrink-0">⚙️</span>
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-sm block">3. Procesos, Agentes y Voz</span>
+              <span class="text-xs opacity-75 block truncate">Automatizaciones y vendedores telefónicos</span>
+            </div>
+          </button>
+
+          <button onclick="switchChapter(4)" data-drawer-chapter="4" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
+            <span class="text-2xl shrink-0">👓</span>
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-sm block">4. Gafas, Gadgets y Robots</span>
+              <span class="text-xs opacity-75 block truncate">Inventos reales y Gemini Live con cámara</span>
+            </div>
+          </button>
+
+          <button onclick="switchChapter(5)" data-drawer-chapter="5" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
+            <span class="text-2xl shrink-0">🔋</span>
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-sm block">5. Límites, Consumo y Precio</span>
+              <span class="text-xs opacity-75 block truncate">Mochila de memoria y gratis vs. de pago</span>
+            </div>
+          </button>
+
+          <button onclick="switchChapter(6)" data-drawer-chapter="6" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
+            <span class="text-2xl shrink-0">🪄</span>
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-sm block">6. Taller Práctico Gemini</span>
+              <span class="text-xs opacity-75 block truncate">Ejemplos listos para copiar y trucos clave</span>
+            </div>
+          </button>
+
+          <button onclick="switchChapter(7)" data-drawer-chapter="7" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
+            <span class="text-2xl shrink-0">🔭</span>
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-sm block">7. Evolución, Cine y Futuro</span>
+              <span class="text-xs opacity-75 block truncate">Gráfico desde 1950 y proyección a futuro</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5 border-t border-purple-100 dark:border-slate-800">
+        <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-purple-100 dark:bg-purple-950/60 text-purple-900 dark:text-purple-200 font-bold text-sm flex items-center justify-center gap-2 hover:bg-purple-200 transition">
+          <span>✨ Abrir Gemini en otra ventana</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- BOTÓN FLOTANTE PARA SUBIR ARRIBA AL HACER SCROLL -->
   <button
     id="btn-scroll-top"
@@ -96,24 +187,24 @@
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
           </svg>
-        </div>
-        <div>
-          <span class="font-serif font-bold text-base sm:text-lg leading-tight block text-slate-900 dark:text-white">Guía y Ayuda de IA con Gemini</span>
-          <span class="text-xs text-slate-500 dark:text-slate-400 block">Fundamentos atemporales · Sin tecnicismos</span>
-        </div>
-      </div>
-
-      <!-- Controles de Lectura: Tamaño de letra + Protege vista -->
-      <div class="flex items-center gap-2">
+      <!-- Controles de Lectura: Tamaño de letra + Protege vista + Menú Capítulos -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <div class="flex items-center bg-purple-50 dark:bg-slate-800 p-1 rounded-xl border border-purple-200/70 dark:border-slate-700" role="group" aria-label="Tamaño de letra">
-          <button onclick="setFontSize('normal')" id="btn-font-normal" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" title="Letra normal">A</button>
-          <button onclick="setFontSize('large')" id="btn-font-large" class="px-2.5 py-1.5 rounded-lg text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra grande">A+</button>
-          <button onclick="setFontSize('xlarge')" id="btn-font-xlarge" class="px-2.5 py-1.5 rounded-lg text-base font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra muy grande">A++</button>
+          <button onclick="setFontSize('normal')" id="btn-font-normal" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" title="Letra normal">A</button>
+          <button onclick="setFontSize('large')" id="btn-font-large" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra grande">A+</button>
+          <button onclick="setFontSize('xlarge')" id="btn-font-xlarge" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-sm sm:text-base font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra muy grande">A++</button>
         </div>
 
-        <button onclick="toggleDarkMode()" id="btn-eye-care" class="px-3 py-2 rounded-xl bg-purple-100 dark:bg-purple-900/60 border border-purple-200 dark:border-purple-700 text-purple-900 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-800/70 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold shadow-sm" title="Activar o desactivar modo descanso visual" aria-label="Protege vista">
+        <button onclick="toggleDarkMode()" id="btn-eye-care" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-purple-100 dark:bg-purple-900/60 border border-purple-200 dark:border-purple-700 text-purple-900 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-800/70 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold shadow-sm" title="Activar o desactivar modo descanso visual" aria-label="Protege vista">
           <span id="eye-care-icon">👁️</span>
           <span id="eye-care-label">Protege vista</span>
+        </button>
+
+        <button onclick="toggleChapterDrawer(true)" id="btn-open-drawer" class="px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white transition flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm" aria-label="Abrir índice de capítulos">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <span>Capítulos</span>
         </button>
       </div>
     </div>
@@ -124,17 +215,17 @@
         <span class="text-xs font-semibold uppercase tracking-wider text-purple-800/80 dark:text-purple-300 flex items-center gap-1.5 shrink-0">
           <span>🦎</span> Modo Camaleón (adapta ejemplos):
         </span>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="persona-selector">
-          <button onclick="setPersona('leisure', true)" data-persona="leisure" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm">
+        <div class="flex flex-wrap items-center gap-1.5" id="persona-selector">
+          <button onclick="setPersona('leisure', true)" data-persona="leisure" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm">
             🌿 Tiempo Libre y Disfrute
           </button>
-          <button onclick="setPersona('curious', true)" data-persona="curious" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
+          <button onclick="setPersona('curious', true)" data-persona="curious" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
             🚀 Mentes Curiosas
           </button>
-          <button onclick="setPersona('home', true)" data-persona="home" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
+          <button onclick="setPersona('home', true)" data-persona="home" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
             🏡 Vida Práctica y Hogar
           </button>
-          <button onclick="setPersona('creative', true)" data-persona="creative" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
+          <button onclick="setPersona('creative', true)" data-persona="creative" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
             🎨 Taller Creativo
           </button>
         </div>
@@ -165,37 +256,37 @@
           <div id="hero-body" class="space-y-3 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
             <p>
               Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.
-            </p>
-            <p>
-              Piensa en <strong>Gemini</strong> (o ChatGPT) no como un programa informático frío, sino como <strong>un compañero de tertulia incansable</strong>: alguien que se ha leído todas las bibliotecas del mundo, que sabe cocinar, planificar viajes, traducir cartas difíciles del banco, contar historias y charlar contigo a las tres de la tarde o a las dos de la madrugada. Nunca tiene prisa, nunca se cansa si le pides que te repita algo tres veces y nunca te juzga.
-            </p>
-          </div>
-
-          <!-- Regla de oro para practicar -->
-          <div class="mt-4 p-4 rounded-2xl bg-white/85 dark:bg-slate-950/70 border border-purple-200/80 dark:border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start gap-3">
-              <span class="text-2xl shrink-0">🪟</span>
-              <div class="text-sm">
-                <strong class="text-slate-900 dark:text-white block">El secreto para aprender sin agobios: "Las Dos Ventanas"</strong>
-                <span class="text-slate-600 dark:text-slate-400">Ten esta guía abierta en un lado y <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-purple-700 dark:text-purple-400 hover:text-purple-600">gemini.google.com</a> en otro (o cambia de app en el móvil). Pulsa <strong>"Copiar"</strong> en cualquier ejemplo y pégalo allí.</span>
-              </div>
-            </div>
-            <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm transition shadow-sm">
-              <span>Abrir Gemini</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NAVEGACIÓN POR CAPÍTULOS (TABS CLAROS Y ORDENADOS) -->
-    <nav aria-label="Capítulos de la guía" class="space-y-2">
+    <!-- NAVEGACIÓN POR CAPÍTULOS (BARRA RÁPIDA EN MÓVIL + CUADRÍCULA EN ESCRITORIO) -->
+    <nav id="chapter-nav" aria-label="Capítulos de la guía" class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Elige un capítulo para explorar a tu ritmo</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Explora a tu ritmo</span>
         <span id="chapter-counter" class="text-xs font-bold text-purple-700 dark:text-purple-400">Página 1 de 7</span>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="chapter-nav">
+
+      <!-- Barra móvil súper clara e intuitiva (oculta en pantallas medianas/grandes) -->
+      <div class="flex md:hidden items-center gap-2">
+        <button onclick="switchChapter(currentChapter - 1)" id="mobile-chap-prev" class="px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-slate-800 text-purple-800 dark:text-purple-300 font-bold text-sm shadow-sm disabled:opacity-40" aria-label="Capítulo anterior">
+          ←
+        </button>
+
+        <button onclick="toggleChapterDrawer(true)" class="flex-1 min-w-0 p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md flex items-center justify-between gap-2 text-left">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="mobile-chap-icon" class="text-xl shrink-0">🛸</span>
+            <div class="min-w-0">
+              <span class="text-[11px] uppercase tracking-wider opacity-85 block font-semibold">Toca para cambiar de tema</span>
+              <span id="mobile-chap-title" class="text-xs font-bold block truncate">1. Ciencia Ficción y Niveles</span>
+            </div>
+          </div>
+          <span class="shrink-0 px-2 py-1 rounded-lg bg-white/20 text-xs font-bold">☰ Ver 7</span>
+        </button>
+
+        <button onclick="switchChapter(currentChapter + 1)" id="mobile-chap-next" class="px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-slate-800 text-purple-800 dark:text-purple-300 font-bold text-sm shadow-sm disabled:opacity-40" aria-label="Capítulo siguiente">
+          →
+        </button>
+      </div>
+
+      <!-- Cuadrícula completa para tablet y ordenador -->
+      <div class="hidden md:grid md:grid-cols-4 lg:grid-cols-7 gap-2">
         <button onclick="switchChapter(1)" data-chapter="1" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md">
           <span class="text-lg">🛸</span>
           <span class="text-xs font-bold leading-snug">1. Ciencia Ficción y Niveles</span>
@@ -220,7 +311,7 @@
           <span class="text-lg">🪄</span>
           <span class="text-xs font-bold leading-snug">6. Taller Práctico Gemini</span>
         </button>
-        <button onclick="switchChapter(7)" data-chapter="7" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400 col-span-2 sm:col-span-1">
+        <button onclick="switchChapter(7)" data-chapter="7" class="chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400">
           <span class="text-lg">🔭</span>
           <span class="text-xs font-bold leading-snug">7. Evolución, Cine y Futuro</span>
         </button>
@@ -1108,453 +1199,51 @@
   <!-- LÓGICA INTERACTIVA DE LA APLICACIÓN -->
   <script>
     // =========================================================================
-    // 1. ESTADO GLOBAL Y DATOS CAMALEÓNICOS POR PERFIL
+    // 4. NAVEGACIÓN POR CAPÍTULOS, MENÚ HAMBURGUESA Y PAGINACIÓN
     // =========================================================================
-    let currentChapter = 1;
-    let currentPersona = 'leisure';
-    let memoryPercent = 25;
-
-    const PERSONA_DATA = {
-      leisure: {
-        label: '🌿 Tiempo Libre y Disfrute',
-        title: 'Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)',
-        introHtml: `
-          <p>
-            Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.
-          </p>
-          <p>
-            Piensa en <strong>Gemini</strong> (o ChatGPT) no como un programa informático frío, sino como <strong>un compañero de tertulia incansable</strong>: alguien que se ha leído todas las bibliotecas del mundo, que sabe cocinar, planificar viajes, traducir cartas difíciles del banco, contar historias y charlar contigo a las tres de la tarde o a las dos de la madrugada. Nunca tiene prisa, nunca se cansa si le pides que te repita algo tres veces y nunca te juzga.
-          </p>
-        `,
-        simSteps: [
-          {
-            prompt: '"Dime qué puedo hacer hoy."',
-            response: '"Puedes leer un libro, salir a caminar, ver una película, cocinar algo rico o llamar a un amigo." <em>(Aburrido y muy general, ¿verdad?)</em>'
-          },
-          {
-            prompt: '"Tengo la tarde libre, llueve fuera y me apetece algo tranquilo en casa sin pantallas ni estrés. Dame 3 ideas originales."',
-            response: '"1) Preparar una cata casera de tés o cafés con música suave, 2) Empezar un cuaderno de recuerdos o recetas familiares, 3) Escuchar un audiolibro de misterio mientras ordenas fotos antiguas." <em>(¡Mucho mejor!)</em>'
-          },
-          {
-            prompt: '"Actúa como un anfitrión cultural con mucho encanto. Tengo la tarde lluviosa libre y me gusta la historia y la buena comida. Propónme un plan casero de 2 horas paso a paso con una receta sencilla y una historia curiosa para acompañar."',
-            response: '"¡Qué tarde tan apetecible! Paso 1 (30 min): Prepara unas torrijas templadas o un chocolate especiado al estilo del siglo XVIII. Paso 2: Mientras lo disfrutas, te cuento la fascinante historia de cómo llegó el cacao a Europa..." <em>(¡Pura magia personalizada!)</em>'
-          }
-        ],
-        prompts: [
-          {
-            badge: '✈️ Viajes y Paseos',
-            title: 'Escapada cultural sin prisas ni cuestas',
-            how: 'Pega este texto en Gemini y cambia [Ciudad o Región] por el destino que te apetezca:',
-            text: 'Quiero hacer una escapada tranquila de 3 días a [Ciudad o Región]. Me gusta la historia, los paseos bonitos sin cuestas imposibles, los mercados tradicionales y comer bien en sitios auténticos (nada de comida rápida). Hazme un itinerario relajado día por día con recomendaciones de platos típicos.'
-          },
-          {
-            badge: '📷 Cámara / Fotos',
-            title: 'El traductor paciente de papeles médicos o bancos',
-            how: 'Haz una foto a una carta o análisis (tapando tu nombre), adjúntala con el botón + y pega esto:',
-            text: 'Hazme de traductor paciente. Explícame qué dice este documento en un lenguaje cotidiano y claro, sin tecnicismos. Divídelo en: 1) Qué significa en resumen, 2) Si hay algo importante a lo que prestar atención, y 3) Tres preguntas inteligentes que debería hacerle a mi médico o al banco.'
-          },
-          {
-            badge: '📚 Tertulia Literaria',
-            title: 'Recomendador de libros y películas a tu gusto',
-            how: 'Cuéntale una obra que te encantó y deja que acierte con tu próximo descubrimiento:',
-            text: 'Me encantó el libro o la película [Título que te guste] por cómo retrata a sus personajes y su ambiente. Recomiéndame 3 obras parecidas que enganchen desde el principio, sin destriparme el final, y dime por qué crees que me van a gustar.'
-          },
-          {
-            badge: '🎙️ Voz / Gemini Live',
-            title: 'Charla de sobremesa mientras paseas o cocinas',
-            how: 'Abre Gemini en el móvil, pulsa el icono de las ondas de voz (Live) y dile esto en voz alta:',
-            text: 'Hoy me apetece charlar un rato mientras doy un paseo. Cuéntame 3 curiosidades históricas sorprendentes sobre la vida cotidiana hace cien años y pregúntame qué opino de cada una.'
-          },
-          {
-            badge: '🎨 Crear Imágenes',
-            title: 'Diseña una postal única en acuarela',
-            how: 'Prueba la capacidad artística de Gemini pidiéndole una ilustración con estilo:',
-            text: 'Dibuja una ilustración luminosa estilo acuarela de un jardín mediterráneo lleno de lavanda y limoneros, con una mesa de madera bajo una pérgola y dos tazas de té humeante al atardecer.'
-          },
-          {
-            badge: '🎵 Música y Canvas',
-            title: 'Compón una canción alegre para celebrar',
-            how: 'Pídele la letra y los acordes/estilo para cantar o usar en una app musical:',
-            text: 'Escríbeme la letra de una canción alegre y con humor estilo bolero o rumba suave celebrando el placer de tener tiempo libre y no tener que poner el despertador nunca más.'
-          }
-        ]
-      },
-      curious: {
-        label: '🚀 Mentes Curiosas',
-        title: 'Tu laboratorio de superpoderes para imaginar, crear y descubrir',
-        introHtml: `
-          <p>
-            Imagina tener un equipo entero de científicos, dibujantes, programadores, músicos y guionistas sentado contigo en la mesa, listo para construir cualquier idea que se te pase por la cabeza en segundos. <strong>Eso es exactamente lo que tienes delante.</strong>
-          </p>
-          <p>
-            La Inteligencia Artificial no sirve para hacer trampas ni para dejar de pensar; sirve para <strong>multiplicar tu curiosidad</strong>. Puedes pedirle que te explique cómo funciona un agujero negro como si tuvieras 10 años, inventar videojuegos de aventuras, crear ilustraciones épicas o aprender a programar tu primera web paso a paso.
-          </p>
-        `,
-        simSteps: [
-          {
-            prompt: '"Explícame qué es un agujero negro."',
-            response: '"Un agujero negro es una región del espacio con una gravedad tan intensa que nada, ni siquiera la luz, puede escapar de él." <em>(Correcto, pero suena a libro de texto aburrido.)</em>'
-          },
-          {
-            prompt: '"Explícame qué es un agujero negro de forma divertida usando una comparación con cosas cotidianas."',
-            response: '"Imagina una cama elástica: si pones una canica, se hunde un poco; si pones una bola de bolos súper pesada, hace un pozo tan profundo que cualquier canica que pase cerca cae dentro sin poder subir." <em>(¡Ahora sí se entiende!)</em>'
-          },
-          {
-            prompt: '"Actúa como el comandante de una nave espacial exploradora. Explícame qué pasaría si nos acercamos demasiado a un agujero negro, divídelo en 3 fases emocionantes y hazme una pregunta final para ver si entendí cómo funciona la gravedad."',
-            response: '"¡Atención tripulación! Fase 1: El reloj de la cabina empieza a ir más lento que en la Tierra... ¿Sabrías decirme por qué ni siquiera el rayo láser de nuestra linterna puede salir?" <em>(¡Aprender jugando!)</em>'
-          }
-        ],
-        prompts: [
-          {
-            badge: '🎮 Juego Interactivo',
-            title: 'Aventura gráfica donde tú decides la historia',
-            how: 'Pega este texto en Gemini y juega tomando decisiones en cada turno:',
-            text: 'Quiero jugar a una aventura interactiva de misterio y exploración en una isla perdida. Sé el narrador: descríbeme la primera escena con mucha emoción y dame 3 opciones numeradas (A, B o C) para que yo elija qué hacer a continuación. Espera mi respuesta antes de seguir.'
-          },
-          {
-            badge: '🧠 Tutor Genial',
-            title: 'Entiende cualquier tema difícil en 2 minutos',
-            how: 'Cambia [Tema] por cualquier cosa (los volcanes, el ADN, las fracciones, la electricidad):',
-            text: 'Explícame cómo funciona [Tema] como si tuviéramos 12 años y estuviéramos haciendo un experimento divertido. Usa ejemplos de la vida real y al final ponme un reto de 2 preguntas para comprobar si lo he pillado.'
-          },
-          {
-            badge: '📷 Cámara / Curiosidad',
-            title: 'Detective de naturaleza y objetos con fotos',
-            how: 'Haz una foto a un insecto, una piedra, una planta o un circuito, adjúntala y pregunta:',
-            text: 'Mira esta foto. Dime qué es exactamente, cuéntame 3 datos alucinantes sobre ello que casi nadie sepa y dime si es peligroso o inofensivo.'
-          },
-          {
-            badge: '💻 Código y Canvas',
-            title: 'Crea tu primer minijuego en pantalla',
-            how: 'Usa Gemini en el ordenador para ver cómo escribe el código y lo ejecuta al instante:',
-            text: 'Crea en Canvas un juego sencillo y colorido en un solo archivo HTML donde tenga que atrapar estrellas que caen del cielo con el ratón o el dedo, con contador de puntos y récord.'
-          },
-          {
-            badge: '🎨 Arte Digital',
-            title: 'Diseña personajes y mundos de ciencia ficción',
-            how: 'Pídele imágenes detalladas describiendo luz, estilo y escenario:',
-            text: 'Crea una ilustración estilo película de animación moderna de un pequeño robot explorador con mochila solar descubriendo un bosque bioluminiscente de noche lleno de luciérnagas azules.'
-          },
-          {
-            badge: '🎵 Música y Rap',
-            title: 'Compón un rap para memorizar un tema de clase',
-            how: 'Convierte apuntes aburridos en una canción pegadiza:',
-            text: 'Escríbeme un rap con ritmo pegadizo y rimas ingeniosas para aprenderme los planetas del Sistema Solar en orden desde el Sol hacia fuera.'
-          }
-        ]
-      },
-      home: {
-        label: '🏡 Vida Práctica y Hogar',
-        title: 'Tu asistente personal para resolver líos domésticos y ahorrar tiempo',
-        introHtml: `
-          <p>
-            ¿Una lavadora con un código de error misterioso? ¿Una nevera medio vacía a las nueve de la noche? ¿Una carta del seguro escrita en un idioma imposible? <strong>Se acabó perder la tarde buscando soluciones.</strong>
-          </p>
-          <p>
-            Gemini funciona como ese amigo manitas, organizado y paciente que siempre sabe qué hacer. Puedes enseñarle fotos de lo que tienes delante, pedirle que te organice el menú semanal con lista de la compra o que redacte por ti una reclamación educada pero firme en diez segundos.
-          </p>
-        `,
-        simSteps: [
-          {
-            prompt: '"Dame ideas para cenar."',
-            response: '"Puedes hacer una ensalada, tortilla francesa, pasta con tomate o pechuga a la plancha." <em>(Demasiado típico.)</em>'
-          },
-          {
-            prompt: '"Tengo en la nevera calabacín, huevos, un trozo de queso y pechuga de pollo. Quiero una cena rápida en 15 minutos sin manchar mucho."',
-            response: '"Puedes hacer unos rollitos de calabacín a la plancha rellenos de pollo y queso fundido, o un revuelto cremoso de calabacín con taquitos de pollo." <em>(¡Ya aprovechas lo que tienes!)</em>'
-          },
-          {
-            prompt: '"Actúa como un chef práctico de cocina casera. Con calabacín, huevos, queso y pollo, dame 2 recetas saludables para cenar en 15 minutos. Indícame los pasos numerados, el tiempo exacto y qué sartén usar para fregar lo mínimo."',
-            response: '"Receta 1: Sartén única de calabacín dorado con pollo y corazón de queso (14 min). Paso 1: En una sola sartén antiadherente..." <em>(¡Solución lista para cocinar!)</em>'
-          }
-        ],
-        prompts: [
-          {
-            badge: '🥗 Cocina de Aprovechamiento',
-            title: 'Recetas con foto a tu nevera abierta',
-            how: 'Haz una foto al interior de tu nevera o despensa, adjúntala con + y pega esto:',
-            text: 'Mira lo que tengo en la nevera. Sugiéreme 2 recetas sabrosas, fáciles y saludables para comer hoy sin tener que bajar a comprar nada. Dime los pasos claros y el tiempo aproximado.'
-          },
-          {
-            badge: '🔧 Manitas en Casa',
-            title: 'Identifica averías, plantas o etiquetas con la cámara',
-            how: 'Fotografía el piloto encendido de un electrodoméstico, una mancha o una planta:',
-            text: 'Mira esta foto. Dime qué significa este aviso o qué le ocurre a lo que ves, y dame una solución segura paso a paso que pueda hacer yo en casa sin estropearlo.'
-          },
-          {
-            badge: '✉️ Cartas y Gestiones',
-            title: 'Redacta reclamaciones o correos impecables',
-            how: 'Explica tu problema con tus palabras y deja que Gemini le dé tono profesional:',
-            text: 'Necesito escribir un correo electrónico educado pero firme a [nombre de la empresa/compañía] porque [explica qué ha pasado]. Pide una solución clara y deja hueco para mis datos.'
-          },
-          {
-            badge: '📅 Organización Semanal',
-            title: 'Menú semanal equilibrado + lista de la compra',
-            how: 'Ahorra tiempo y dinero organizando toda la semana de un golpe:',
-            text: 'Organízame un menú semanal de lunes a viernes (comidas y cenas) variado, mediterráneo y rápido de preparar para [número] personas. Al final, agrúpame todos los ingredientes en una lista de la compra ordenada por secciones del súper.'
-          },
-          {
-            badge: '🎙️ Manos Libres',
-            title: 'Guía de voz paso a paso mientras cocinas o arreglas algo',
-            how: 'Activa Gemini Live por voz en el móvil para no tocar la pantalla con las manos manchadas:',
-            text: 'Voy a preparar una bechamel sin grumos. Guíame paso a paso por voz y espera a que yo te diga "listo" antes de pasar al siguiente paso.'
-          },
-          {
-            badge: '🪴 Decoración Visual',
-            title: 'Visualiza cómo quedaría un cambio en tu salón o terraza',
-            how: 'Haz una foto a un rincón de tu casa, adjúntala y pídele ideas:',
-            text: 'Mira esta foto de mi rincón de casa. Dame 3 ideas económicas y acogedoras para darle más luz y calidez con plantas, textiles y mejor iluminación.'
-          }
-        ]
-      },
-      creative: {
-        label: '🎨 Taller Creativo',
-        title: 'Tu estudio de arte, escritura y música sin límites técnicos',
-        introHtml: `
-          <p>
-            Siempre has tenido historias en la cabeza, recuerdos que merecen ser escritos, ideas para regalos especiales o ganas de pintar sin saber dibujar una línea recta. <strong>Ahora tienes el taller creativo más completo del mundo.</strong>
-          </p>
-          <p>
-            Con <strong>Gemini</strong> y su espacio de trabajo <strong>Canvas</strong> puedes escribir relatos a cuatro manos, pulir discursos emotivos, generar ilustraciones en cualquier estilo artístico y componer letras de canciones personalizadas para sorprender a tu gente.
-          </p>
-        `,
-        simSteps: [
-          {
-            prompt: '"Escríbeme un discurso para una boda."',
-            response: '"Queridos novios, hoy es un día muy especial en el que celebramos vuestro amor..." <em>(Suena a plantilla copiada de internet.)</em>'
-          },
-          {
-            prompt: '"Quiero escribir un discurso breve de 2 minutos para la boda de mi sobrina Laura. Somos muy cercanos, nos encanta viajar juntos y quiero que sea emotivo pero con un toque de humor."',
-            response: '"Querida Laura, desde aquel primer viaje en el que perdimos el tren supe que contigo la vida iba a ser una gran aventura..." <em>(¡Mucho más auténtico!)</em>'
-          },
-          {
-            prompt: '"Abre un documento en Canvas. Actúa como un editor literario cercano. Quiero escribir un discurso de 2 minutos para la boda de mi sobrina Laura. Antes de redactarlo, hazme 4 preguntas rápidas sobre anécdotas nuestras para que quede inolvidable."',
-            response: '"¡Me encanta la idea! Para que todos se emocionen y rían contigo, cuéntame primero: 1) ¿Cuál es vuestro recuerdo más divertido juntas?..." <em>(¡Trabajo profesional a medida!)</em>'
-          }
-        ],
-        prompts: [
-          {
-            badge: '✍️ Escritura en Canvas',
-            title: 'Escribe memorias, cuentos o discursos a cuatro manos',
-            how: 'En ordenador, activa el botón Canvas en Gemini para editar el texto párrafo a párrafo:',
-            text: 'Abre un documento en Canvas. Quiero escribir un relato corto y emotivo sobre [tema o recuerdo familiar]. Hazme primero 4 preguntas breves para conocer los detalles y después redacta el primer borrador con un estilo cálido y literario.'
-          },
-          {
-            badge: '🎨 Estudio de Pintura',
-            title: 'Crea ilustraciones y portadas en cualquier estilo',
-            how: 'Prueba a combinar técnicas artísticas (óleo, acuarela, grabado, cómic):',
-            text: 'Crea una ilustración artística estilo óleo impresionista luminoso de una librería antigua junto al mar al atardecer, con gatos durmiendo entre pilas de libros y luz dorada entrando por el ventanal.'
-          },
-          {
-            badge: '🎵 Composición Musical',
-            title: 'Letra y estructura de una canción dedicada',
-            how: 'Ideal para cumpleaños, aniversarios o para llevar la letra a Suno/Udio:',
-            text: 'Compón la letra completa (con estrofas y estribillo pegadizo) de una canción acústica alegre dedicada a [Nombre], mencionando que le encanta [afición 1] y [afición 2]. Añade al principio el estilo musical recomendado.'
-          },
-          {
-            badge: '📸 Inspiración Visual',
-            title: 'Convierte una foto tuya en una historia o poema',
-            how: 'Adjunta una foto de un paisaje o un objeto antiguo con el botón + y pega esto:',
-            text: 'Observa los detalles, la luz y la atmósfera de esta fotografía. Escribe un poema breve o un microrrelato evocador inspirado en lo que transmite esta escena.'
-          },
-          {
-            badge: '🎭 Lluvia de Ideas',
-            title: 'Desbloquea tu creatividad con asociaciones locas',
-            how: 'Cuando estés atascado con un proyecto, un regalo o una historia:',
-            text: 'Necesito 5 ideas originales y fuera de lo común para [hacer un regalo especial / empezar una novela / decorar una fiesta]. Ordénalas de la más sencilla a la más sorprendente.'
-          },
-          {
-            badge: '🎙️ Entrevista Creativa',
-            title: 'Graba tus recuerdos hablando y conviértelos en libro',
-            how: 'Usa el micrófono de Gemini para contar una anécdota de tu infancia desordenadamente:',
-            text: 'Te voy a contar por voz un recuerdo de mi juventud tal y como me venga a la cabeza. Después, ordénalo y redáctalo como si fuera el capítulo de una novela autobiográfica, manteniendo mis expresiones.'
-          }
-        ]
-      }
+    const CHAPTER_META = {
+      1: { icon: '🛸', title: '1. Ciencia Ficción y Niveles' },
+      2: { icon: '🧠', title: '2. Cómo Funciona y Datos' },
+      3: { icon: '⚙️', title: '3. Procesos, Agentes y Voz' },
+      4: { icon: '👓', title: '4. Gafas, Gadgets y Robots' },
+      5: { icon: '🔋', title: '5. Límites, Consumo y Precio' },
+      6: { icon: '🪄', title: '6. Taller Práctico Gemini' },
+      7: { icon: '🔭', title: '7. Evolución, Cine y Futuro' }
     };
 
-    // =========================================================================
-    // 2. NOTIFICACIONES FLOTANTES Y COPIADO AL PORTAPAPELES
-    // =========================================================================
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto bg-slate-900 dark:bg-purple-950 text-white border border-purple-400/50 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-2';
-      toast.innerHTML = `<span class="text-base shrink-0">✨</span><span>${message}</span>`;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('opacity-0', 'translate-y-2');
-        toast.classList.add('opacity-100', 'translate-y-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    function copyPromptText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('¡Ejemplo copiado! Pégalo ahora en Gemini.');
-        }).catch(() => {
-          fallbackCopyText(text);
-        });
+    function toggleChapterDrawer(open) {
+      const drawer = document.getElementById('chapter-drawer');
+      if (!drawer) return;
+      if (open) {
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
       } else {
-        fallbackCopyText(text);
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
       }
     }
 
-    function fallbackCopyText(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('¡Ejemplo copiado! Pégalo ahora en Gemini.');
-      } catch (err) {
-        showToast('Selecciona el texto y cópialo manualmente.');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // =========================================================================
-    // 3. ACCESIBILIDAD, BOTÓN SUBIR Y MODO CAMALEÓN
-    // =========================================================================
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function handleScrollVisibility() {
-      const btn = document.getElementById('btn-scroll-top');
-      if (!btn) return;
-      if (window.scrollY > 280) {
-        btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-        btn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-      } else {
-        btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-        btn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-      }
-    }
-
-    function setFontSize(size) {
-      const html = document.documentElement;
-      html.classList.remove('font-large', 'font-xlarge');
-      if (size === 'large') html.classList.add('font-large');
-      if (size === 'xlarge') html.classList.add('font-xlarge');
-
-      const map = {
-        normal: 'btn-font-normal',
-        large: 'btn-font-large',
-        xlarge: 'btn-font-xlarge'
-      };
-      Object.entries(map).forEach(([key, id]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (key === size) {
-          el.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
-        } else {
-          el.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900';
-        }
-      });
-    }
-
-    function toggleDarkMode() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
-      const icon = document.getElementById('eye-care-icon');
-      const label = document.getElementById('eye-care-label');
-      if (icon && label) {
-        icon.textContent = isDark ? '☀️' : '👁️';
-        label.textContent = isDark ? 'Modo día' : 'Protege vista';
-      }
-      showToast(isDark ? 'Modo Protege vista activado para descansar los ojos.' : 'Modo día claro activado.');
-    }
-
-    function setPersona(personaKey, userTriggered = false) {
-      currentPersona = personaKey;
-      const data = PERSONA_DATA[personaKey];
-      if (!data) return;
-
-      // Actualizar botones superiores
-      document.querySelectorAll('.persona-btn').forEach(btn => {
-        if (btn.dataset.persona === personaKey) {
-          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm';
-        } else {
-          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400';
-        }
-      });
-
-      // Actualizar Hero Intro e indicadores de perfil activo
-      document.getElementById('hero-title').textContent = data.title;
-      document.getElementById('hero-body').innerHTML = data.introHtml;
-
-      const heroBadge = document.getElementById('hero-persona-badge');
-      if (heroBadge) heroBadge.textContent = `Perfil: ${data.label}`;
-
-      const chap6Pill = document.getElementById('chapter6-persona-pill');
-      if (chap6Pill) chap6Pill.textContent = data.label;
-
-      // Actualizar Simulador del Capítulo 6
-      setPromptStep(1);
-
-      // Renderizar tarjetas de ejemplos prácticos del Capítulo 6
-      const grid = document.getElementById('prompts-grid');
-      if (grid) {
-        grid.innerHTML = '';
-        data.prompts.forEach((item, idx) => {
-          const card = document.createElement('div');
-          card.className = 'p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 flex flex-col justify-between gap-4 hover:border-purple-400 transition';
-          card.innerHTML = `
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-bold">${item.badge}</span>
-                <span class="text-xs text-slate-400 font-mono">#${idx + 1}</span>
-              </div>
-              <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${item.title}</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${item.how}</p>
-              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-100 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 italic leading-relaxed">
-                "${item.text}"
-              </div>
-            </div>
-            <button type="button" class="copy-card-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" /></svg>
-              <span>Copiar ejemplo para Gemini</span>
-            </button>
-          `;
-          card.querySelector('.copy-card-btn').addEventListener('click', () => copyPromptText(item.text));
-          grid.appendChild(card);
-        });
-      }
-
-      // Si el usuario pulsó un botón de Modo Camaleón, subir arriba, resaltar portada y avisar
-      if (userTriggered) {
-        scrollToTop();
-        const heroEl = document.getElementById('hero-intro');
-        if (heroEl) {
-          heroEl.classList.add('ring-4', 'ring-purple-400/60');
-          setTimeout(() => heroEl.classList.remove('ring-4', 'ring-purple-400/60'), 1400);
-        }
-        showToast(`Modo Camaleón: "${data.label}" activado. Portada y ejemplos actualizados.`);
-      }
-    }
-
-    // =========================================================================
-    // 4. NAVEGACIÓN POR CAPÍTULOS Y PAGINACIÓN
-    // =========================================================================
     function switchChapter(num, shouldScroll = true) {
       const totalChapters = 7;
       if (num < 1 || num > totalChapters) return;
       currentChapter = num;
       document.getElementById('chapter-counter').textContent = `Página ${num} de ${totalChapters}`;
+
+      // Cerrar menú desplegable si estaba abierto
+      toggleChapterDrawer(false);
+
+      // Actualizar barra rápida móvil
+      const meta = CHAPTER_META[num];
+      if (meta) {
+        const mIcon = document.getElementById('mobile-chap-icon');
+        const mTitle = document.getElementById('mobile-chap-title');
+        if (mIcon) mIcon.textContent = meta.icon;
+        if (mTitle) mTitle.textContent = meta.title;
+      }
+      const mPrev = document.getElementById('mobile-chap-prev');
+      const mNext = document.getElementById('mobile-chap-next');
+      if (mPrev) mPrev.disabled = (num === 1);
+      if (mNext) mNext.disabled = (num === totalChapters);
 
       // Mostrar solo el capítulo seleccionado
       document.querySelectorAll('.chapter-panel').forEach(panel => {
@@ -1565,14 +1254,23 @@
         activePanel.classList.remove('hidden');
       }
 
-      // Actualizar estilos de botones superiores de capítulo
+      // Actualizar estilos de botones superiores de capítulo (escritorio)
       document.querySelectorAll('.chap-btn').forEach(btn => {
         const btnNum = parseInt(btn.dataset.chapter, 10);
-        const spanClass = btnNum === 7 ? ' col-span-2 sm:col-span-1' : '';
         if (btnNum === num) {
-          btn.className = `chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md${spanClass}`;
+          btn.className = 'chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md';
         } else {
-          btn.className = `chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400${spanClass}`;
+          btn.className = 'chap-btn text-left p-3 rounded-2xl border transition flex flex-col justify-between gap-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-purple-100 dark:border-slate-800 hover:border-purple-400';
+        }
+      });
+
+      // Actualizar tarjeta activa dentro del menú hamburguesa
+      document.querySelectorAll('.drawer-chap-btn').forEach(btn => {
+        const dNum = parseInt(btn.dataset.drawerChapter, 10);
+        if (dNum === num) {
+          btn.className = 'drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md';
+        } else {
+          btn.className = 'drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400';
         }
       });
 
@@ -1791,6 +1489,9 @@
 
     // Inicialización al cargar la página
     window.addEventListener('scroll', handleScrollVisibility, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleChapterDrawer(false);
+    });
     window.addEventListener('DOMContentLoaded', () => {
       setPersona('leisure', false);
       selectTimelineNode(0);
