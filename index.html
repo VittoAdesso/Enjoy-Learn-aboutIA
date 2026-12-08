@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aprende Disfrutando</title>
+  <title>Aprende disfrutando</title>
   <!-- Favicon SVG inline con destello morado/índigo -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%239333ea'/%3E%3Cstop offset='100%25' stop-color='%23c026d3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12l4.5 15.5L52 32l-15.5 4.5L32 52l-4.5-15.5L12 32l15.5-4.5z' fill='%23ffffff'/%3E%3Ccircle cx='47' cy='17' r='3.5' fill='%23f5d0fe'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
@@ -31,34 +31,26 @@
     }
   </script>
   <style>
-    /* Escalado fluido de fuente para accesibilidad (A / A+ / A++) */
     html {
       font-size: 16px;
       transition: font-size 0.2s ease;
     }
     html.font-large {
-      font-size: 18.5px;
+      font-size: 18px;
     }
     html.font-xlarge {
-      font-size: 21px;
+      font-size: 20px;
     }
-
-    /* Animaciones suaves para transiciones de capítulos y tarjetas */
+    body {
+      overflow-x: hidden;
+    }
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .animate-chapter {
-      animation: fadeSlideUp 0.35s ease-out forwards;
+      animation: fadeSlideUp 0.3s ease-out forwards;
     }
-
-    /* Ocultar barra de scroll horizontal en pestañas manteniendo desplazamiento táctil */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -70,84 +62,87 @@
 </head>
 <body class="bg-paper text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-purple-200 selection:text-slate-900 transition-colors duration-300">
 
-  <!-- NOTIFICACIÓN FLOTANTE (TOAST) PARA COPIADO Y AVISOS -->
-  <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+  <div id="toast-container" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 z-50 flex flex-col gap-2 pointer-events-none sm:max-w-sm"></div>
 
-  <!-- MENÚ DESPLEGABLE DE CAPÍTULOS (HAMBURGUESA / ÍNDICE RÁPIDO PARA MÓVIL Y ESCRITORIO) -->
+  <!-- MENÚ DESPLEGABLE (HAMBURGUESA) CON CAPÍTULOS, MODO CAMALEÓN Y TAMAÑO DE LETRA -->
   <div id="chapter-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <!-- Fondo oscuro que cierra el menú al tocar fuera -->
-    <div onclick="toggleChapterDrawer(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+    <div onclick="toggleChapterDrawer(false)" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs"></div>
 
-    <!-- Panel lateral deslizable con botones grandes y claros -->
-    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white dark:bg-slate-900 shadow-2xl border-l border-purple-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto z-10">
+    <div class="fixed inset-y-0 right-0 max-w-md w-[90vw] sm:w-full bg-white dark:bg-slate-900 shadow-2xl border-l border-purple-200 dark:border-slate-800 p-5 flex flex-col justify-between overflow-y-auto z-10">
       <div class="space-y-5">
         <div class="flex items-center justify-between gap-3 pb-3 border-b border-purple-100 dark:border-slate-800">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Índice de la guía</span>
-            <h2 id="drawer-title" class="font-serif text-xl font-bold text-slate-900 dark:text-white">Elige un capítulo</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Menú rápido</span>
+            <h2 id="drawer-title" class="font-serif text-xl font-bold text-slate-900 dark:text-white">Índice de Capítulos</h2>
           </div>
-          <button onclick="toggleChapterDrawer(false)" class="px-3.5 py-2 rounded-xl bg-purple-50 dark:bg-slate-800 hover:bg-purple-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition flex items-center gap-1.5" aria-label="Cerrar índice">
-            <span>✕</span>
-            <span>Cerrar</span>
+          <button onclick="toggleChapterDrawer(false)" class="px-3.5 py-2 rounded-xl bg-purple-100 dark:bg-slate-800 hover:bg-purple-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold text-sm transition">
+            ✕ Cerrar
           </button>
         </div>
 
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-          Toca cualquier tarjeta para saltar directamente a ese tema:
-        </p>
+        <!-- Ajuste de tamaño de letra accesible dentro del menú para móvil -->
+        <div class="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Tamaño de letra:</span>
+          <div class="flex items-center bg-white dark:bg-slate-900 p-1 rounded-xl border border-purple-200/70 dark:border-slate-700">
+            <button onclick="setFontSize('normal')" class="font-btn-normal px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-600 text-white">A</button>
+            <button onclick="setFontSize('large')" class="font-btn-large px-2.5 py-1 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300">A+</button>
+            <button onclick="setFontSize('xlarge')" class="font-btn-xlarge px-2.5 py-1 rounded-lg text-base font-bold text-slate-700 dark:text-slate-300">A++</button>
+          </div>
+        </div>
 
-        <!-- Listado grande y táctil de los 7 capítulos -->
-        <div class="space-y-2.5" id="drawer-chapters-list">
-          <button onclick="switchChapter(1)" data-drawer-chapter="1" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md">
-            <span class="text-2xl shrink-0">🛸</span>
+        <!-- Listado de los 7 capítulos -->
+        <div class="space-y-2" id="drawer-chapters-list">
+          <button onclick="switchChapter(1)" data-drawer-chapter="1" class="drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-sm">
+            <span class="text-xl shrink-0">🛸</span>
             <div class="min-w-0 flex-1">
               <span class="font-bold text-sm block">1. Ciencia Ficción y Niveles</span>
               <span class="text-xs opacity-85 block truncate">De Los Supersónicos a la IA actual</span>
             </div>
           </button>
 
-          <button onclick="switchChapter(2)" data-drawer-chapter="2" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
-            <span class="text-2xl shrink-0">🧠</span>
+          <button onclick="switchChapter(2)" data-drawer-chapter="2" class="drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700">
+            <span class="text-xl shrink-0">🧠</span>
             <div class="min-w-0 flex-1">
               <span class="font-bold text-sm block">2. Cómo Funciona y Datos</span>
               <span class="text-xs opacity-75 block truncate">Transformers, caja negra, nube y privacidad</span>
             </div>
           </button>
 
-          <button onclick="switchChapter(3)" data-drawer-chapter="3" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
-            <span class="text-2xl shrink-0">⚙️</span>
+          <button onclick="switchChapter(3)" data-drawer-chapter="3" class="drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700">
+            <span class="text-xl shrink-0">⚙️</span>
             <div class="min-w-0 flex-1">
               <span class="font-bold text-sm block">3. Procesos, Agentes y Voz</span>
               <span class="text-xs opacity-75 block truncate">Automatizaciones y vendedores telefónicos</span>
             </div>
           </button>
 
-          <button onclick="switchChapter(4)" data-drawer-chapter="4" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
-            <span class="text-2xl shrink-0">👓</span>
+          <button onclick="switchChapter(4)" data-drawer-chapter="4" class="drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700">
+            <span class="text-xl shrink-0">👓</span>
             <div class="min-w-0 flex-1">
               <span class="font-bold text-sm block">4. Gafas, Gadgets y Robots</span>
               <span class="text-xs opacity-75 block truncate">Inventos reales y Gemini Live con cámara</span>
             </div>
           </button>
 
-          <button onclick="switchChapter(5)" data-drawer-chapter="5" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
-            <span class="text-2xl shrink-0">🔋</span>
+          <button onclick="switchChapter(5)" data-drawer-chapter="5" class="drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700">
+            <span class="text-xl shrink-0">🔋</span>
             <div class="min-w-0 flex-1">
               <span class="font-bold text-sm block">5. Límites, Consumo y Precio</span>
               <span class="text-xs opacity-75 block truncate">Mochila de memoria y gratis vs. de pago</span>
             </div>
           </button>
 
-          <button onclick="switchChapter(6)" data-drawer-chapter="6" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
-            <span class="text-2xl shrink-0">🪄</span>
+          <button onclick="switchChapter(6)" data-drawer-chapter="6" class="drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700">
+            <span class="text-xl shrink-0">🪄</span>
             <div class="min-w-0 flex-1">
               <span class="font-bold text-sm block">6. Taller Práctico Gemini</span>
               <span class="text-xs opacity-75 block truncate">Ejemplos listos para copiar y trucos clave</span>
             </div>
           </button>
 
-          <button onclick="switchChapter(7)" data-drawer-chapter="7" class="drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400">
-            <span class="text-2xl shrink-0">🔭</span>
+          <button onclick="switchChapter(7)" data-drawer-chapter="7" class="drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700">
+            <span class="text-xl shrink-0">🔭</span>
             <div class="min-w-0 flex-1">
               <span class="font-bold text-sm block">7. Evolución, Cine y Futuro</span>
               <span class="text-xs opacity-75 block truncate">Gráfico desde 1950 y proyección a futuro</span>
@@ -156,131 +151,156 @@
         </div>
       </div>
 
-      <div class="pt-5 mt-5 border-t border-purple-100 dark:border-slate-800">
-        <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-purple-100 dark:bg-purple-950/60 text-purple-900 dark:text-purple-200 font-bold text-sm flex items-center justify-center gap-2 hover:bg-purple-200 transition">
-          <span>✨ Abrir Gemini en otra ventana</span>
+      <div class="pt-4 mt-4 border-t border-purple-100 dark:border-slate-800">
+        <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-purple-100 dark:bg-purple-950/70 text-purple-900 dark:text-purple-200 font-bold text-sm flex items-center justify-center gap-2 hover:bg-purple-200 transition">
+          <span>✨ Abrir Gemini en otra pestaña</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- BOTÓN FLOTANTE PARA SUBIR ARRIBA AL HACER SCROLL -->
+  <!-- BOTÓN FLOTANTE PARA SUBIR ARRIBA -->
   <button
     id="btn-scroll-top"
     onclick="scrollToTop()"
-    aria-label="Subir al inicio de la página"
-    title="Subir arriba"
-    class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-xl border border-purple-300/40 flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+    aria-label="Subir al inicio"
+    class="fixed bottom-5 right-4 z-40 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs sm:text-sm shadow-xl border border-purple-300/40 flex items-center gap-1.5 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
   >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
-    </svg>
-    <span>Subir</span>
+    <span>↑ Subir</span>
   </button>
 
-  <!-- BARRA SUPERIOR STICKY: IDENTIDAD, CAMALEÓN Y ACCESIBILIDAD -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/95 backdrop-blur-md border-b border-purple-100 dark:border-slate-800 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo / Título -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 text-white flex items-center justify-center shadow-md shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+  <!-- BARRA SUPERIOR COMPACTA Y RESPONSIVE (UNA SOLA FILA LIMPIA EN MÓVIL) -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-purple-100 dark:border-slate-800 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Marca compacta -->
+      <a href="#top" onclick="scrollToTop(); return false;" class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
           </svg>
-      <!-- Controles de Lectura: Tamaño de letra + Protege vista + Menú Capítulos -->
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <div class="flex items-center bg-purple-50 dark:bg-slate-800 p-1 rounded-xl border border-purple-200/70 dark:border-slate-700" role="group" aria-label="Tamaño de letra">
-          <button onclick="setFontSize('normal')" id="btn-font-normal" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" title="Letra normal">A</button>
-          <button onclick="setFontSize('large')" id="btn-font-large" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra grande">A+</button>
-          <button onclick="setFontSize('xlarge')" id="btn-font-xlarge" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-sm sm:text-base font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900" title="Letra muy grande">A++</button>
+        </div>
+        <div class="min-w-0">
+          <span class="font-serif font-bold text-sm sm:text-lg text-slate-900 dark:text-white block truncate">Guía y Ayuda IA</span>
+          <span class="text-[11px] text-purple-700 dark:text-purple-300 hidden sm:block truncate">Fundamentos y práctica con Gemini</span>
+        </div>
+      </a>
+
+      <!-- Botones esenciales siempre visibles y sin desbordar -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Tamaño letra visible en tablet/escritorio -->
+        <div class="hidden md:flex items-center bg-purple-50 dark:bg-slate-800 p-1 rounded-xl border border-purple-200/70 dark:border-slate-700">
+          <button onclick="setFontSize('normal')" class="font-btn-normal px-2 py-1 rounded-lg text-xs font-bold bg-purple-600 text-white">A</button>
+          <button onclick="setFontSize('large')" class="font-btn-large px-2 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300">A+</button>
+          <button onclick="setFontSize('xlarge')" class="font-btn-xlarge px-2 py-1 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300">A++</button>
         </div>
 
-        <button onclick="toggleDarkMode()" id="btn-eye-care" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-purple-100 dark:bg-purple-900/60 border border-purple-200 dark:border-purple-700 text-purple-900 dark:text-purple-200 hover:bg-purple-200 dark:hover:bg-purple-800/70 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold shadow-sm" title="Activar o desactivar modo descanso visual" aria-label="Protege vista">
+        <!-- Botón Protege Vista (Modo Oscuro) -->
+        <button onclick="toggleDarkMode()" id="btn-eye-care" class="px-2.5 sm:px-3 py-2 rounded-xl bg-purple-100 dark:bg-purple-900/70 border border-purple-200 dark:border-purple-700 text-purple-900 dark:text-purple-100 hover:bg-purple-200 dark:hover:bg-purple-800 transition flex items-center gap-1.5 text-xs font-bold shadow-xs">
           <span id="eye-care-icon">👁️</span>
           <span id="eye-care-label">Protege vista</span>
         </button>
 
-        <button onclick="toggleChapterDrawer(true)" id="btn-open-drawer" class="px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white transition flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm" aria-label="Abrir índice de capítulos">
+        <!-- Botón Hamburguesa Capítulos -->
+        <button onclick="toggleChapterDrawer(true)" class="px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white transition flex items-center gap-1.5 text-xs font-bold shadow-sm">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
           </svg>
-          <span>Capítulos</span>
+          <span>Menú</span>
         </button>
-      </div>
-    </div>
-
-    <!-- SELECTOR CAMALEÓNICO DE PERFIL -->
-    <div class="bg-purple-50/60 dark:bg-slate-900/95 border-t border-purple-100 dark:border-slate-800 px-4 py-2">
-      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <span class="text-xs font-semibold uppercase tracking-wider text-purple-800/80 dark:text-purple-300 flex items-center gap-1.5 shrink-0">
-          <span>🦎</span> Modo Camaleón (adapta ejemplos):
-        </span>
-        <div class="flex flex-wrap items-center gap-1.5" id="persona-selector">
-          <button onclick="setPersona('leisure', true)" data-persona="leisure" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm">
-            🌿 Tiempo Libre y Disfrute
-          </button>
-          <button onclick="setPersona('curious', true)" data-persona="curious" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
-            🚀 Mentes Curiosas
-          </button>
-          <button onclick="setPersona('home', true)" data-persona="home" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
-            🏡 Vida Práctica y Hogar
-          </button>
-          <button onclick="setPersona('creative', true)" data-persona="creative" class="persona-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
-            🎨 Taller Creativo
-          </button>
-        </div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-10 space-y-8">
+  <main id="top" class="max-w-5xl mx-auto px-3.5 sm:px-4 py-5 sm:py-8 space-y-6 sm:space-y-8">
+
+    <!-- TARJETA DE MODO CAMALEÓN (DENTRO DEL CONTENIDO PARA NO COMERSE LA PANTALLA EN MÓVIL) -->
+    <section aria-label="Selector de perfil camaleónico" class="rounded-2xl bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-slate-800 p-3.5 sm:p-4 shadow-xs space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
+          <span>🦎</span> Elige tu perfil (Modo Camaleón):
+        </span>
+        <span id="active-persona-status" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Adaptado a: Tiempo Libre y Disfrute
+        </span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="persona-selector">
+        <button onclick="setPersona('leisure', true)" data-persona="leisure" class="persona-btn px-3 py-2 rounded-xl text-xs font-bold transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs text-center">
+          🌿 Tiempo Libre
+        </button>
+        <button onclick="setPersona('curious', true)" data-persona="curious" class="persona-btn px-3 py-2 rounded-xl text-xs font-bold transition bg-purple-50/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-purple-200/80 dark:border-slate-700 text-center">
+          🚀 Mentes Curiosas
+        </button>
+        <button onclick="setPersona('home', true)" data-persona="home" class="persona-btn px-3 py-2 rounded-xl text-xs font-bold transition bg-purple-50/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-purple-200/80 dark:border-slate-700 text-center">
+          🏡 Vida y Hogar
+        </button>
+        <button onclick="setPersona('creative', true)" data-persona="creative" class="persona-btn px-3 py-2 rounded-xl text-xs font-bold transition bg-purple-50/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-purple-200/80 dark:border-slate-700 text-center">
+          🎨 Taller Creativo
+        </button>
+      </div>
+    </section>
 
     <!-- SECCIÓN 0: INTRODUCCIÓN EFECTO WOOOW -->
-    <section id="hero-intro" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50 via-purple-50/80 to-fuchsia-50/50 dark:from-slate-900 dark:via-purple-950/30 dark:to-slate-900 border border-purple-200/80 dark:border-purple-500/30 p-6 sm:p-10 shadow-sm transition-all duration-300">
-      <div class="flex flex-col lg:flex-row gap-8 items-start justify-between">
-        <div class="space-y-4 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-semibold">
-              <span>✨ Bienvenida a la revolución más amable de la historia</span>
-            </div>
-            <button onclick="switchChapter(6)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 text-xs font-bold hover:bg-purple-100 dark:hover:bg-slate-700 transition">
-              <span id="hero-persona-badge">Perfil: 🌿 Tiempo Libre y Disfrute</span>
-              <span>· Ir a sus ejemplos →</span>
-            </button>
-          </div>
+    <section id="hero-intro" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50 via-purple-50/80 to-fuchsia-50/50 dark:from-slate-900 dark:via-purple-950/40 dark:to-slate-900 border border-purple-200/80 dark:border-purple-500/30 p-5 sm:p-9 shadow-sm transition-all duration-300">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 text-purple-800 dark:text-purple-200 text-xs font-bold">
+            ✨ Bienvenida a la revolución más amable
+          </span>
+          <button onclick="switchChapter(6)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 text-xs font-bold hover:bg-purple-100 dark:hover:bg-slate-700 transition">
+            <span id="hero-persona-badge">🌿 Tiempo Libre</span>
+            <span>· Ver ejemplos →</span>
+          </button>
+        </div>
 
-          <h1 id="hero-title" class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
-            Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)
-          </h1>
+        <h1 id="hero-title" class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+          Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)
+        </h1>
 
-          <div id="hero-body" class="space-y-3 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
-            <p>
-              Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.
-    <!-- NAVEGACIÓN POR CAPÍTULOS (BARRA RÁPIDA EN MÓVIL + CUADRÍCULA EN ESCRITORIO) -->
+        <div id="hero-body" class="space-y-3 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+          <p>
+            Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.
+          </p>
+          <p>
+            Piensa en Gemini no como un programa informático frío, sino como <strong>un compañero de tertulia incansable</strong>: alguien que ha leído todas las bibliotecas del mundo, sabe cocinar, planifica viajes tranquilos, traduce cartas difíciles del banco y charla contigo sobre cine, historia o jardines a cualquier hora, sin prisas y sin juzgar nunca.
+          </p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-2.5">
+          <button onclick="switchChapter(6)" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs sm:text-sm shadow-sm hover:from-indigo-500 hover:to-purple-500 transition">
+            🪄 Ir directo a practicar con ejemplos
+          </button>
+          <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-purple-200 dark:border-slate-700 font-bold text-xs sm:text-sm hover:border-purple-400 transition">
+            ↗ Abrir Gemini al lado
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN POR CAPÍTULOS (BARRA MÓVIL CLARA + CUADRÍCULA EN ESCRITORIO) -->
     <nav id="chapter-nav" aria-label="Capítulos de la guía" class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Explora a tu ritmo</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Capítulos de la guía</span>
         <span id="chapter-counter" class="text-xs font-bold text-purple-700 dark:text-purple-400">Página 1 de 7</span>
       </div>
 
-      <!-- Barra móvil súper clara e intuitiva (oculta en pantallas medianas/grandes) -->
+      <!-- Barra móvil súper clara (visible en móvil/tablet pequeña) -->
       <div class="flex md:hidden items-center gap-2">
-        <button onclick="switchChapter(currentChapter - 1)" id="mobile-chap-prev" class="px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-slate-800 text-purple-800 dark:text-purple-300 font-bold text-sm shadow-sm disabled:opacity-40" aria-label="Capítulo anterior">
+        <button onclick="switchChapter(currentChapter - 1)" id="mobile-chap-prev" class="px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-slate-800 text-purple-800 dark:text-purple-300 font-bold text-sm shadow-xs disabled:opacity-40" aria-label="Capítulo anterior">
           ←
         </button>
 
-        <button onclick="toggleChapterDrawer(true)" class="flex-1 min-w-0 p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md flex items-center justify-between gap-2 text-left">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="mobile-chap-icon" class="text-xl shrink-0">🛸</span>
+        <button onclick="toggleChapterDrawer(true)" class="flex-1 min-w-0 p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm flex items-center justify-between gap-2 text-left">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="mobile-chap-icon" class="text-lg shrink-0">🛸</span>
             <div class="min-w-0">
-              <span class="text-[11px] uppercase tracking-wider opacity-85 block font-semibold">Toca para cambiar de tema</span>
+              <span class="text-[10px] uppercase tracking-wider opacity-85 block font-semibold">Toca para ver índice</span>
               <span id="mobile-chap-title" class="text-xs font-bold block truncate">1. Ciencia Ficción y Niveles</span>
             </div>
           </div>
-          <span class="shrink-0 px-2 py-1 rounded-lg bg-white/20 text-xs font-bold">☰ Ver 7</span>
+          <span class="shrink-0 px-2 py-1 rounded-lg bg-white/20 text-[11px] font-bold">☰ 7 temas</span>
         </button>
 
-        <button onclick="switchChapter(currentChapter + 1)" id="mobile-chap-next" class="px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-slate-800 text-purple-800 dark:text-purple-300 font-bold text-sm shadow-sm disabled:opacity-40" aria-label="Capítulo siguiente">
+        <button onclick="switchChapter(currentChapter + 1)" id="mobile-chap-next" class="px-3.5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-slate-800 text-purple-800 dark:text-purple-300 font-bold text-sm shadow-xs disabled:opacity-40" aria-label="Capítulo siguiente">
           →
         </button>
       </div>
@@ -321,22 +341,21 @@
     <!-- ===================================================================== -->
     <!-- CAPÍTULO 1: DE LA CIENCIA FICCIÓN A TU BOLSILLO + NIVELES DE IA       -->
     <!-- ===================================================================== -->
-    <article id="chapter-1" class="chapter-panel animate-chapter space-y-8">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+    <article id="chapter-1" class="chapter-panel animate-chapter space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 1 · Perder el miedo</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">¡Pero si esto ya lo habíamos visto en la tele!</h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
             La Inteligencia Artificial parece algo recién aterrizado de otro planeta, pero en realidad <strong>llevas décadas imaginándola</strong>. Lo que antes eran dibujos animados o películas de cine hoy cabe en la palma de tu mano. Mira estas similitudes:
           </p>
         </div>
 
-        <!-- Tarjetas de Cultura Pop y Nostalgia -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🚀</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">Años 60</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200">Años 60</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Los Supersónicos (The Jetsons)</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -347,10 +366,10 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🤖</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">1977</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-200">1977</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Star Wars (C-3PO y R2-D2)</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -361,10 +380,10 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🚗</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Años 80</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200">Años 80</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">El Coche Fantástico (KITT)</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -375,10 +394,10 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">⚡</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">1985 / 1989</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">1985 / 1989</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Regreso al Futuro</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -392,7 +411,7 @@
       </div>
 
       <!-- Los Niveles de la Inteligencia Artificial -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-stone-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-stone-200 dark:border-slate-800 shadow-xs space-y-5">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Escalera del conocimiento</span>
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Los Niveles de la IA (Para no confundir churras con merinas)</h3>
@@ -402,7 +421,7 @@
         </div>
 
         <div class="space-y-3" id="ai-levels-list">
-          <div class="p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/60 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/60 dark:bg-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">NIVEL 1 · LA ESPECIALISTA (Ya existía hace años)</span>
               <h4 class="font-bold text-slate-900 dark:text-white">IA Estrecha o de una sola tarea</h4>
@@ -411,31 +430,31 @@
             <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">Superado</span>
           </div>
 
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-purple-400 dark:border-purple-500/60 bg-purple-50/50 dark:bg-purple-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-4 sm:p-5 rounded-2xl border-2 border-purple-400 dark:border-purple-500/70 bg-purple-50/50 dark:bg-purple-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
-              <span class="text-xs font-bold text-purple-700 dark:text-purple-400 block">NIVEL 2 · LA CONVERSADORA (Donde estás jugando ahora)</span>
+              <span class="text-xs font-bold text-purple-700 dark:text-purple-300 block">NIVEL 2 · LA CONVERSADORA (Donde estás jugando ahora)</span>
               <h4 class="font-bold text-slate-900 dark:text-white">IA Generativa y Multimodal (Gemini, ChatGPT)</h4>
               <p class="text-sm text-slate-600 dark:text-slate-300">Entiende lenguaje humano, ve fotos, escucha tu voz y <strong>crea cosas nuevas</strong> (textos, dibujos, canciones, resúmenes) sobre cualquier tema.</p>
             </div>
-            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white shadow-sm">★ Estás aquí</span>
+            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white shadow-xs">★ Estás aquí</span>
           </div>
 
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 dark:border-emerald-500/50 bg-emerald-50/40 dark:bg-emerald-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 dark:border-emerald-500/60 bg-emerald-50/40 dark:bg-emerald-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
-              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 block">NIVEL 3 · LA PENSADORA Y AYUDANTE (Lo más actual)</span>
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 block">NIVEL 3 · LA PENSADORA Y AYUDANTE (Lo más actual)</span>
               <h4 class="font-bold text-slate-900 dark:text-white">IA Razonadora y Agentes</h4>
               <p class="text-sm text-slate-600 dark:text-slate-300">Antes de responder, "se detiene a pensar" paso a paso para no equivocarse y puede usar herramientas (buscar en internet, leer archivos, organizar tareas).</p>
             </div>
-            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm">Disponible hoy</span>
+            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-xs">Disponible hoy</span>
           </div>
 
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-indigo-300 dark:border-indigo-500/50 bg-indigo-50/40 dark:bg-indigo-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-4 sm:p-5 rounded-2xl border-2 border-indigo-300 dark:border-indigo-500/60 bg-indigo-50/40 dark:bg-indigo-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
-              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-400 block">NIVEL 4 · EL SIGUIENTE GRAN SALTO (Casi aquí)</span>
+              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 block">NIVEL 4 · EL SIGUIENTE GRAN SALTO (Casi aquí)</span>
               <h4 class="font-bold text-slate-900 dark:text-white">AGI (Inteligencia Artificial General)</h4>
               <p class="text-sm text-slate-600 dark:text-slate-300">Sistemas capaces de razonar, planificar y aprender cualquier tarea intelectual al nivel humano (o superior) con autonomía. Ya no es ciencia ficción lejana: los principales laboratorios están avanzando a toda velocidad hacia ella y ya vemos sus primeros destellos.</p>
             </div>
-            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm">Muy cerca</span>
+            <span class="shrink-0 self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-xs">Muy cerca</span>
           </div>
         </div>
       </div>
@@ -444,30 +463,28 @@
     <!-- ===================================================================== -->
     <!-- CAPÍTULO 2: CÓMO FUNCIONA (TRANSFORMERS, CAJA NEGRA, NUBE Y DATOS)    -->
     <!-- ===================================================================== -->
-    <article id="chapter-2" class="chapter-panel hidden animate-chapter space-y-8">
-      <!-- 1. Transformers: La cerradura vs La luz encendida -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+    <article id="chapter-2" class="chapter-panel hidden animate-chapter space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 2 · Sin fórmulas matemáticas</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">¿Qué son los "Transformers" y por qué ahora es tan lista?</h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
             La tecnología que hizo posible Gemini y ChatGPT se llama <strong>Transformer</strong> (inventada por ingenieros de Google en 2017). Prueba este interruptor para entender por qué cambió el mundo:
           </p>
         </div>
 
-        <!-- Simulador visual Cerradura vs Luz -->
-        <div class="p-5 rounded-2xl bg-purple-50/50 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 space-y-4">
+        <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/50 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 space-y-4">
           <div class="flex flex-wrap gap-2">
-            <button onclick="setTransformerMode('old')" id="btn-tf-old" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm border border-purple-200 dark:border-slate-600">
+            <button onclick="setTransformerMode('old')" id="btn-tf-old" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs border border-purple-200 dark:border-slate-600">
               🔦 Antes: Mirar por la cerradura
             </button>
-            <button onclick="setTransformerMode('new')" id="btn-tf-new" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-purple-600 text-white shadow-sm">
+            <button onclick="setTransformerMode('new')" id="btn-tf-new" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-purple-600 text-white shadow-xs">
               💡 Ahora (Transformer): Encender toda la luz
             </button>
           </div>
 
-          <div id="tf-display" class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/30 space-y-3">
-            <div class="text-sm font-mono bg-stone-100 dark:bg-slate-800 p-3 rounded-lg text-slate-800 dark:text-slate-200">
+          <div id="tf-display" class="p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/30 space-y-3">
+            <div class="text-xs sm:text-sm font-mono bg-stone-100 dark:bg-slate-800 p-3 rounded-lg text-slate-800 dark:text-slate-200">
               Frase: "Fui al <span class="bg-purple-200 dark:bg-purple-500/40 px-1.5 py-0.5 rounded font-bold">banco</span> a sentarme porque me dolían los pies."
             </div>
             <p id="tf-explanation" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -476,16 +493,15 @@
           </div>
         </div>
 
-        <!-- Caja Transparente vs Caja Negra -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-          <div class="p-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/50 dark:bg-slate-800/40 space-y-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/50 dark:bg-slate-800/60 space-y-2">
             <div class="text-2xl">🧮</div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Caja Transparente (Una Calculadora)</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Un programador escribió reglas exactas: <em>"Si pulsan 2 + 2, muestra 4"</em>. Puedes abrir el código y ver cada engranaje. Nunca se equivoca, pero tampoco sabe inventar un cuento.
             </p>
           </div>
-          <div class="p-5 rounded-2xl border border-purple-300 dark:border-purple-500/40 bg-purple-50/40 dark:bg-purple-950/20 space-y-2">
+          <div class="p-5 rounded-2xl border border-purple-300 dark:border-purple-500/40 bg-purple-50/40 dark:bg-purple-950/30 space-y-2">
             <div class="text-2xl">🎁</div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Caja Negra (La IA Moderna)</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -498,12 +514,11 @@
         </div>
       </div>
 
-      <!-- 2. Móvil vs PC, Nube vs Local y Privacidad -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
         <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">¿Dónde vive el cerebro de la IA? Móvil, PC, Nube y tus Datos</h3>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800/50 space-y-2">
+          <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 space-y-2">
             <span class="text-2xl">☁️</span>
             <h4 class="font-bold text-slate-900 dark:text-white">IA en la Nube (Gemini / ChatGPT)</h4>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -511,7 +526,7 @@
             </p>
           </div>
 
-          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50 space-y-2">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 space-y-2">
             <span class="text-2xl">📱</span>
             <h4 class="font-bold text-slate-900 dark:text-white">IA Local (Dentro de tu aparato)</h4>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -519,7 +534,7 @@
             </p>
           </div>
 
-          <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/50 space-y-2">
+          <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/50 space-y-2">
             <span class="text-2xl">💻</span>
             <h4 class="font-bold text-slate-900 dark:text-white">¿Por qué en móvil va así y en PC asá?</h4>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -528,8 +543,7 @@
           </div>
         </div>
 
-        <!-- Privacidad y qué hacen con tus datos -->
-        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-3">
           <div class="flex items-center gap-2">
             <span class="text-xl">🛡️</span>
             <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Privacidad: ¿Qué hacen esos servidores con mis datos?</h4>
@@ -538,10 +552,10 @@
             Tus conversaciones viajan cifradas (como una carta en sobre cerrado). Por defecto, las empresas pueden revisar conversaciones de forma anónima para entrenar y mejorar la IA, pero <strong>puedes desactivarlo en 2 clics</strong> en los ajustes de Gemini (<em>"Actividad en las aplicaciones de Gemini"</em>).
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm">
-            <div class="p-3 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">
+            <div class="p-3 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200">
               <strong>✅ Úsala sin miedo para:</strong> Aficiones, recetas, viajes, resumir libros, aprender idiomas o entender cartas generales (tapando tu nombre).
             </div>
-            <div class="p-3 rounded-xl bg-rose-100/70 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200">
+            <div class="p-3 rounded-xl bg-rose-100/70 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200">
               <strong>🚫 Nunca le escribas:</strong> Contraseñas, números de tarjeta bancaria, claves del banco ni tu DNI completo.
             </div>
           </div>
@@ -552,20 +566,19 @@
     <!-- ===================================================================== -->
     <!-- CAPÍTULO 3: PROCESOS, AUTOMATIZACIONES, AGENTES E IA DE VOZ           -->
     <!-- ===================================================================== -->
-    <article id="chapter-3" class="chapter-panel hidden animate-chapter space-y-8">
-      <!-- Procesos y Automatizaciones -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+    <article id="chapter-3" class="chapter-panel hidden animate-chapter space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 3 · El secreto de la eficiencia</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Procesos, Automatizaciones y Agentes de IA</h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
             Hoy todo el mundo habla de "automatizar" y de "agentes". Entenderlo te dará una visión privilegiada de hacia dónde va el mundo:
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
-            <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 text-xs font-bold">1. EL PROCESO</span>
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 text-xs font-bold">1. EL PROCESO</span>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">La receta paso a paso</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
               Un <strong>proceso</strong> es simplemente una secuencia ordenada de pasos para lograr un resultado.
@@ -575,8 +588,8 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
-            <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 text-xs font-bold">2. LA AUTOMATIZACIÓN</span>
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-200 text-xs font-bold">2. LA AUTOMATIZACIÓN</span>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Fichas de dominó solas</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
               <strong>Automatizar</strong> es conectar los pasos para que ocurran solos sin que tú tengas que empujar cada ficha cada vez.
@@ -586,7 +599,7 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-300 dark:border-purple-500/40 space-y-2">
+          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-300 dark:border-purple-500/40 space-y-2">
             <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold">3. EL AGENTE DE IA</span>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">El mayordomo con manos</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -599,8 +612,7 @@
         </div>
       </div>
 
-      <!-- IA de Voz y los "Vendedores Telefónicos" -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-stone-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-stone-200 dark:border-slate-800 shadow-xs space-y-5">
         <div class="flex items-start gap-3">
           <span class="text-3xl">📞</span>
           <div>
@@ -613,7 +625,7 @@
           ¿Has notado que la voz de <strong>Gemini Live</strong> suena tan natural que parece una persona respirando y entonando al otro lado? Esa misma tecnología de <strong>IA conversacional por voz</strong> ya la usan muchas empresas para llamar por teléfono (vendedores telefónicos virtuales, confirmación de citas médicas o atención al cliente).
         </p>
 
-        <div class="p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/50 space-y-3">
+        <div class="p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 space-y-3">
           <h4 class="font-bold text-rose-900 dark:text-rose-200 text-sm sm:text-base">🛡️ Escudo práctico: Cómo detectar una IA al teléfono y protegerte</h4>
           <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-start gap-2">
@@ -636,58 +648,54 @@
     <!-- ===================================================================== -->
     <!-- CAPÍTULO 4: GADGETS, GAFAS Y ROBOTS QUE YA EXISTEN                    -->
     <!-- ===================================================================== -->
-    <article id="chapter-4" class="chapter-panel hidden animate-chapter space-y-8">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+    <article id="chapter-4" class="chapter-panel hidden animate-chapter space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 4 · Más allá de la pantalla</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Gafas, Gadgets y Robots que ya se pueden usar</h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
             La IA está saliendo de los ordenadores para meterse en objetos cotidianos. Estos son los inventos reales que ya existen (sin humo ni ciencia ficción):
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Gafas Inteligentes -->
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-3xl">🕶️</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Ya a la venta</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">Ya a la venta</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Gafas Inteligentes con IA</h3>
-            <p class="text-xs font-semibold text-purple-700 dark:text-purple-400">Ejemplos reales: Ray-Ban Meta, gafas con Android XR</p>
+            <p class="text-xs font-semibold text-purple-700 dark:text-purple-300">Ejemplos reales: Ray-Ban Meta, gafas con Android XR</p>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Parecen gafas normales de sol o de ver, pero esconden una microcámara y altavoces diminutos en las patillas. Vas paseando por otra ciudad, miras un monumento o un menú en otro idioma y dices en voz baja: <em>"¿Qué estoy mirando?"</em>, y la IA te lo susurra al oído sin sacar el móvil.
             </p>
           </div>
 
-          <!-- Colgantes y Grabadoras IA -->
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-3xl">🎙️</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Muy útiles</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">Muy útiles</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Pines, Colgantes y Grabadoras IA</h3>
-            <p class="text-xs font-semibold text-purple-700 dark:text-purple-400">Ejemplos reales: Plaud Note, Limitless Pendant</p>
+            <p class="text-xs font-semibold text-purple-700 dark:text-purple-300">Ejemplos reales: Plaud Note, Limitless Pendant</p>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Son pequeños broches o tarjetas finas que se pegan detrás del móvil. Si vas a una consulta médica compleja o a una charla interesante (pidiendo permiso antes), graban la conversación y la IA te entrega un <strong>resumen ordenado por puntos</strong> para que no olvides ni un detalle.
             </p>
           </div>
 
-          <!-- Robots Domésticos -->
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-3xl">🦾</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">En plena evolución</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200">En plena evolución</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900 dark:text-white">Robots Domésticos y Humanoides</h3>
-            <p class="text-xs font-semibold text-purple-700 dark:text-purple-400">Ejemplos reales: Roborock con visión IA, Amazon Astro, robots humanoides (Figure, Optimus)</p>
+            <p class="text-xs font-semibold text-purple-700 dark:text-purple-300">Ejemplos reales: Roborock con visión IA, Amazon Astro, robots humanoides</p>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Hoy los robots aspiradores con IA ya "ven" si hay un cable o un calcetín y lo esquivan. Mientras tanto, en fábricas y laboratorios ya están entrenando robots con dos piernas y manos capaces de doblar ropa, recoger platos o acompañar en tareas del hogar en los próximos años.
             </p>
           </div>
 
-          <!-- Tu propio móvil con cámara en vivo -->
-          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-300 dark:border-purple-500/40 space-y-3">
+          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-300 dark:border-purple-500/40 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-3xl">📱</span>
               <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-600 text-white">¡Ya lo tienes!</span>
@@ -705,18 +713,17 @@
     <!-- ===================================================================== -->
     <!-- CAPÍTULO 5: LÍMITES REALES, CONSUMO Y GRATIS VS DE PAGO               -->
     <!-- ===================================================================== -->
-    <article id="chapter-5" class="chapter-panel hidden animate-chapter space-y-8">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+    <article id="chapter-5" class="chapter-panel hidden animate-chapter space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 5 · Las reglas del juego</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">¿Qué consume, por qué hay límites y cuándo merece la pena pagar?</h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
             Entender por qué a veces te pone un freno o por qué "se despista" en conversaciones eternas te ahorrará el 100% de las frustraciones.
           </p>
         </div>
 
-        <!-- 1. Consumo real -->
-        <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800/50 flex flex-col sm:flex-row gap-4 items-start">
+        <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 flex flex-col sm:flex-row gap-4 items-start">
           <span class="text-3xl shrink-0">⚡</span>
           <div class="space-y-1">
             <h3 class="font-bold text-slate-900 dark:text-white">¿Por qué dicen que la IA consume tanta energía?</h3>
@@ -726,19 +733,18 @@
           </div>
         </div>
 
-        <!-- 2. Simulador Interactivo de la Mochila de Memoria (Ventana de Contexto) -->
-        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="font-bold text-lg text-slate-900 dark:text-white">🎒 El límite secreto: La "Mochila de Memoria" (Contexto)</h3>
               <p class="text-sm text-slate-600 dark:text-slate-300">Pulsa el botón para simular qué pasa cuando llevas 3 semanas hablando en el mismo chat:</p>
             </div>
-            <div class="flex gap-2 shrink-0">
-              <button onclick="addMemoryLoad()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition shadow-sm">
-                + Añadir más charla al chat
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button onclick="addMemoryLoad()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition shadow-xs">
+                + Añadir charla
               </button>
-              <button onclick="resetMemoryLoad()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
-                ✨ Abrir Chat Nuevo
+              <button onclick="resetMemoryLoad()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                ✨ Chat Nuevo
               </button>
             </div>
           </div>
@@ -753,11 +759,10 @@
           </div>
         </div>
 
-        <!-- 3. Gratis vs De Pago -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="p-6 rounded-2xl border-2 border-emerald-400 dark:border-emerald-600/60 bg-white dark:bg-slate-900 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl border-2 border-emerald-400 dark:border-emerald-600/60 bg-white dark:bg-slate-900 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 text-xs font-bold">VERSIÓN GRATUITA (0 €)</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 text-xs font-bold">VERSIÓN GRATUITA (0 €)</span>
               <span class="text-xl">🌟</span>
             </div>
             <h3 class="font-bold text-xl text-slate-900 dark:text-white">Suficiente para el 95% del disfrute</h3>
@@ -769,16 +774,16 @@
             </ul>
           </div>
 
-          <div class="p-6 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/70 dark:bg-slate-800/50 space-y-3">
+          <div class="p-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-stone-50/70 dark:bg-slate-800/60 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300 text-xs font-bold">VERSIÓN DE PAGO (~20 €/mes)</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200 text-xs font-bold">VERSIÓN DE PAGO (~20 €/mes)</span>
               <span class="text-xl">🚀</span>
             </div>
             <h3 class="font-bold text-xl text-slate-900 dark:text-white">¿Para qué y cuándo se paga?</h3>
             <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
               <li>🔹 Acceso prioritario a los modelos más "pensadores" (razonamiento complejo).</li>
               <li>🔹 Mochila de memoria gigante: puedes subir libros enteros de 500 páginas de golpe.</li>
-              <li>🔹 Muchas más imágenes, vídeos y funciones integradas dentro de Gmail y Google Docs (más almacenamiento en la nube incluido).</li>
+              <li>🔹 Muchas más imágenes, vídeos y funciones integradas dentro de Gmail y Google Docs.</li>
               <li>💡 <strong>Consejo de gurú:</strong> Empieza gratis. Solo paga un mes si algún día sientes que se te queda corto.</li>
             </ul>
           </div>
@@ -789,10 +794,8 @@
     <!-- ===================================================================== -->
     <!-- CAPÍTULO 6: TALLER PRÁCTICO Y LABORATORIO DE PROMPTS CAMALEÓNICOS     -->
     <!-- ===================================================================== -->
-    <article id="chapter-6" class="chapter-panel hidden animate-chapter space-y-8">
-
-      <!-- 1. Simulador Interactivo: Cómo mejorar una petición -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-5">
+    <article id="chapter-6" class="chapter-panel hidden animate-chapter space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-5">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 6 · Práctica simultánea</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">El arte de pedir: Transforma una respuesta sosa en magia</h2>
@@ -802,25 +805,25 @@
         </div>
 
         <div class="flex flex-wrap gap-2" id="prompt-builder-steps">
-          <button onclick="setPromptStep(1)" data-step="1" class="pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-600 text-white shadow-sm transition">
+          <button onclick="setPromptStep(1)" data-step="1" class="pstep-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-600 text-white shadow-xs transition">
             1. Petición sosa (Novato)
           </button>
-          <button onclick="setPromptStep(2)" data-step="2" class="pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+          <button onclick="setPromptStep(2)" data-step="2" class="pstep-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
             2. + Contexto y Gustos
           </button>
-          <button onclick="setPromptStep(3)" data-step="3" class="pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+          <button onclick="setPromptStep(3)" data-step="3" class="pstep-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
             3. + Rol y Formato (Gurú)
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-2">
             <span class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Lo que tú escribes en Gemini:</span>
             <p id="sim-prompt-text" class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">
               "Dime qué puedo hacer hoy."
             </p>
           </div>
-          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-500/30 space-y-2">
+          <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-500/30 space-y-2">
             <span class="text-xs font-bold uppercase text-purple-700 dark:text-purple-400">Lo que Gemini te responde:</span>
             <p id="sim-response-text" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               "Puedes leer un libro, salir a caminar, ver una película, cocinar algo rico o llamar a un amigo." <em>(Aburrido y muy general, ¿verdad?)</em>
@@ -829,29 +832,22 @@
         </div>
       </div>
 
-      <!-- 2. Batería de Ejemplos Reales Listos para Copiar (Dinámicos según Perfil Camaleón) -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Práctica directa · 1 clic para copiar</span>
-              <span id="chapter6-persona-pill" class="px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 text-xs font-bold">🌿 Tiempo Libre y Disfrute</span>
-            </div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Ejemplos reales adaptados a tu perfil</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">
-              Cambia el selector de <strong>Modo Camaleón</strong> arriba del todo y verás cómo cambian estas tarjetas para probar todas las funciones de Gemini (Texto, Fotos, Voz, Canvas, Imágenes y Música).
-            </p>
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Práctica directa · 1 clic para copiar</span>
+            <span id="chapter6-persona-pill" class="px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 text-xs font-bold">🌿 Tiempo Libre</span>
           </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Ejemplos reales adaptados a tu perfil</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Cambia el selector de <strong>Modo Camaleón</strong> arriba y estas tarjetas cambiarán automáticamente para probar Texto, Fotos, Voz, Canvas, Imágenes y Música.
+          </p>
         </div>
 
-        <!-- Contenedor dinámico de tarjetas de prompts -->
-        <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Se rellena automáticamente por JavaScript según el perfil elegido -->
-        </div>
+        <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- 3. Los 3 Trucos Cinturón Negro Atemporales -->
-      <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+      <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white rounded-3xl p-5 sm:p-8 shadow-md space-y-5">
         <div class="space-y-1">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Sabiduría atemporal · Nunca caduca</span>
           <h3 class="font-serif text-xl sm:text-2xl font-bold">Los 3 Trucos "Cinturón Negro" para cualquier IA</h3>
@@ -866,7 +862,7 @@
               <p class="text-xs text-slate-200 leading-relaxed">Cuando no sepas qué pedir o cómo explicarte, deja que la IA te haga preguntas primero.</p>
               <p class="text-xs italic bg-black/30 p-2.5 rounded-xl text-slate-200">"Quiero preparar [X], pero no sé por dónde empezar. Hazme preguntas de una en una hasta que tengas toda la información para darme la mejor solución."</p>
             </div>
-            <button onclick="copyPromptText('Quiero preparar [escribe aquí tu idea], pero no sé por dónde empezar. Hazme preguntas de una en una hasta que tengas toda la información para darme la mejor solución.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-sm">
+            <button onclick="copyPromptText('Quiero preparar [escribe aquí tu idea], pero no sé por dónde empezar. Hazme preguntas de una en una hasta que tengas toda la información para darme la mejor solución.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-xs">
               Copiar truco
             </button>
           </div>
@@ -878,7 +874,7 @@
               <p class="text-xs text-slate-200 leading-relaxed">Si te responde con un testamento o con palabras muy técnicas, corrígele con naturalidad.</p>
               <p class="text-xs italic bg-black/30 p-2.5 rounded-xl text-slate-200">"Me ha parecido muy largo y técnico. Explícamelo de nuevo en 5 líneas sencillas, como si se lo contaras a un amigo tomando un café."</p>
             </div>
-            <button onclick="copyPromptText('Me ha parecido muy largo y técnico. Explícamelo de nuevo en 5 líneas sencillas, como si se lo contaras a un amigo tomando un café.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-sm">
+            <button onclick="copyPromptText('Me ha parecido muy largo y técnico. Explícamelo de nuevo en 5 líneas sencillas, como si se lo contaras a un amigo tomando un café.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-xs">
               Copiar truco
             </button>
           </div>
@@ -890,7 +886,7 @@
               <p class="text-xs text-slate-200 leading-relaxed">Para evitar que se invente datos (caja negra), pídele que dude de su propia respuesta.</p>
               <p class="text-xs italic bg-black/30 p-2.5 rounded-xl text-slate-200">"Revisa tu respuesta anterior con ojo crítico. ¿Hay algún dato del que no estés 100% seguro o que pueda estar desactualizado? Dímelo con sinceridad."</p>
             </div>
-            <button onclick="copyPromptText('Revisa tu respuesta anterior con ojo crítico. ¿Hay algún dato del que no estés 100% seguro o que pueda estar desactualizado? Dímelo con sinceridad.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-sm">
+            <button onclick="copyPromptText('Revisa tu respuesta anterior con ojo crítico. ¿Hay algún dato del que no estés 100% seguro o que pueda estar desactualizado? Dímelo con sinceridad.')" class="w-full py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition shadow-xs">
               Copiar truco
             </button>
           </div>
@@ -901,85 +897,77 @@
     <!-- ===================================================================== -->
     <!-- CAPÍTULO 7: EVOLUCIÓN REAL, HYPE, CINE Y PROYECCIÓN A FUTURO          -->
     <!-- ===================================================================== -->
-    <article id="chapter-7" class="chapter-panel hidden animate-chapter space-y-8">
-
-      <!-- 1. Gráfico Interactivo: Evolución desde 1950 vs Curvas de Hype -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+    <article id="chapter-7" class="chapter-panel hidden animate-chapter space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-6">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Capítulo 7 · Perspectiva histórica y visión de futuro</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Más de 75 años de camino: Evolución real frente al "Hype"</h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Aunque parezca un invento de ayer por la mañana, la Inteligencia Artificial lleva <strong>más de siete décadas cocinándose a fuego lento</strong>. Lo que cambia por épocas es el <strong>"Hype"</strong> (el ruido mediático y las expectativas exageradas). Pulsa cada punto del gráfico para recorrer su historia real:
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+            Aunque parezca un invento de ayer por la mañana, la Inteligencia Artificial lleva <strong>más de siete décadas cocinándose a fuego lento</strong>. Lo que cambia por épocas es el <strong>"Hype"</strong> (el ruido mediático y las expectativas exageradas). Pulsa cada punto para recorrer su historia real:
           </p>
         </div>
 
-        <!-- Leyenda visual del gráfico -->
         <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
           <span class="inline-flex items-center gap-2 text-purple-700 dark:text-purple-300">
             <span class="w-4 h-1.5 rounded-full bg-purple-600 inline-block"></span>
-            Progreso Científico Real (constante y acumulativo)
+            Progreso Científico Real
           </span>
           <span class="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400">
             <span class="w-4 h-1.5 rounded-full bg-amber-500 border-b border-dashed inline-block"></span>
-            Ruido Mediático / "Hype" (subidas de euforia e "inviernos")
+            Ruido Mediático / "Hype"
           </span>
         </div>
 
-        <!-- Gráfico SVG Responsivo e Interactivo -->
-        <div class="p-4 sm:p-6 rounded-2xl bg-purple-50/40 dark:bg-slate-800/70 border border-purple-100 dark:border-slate-700 space-y-4">
+        <div class="p-4 sm:p-6 rounded-2xl bg-purple-50/40 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 space-y-4">
           <div class="w-full overflow-x-auto no-scrollbar">
-            <svg viewBox="0 0 760 250" class="w-full min-w-[540px] h-auto select-none" role="img" aria-label="Gráfico interactivo de evolución de la IA y curvas de hype desde 1950">
-              <!-- Cuadrícula suave de fondo -->
+            <svg viewBox="0 0 760 250" class="w-full min-w-[500px] h-auto select-none" role="img" aria-label="Gráfico interactivo de evolución de la IA">
               <line x1="50" y1="205" x2="720" y2="205" stroke="currentColor" class="text-slate-300 dark:text-slate-600" stroke-width="1.5" />
               <line x1="50" y1="150" x2="720" y2="150" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-dasharray="4 4" stroke-width="1" />
               <line x1="50" y1="95" x2="720" y2="95" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-dasharray="4 4" stroke-width="1" />
               <line x1="50" y1="40" x2="720" y2="40" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-dasharray="4 4" stroke-width="1" />
 
-              <!-- Curva de Hype (Euforias e Inviernos de la IA) -->
               <path d="M 70 190 Q 130 95, 180 105 T 290 185 T 400 115 T 510 165 T 615 48 T 700 75"
                     fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" />
 
-              <!-- Curva de Progreso Tecnológico Real -->
               <path d="M 70 195 C 160 190, 240 182, 330 168 C 420 152, 510 120, 615 62 C 655 40, 685 28, 705 22"
                     fill="none" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round" />
 
-              <!-- Hitos Interactivos (6 nodos) -->
-              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(0)">
+              <g class="cursor-pointer" onclick="selectTimelineNode(0)">
                 <circle cx="70" cy="195" r="14" fill="transparent" />
                 <circle id="tnode-ring-0" cx="70" cy="195" r="9" fill="#7c3aed" stroke="#ffffff" stroke-width="2.5" />
                 <text x="70" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">1950</text>
                 <text x="70" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Turing</text>
               </g>
 
-              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(1)">
+              <g class="cursor-pointer" onclick="selectTimelineNode(1)">
                 <circle cx="185" cy="186" r="14" fill="transparent" />
                 <circle id="tnode-ring-1" cx="185" cy="186" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
                 <text x="185" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">1956</text>
                 <text x="185" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Nace el nombre</text>
               </g>
 
-              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(2)">
+              <g class="cursor-pointer" onclick="selectTimelineNode(2)">
                 <circle cx="305" cy="172" r="14" fill="transparent" />
                 <circle id="tnode-ring-2" cx="305" cy="172" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
                 <text x="305" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">Años 70-80</text>
                 <text x="305" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Inviernos IA</text>
               </g>
 
-              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(3)">
+              <g class="cursor-pointer" onclick="selectTimelineNode(3)">
                 <circle cx="435" cy="146" r="14" fill="transparent" />
                 <circle id="tnode-ring-3" cx="435" cy="146" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
                 <text x="435" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">1997-2012</text>
                 <text x="435" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Ajedrez y Redes</text>
               </g>
 
-              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(4)">
+              <g class="cursor-pointer" onclick="selectTimelineNode(4)">
                 <circle cx="575" cy="84" r="14" fill="transparent" />
                 <circle id="tnode-ring-4" cx="575" cy="84" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
                 <text x="575" y="226" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-[11px] font-bold">2017 - Hoy</text>
                 <text x="575" y="240" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">Transformers</text>
               </g>
 
-              <g class="cursor-pointer timeline-node" onclick="selectTimelineNode(5)">
+              <g class="cursor-pointer" onclick="selectTimelineNode(5)">
                 <circle cx="700" cy="24" r="14" fill="transparent" />
                 <circle id="tnode-ring-5" cx="700" cy="24" r="7" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
                 <text x="700" y="226" text-anchor="middle" class="fill-purple-700 dark:fill-purple-300 text-[11px] font-bold">Mañana</text>
@@ -988,7 +976,6 @@
             </svg>
           </div>
 
-          <!-- Botones rápidos de época -->
           <div class="flex flex-wrap gap-1.5" id="timeline-pills">
             <button onclick="selectTimelineNode(0)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white transition">1950 · Turing</button>
             <button onclick="selectTimelineNode(1)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">1956 · Dartmouth</button>
@@ -998,11 +985,10 @@
             <button onclick="selectTimelineNode(5)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">Horizonte Futuro</button>
           </div>
 
-          <!-- Ficha explicativa del hito seleccionado -->
-          <div id="timeline-detail-card" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/30 space-y-2">
+          <div id="timeline-detail-card" class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/30 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="td-era" class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">1950 · La primera gran pregunta</span>
-              <span id="td-hype" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Nivel de Hype: Curiosidad científica</span>
+              <span id="td-hype" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">Nivel de Hype: Curiosidad científica</span>
             </div>
             <h3 id="td-title" class="font-bold text-lg text-slate-900 dark:text-white">Alan Turing plantea: "¿Pueden pensar las máquinas?"</h3>
             <p id="td-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -1012,18 +998,14 @@
         </div>
       </div>
 
-      <!-- 2. Cuando la IA se fue viendo en el Cine -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-xs space-y-5">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">El espejo de la gran pantalla</span>
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Cómo el cine nos fue preparando (y dónde exageró)</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">
-            El cine siempre usó la IA para contar historias emocionantes, alimentando tanto la fascinación como el miedo. Mira cómo evolucionó en la pantalla:
-          </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🎞️</span>
               <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200">1927 · Metrópolis</span>
@@ -1034,10 +1016,10 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🔴</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">1968 · 2001: Odisea del Espacio</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200">1968 · 2001: Odisea del Espacio</span>
             </div>
             <h4 class="font-bold text-slate-900 dark:text-white">HAL 9000 y la voz serena</h4>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -1045,10 +1027,10 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🦾</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">1982-1984 · Blade Runner y Terminator</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">1982-1984 · Blade Runner y Terminator</span>
             </div>
             <h4 class="font-bold text-slate-900 dark:text-white">El "Hype" del miedo de Hollywood</h4>
             <p class="text-sm text-slate-600 dark:text-slate-300">
@@ -1056,7 +1038,7 @@
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-500/30 space-y-2">
+          <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-500/30 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🎧</span>
               <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-600 text-white">2013 · Her (Ella)</span>
@@ -1069,20 +1051,18 @@
         </div>
       </div>
 
-      <!-- 3. PROYECCIÓN A FUTURO: EN QUÉ NOS VEMOS -->
-      <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+      <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white rounded-3xl p-5 sm:p-8 shadow-lg space-y-6">
         <div class="space-y-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/25 text-purple-200 text-xs font-bold uppercase tracking-wider">
-            <span>🔮 Proyección a futuro · En qué nos vemos</span>
+            🔮 Proyección a futuro · En qué nos vemos
           </span>
           <h3 class="font-serif text-2xl sm:text-3xl font-bold">Tres cosas cotidianas que cambiarán nuestra forma de vivir</h3>
           <p class="text-sm sm:text-base text-purple-100/85 leading-relaxed">
-            Más allá de escribir textos en una pantalla, la Inteligencia Artificial va a integrarse de forma silenciosa en nuestro hogar. Pulsa en cada tarjeta para comparar <strong>cómo es hoy</strong> frente a <strong>en qué nos veremos muy pronto</strong>:
+            Pulsa en cada tarjeta para comparar <strong>cómo es hoy</strong> frente a <strong>en qué nos veremos muy pronto</strong>:
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Pilar 1: Frigoríficos y Cocina Inteligente -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="p-5 rounded-2xl bg-white/10 border border-white/15 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -1092,7 +1072,7 @@
               <h4 class="font-bold text-lg text-white">Frigoríficos y Despensa que cuidan de ti</h4>
               <div class="flex gap-1.5 bg-black/30 p-1 rounded-xl">
                 <button onclick="setFutureMode(0, 'today')" id="fut-btn-0-today" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition">Hoy</button>
-                <button onclick="setFutureMode(0, 'tomorrow')" id="fut-btn-0-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition">En qué nos vemos</button>
+                <button onclick="setFutureMode(0, 'tomorrow')" id="fut-btn-0-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-xs transition">En qué nos vemos</button>
               </div>
               <p id="fut-text-0" class="text-sm text-purple-100 leading-relaxed">
                 <strong>El frigorífico sabrá lo que tienes dentro y lo que necesita tu cuerpo:</strong> cámaras internas y sensores detectarán qué alimentos van a caducar para que no tires comida, cruzarán tus gustos con tus analíticas médicas (por ejemplo, bajo en sal) y te sugerirán la cena exacta o prepararán el pedido al súper automáticamente.
@@ -1103,7 +1083,6 @@
             </div>
           </div>
 
-          <!-- Pilar 2: Robots Compañeros y del Hogar -->
           <div class="p-5 rounded-2xl bg-white/10 border border-white/15 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -1113,7 +1092,7 @@
               <h4 class="font-bold text-lg text-white">Robots Compañeros y Ayudantes en Casa</h4>
               <div class="flex gap-1.5 bg-black/30 p-1 rounded-xl">
                 <button onclick="setFutureMode(1, 'today')" id="fut-btn-1-today" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition">Hoy</button>
-                <button onclick="setFutureMode(1, 'tomorrow')" id="fut-btn-1-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition">En qué nos vemos</button>
+                <button onclick="setFutureMode(1, 'tomorrow')" id="fut-btn-1-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-xs transition">En qué nos vemos</button>
               </div>
               <p id="fut-text-1" class="text-sm text-purple-100 leading-relaxed">
                 <strong>De limpiar el suelo a echar una mano real en casa:</strong> robots domésticos ágiles capaces de recoger la mesa, doblar la ropa, cargar las bolsas pesadas de la compra o detectar si alguien sufre una caída y avisar al instante. Permitirán vivir en nuestra propia casa con total independencia y dignidad muchos más años.
@@ -1124,7 +1103,6 @@
             </div>
           </div>
 
-          <!-- Pilar 3: Asistentes Personales Proactivos -->
           <div class="p-5 rounded-2xl bg-white/10 border border-white/15 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -1134,7 +1112,7 @@
               <h4 class="font-bold text-lg text-white">Asistentes Personales Proactivos ("Muy Top")</h4>
               <div class="flex gap-1.5 bg-black/30 p-1 rounded-xl">
                 <button onclick="setFutureMode(2, 'today')" id="fut-btn-2-today" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition">Hoy</button>
-                <button onclick="setFutureMode(2, 'tomorrow')" id="fut-btn-2-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition">En qué nos vemos</button>
+                <button onclick="setFutureMode(2, 'tomorrow')" id="fut-btn-2-tomorrow" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-xs transition">En qué nos vemos</button>
               </div>
               <p id="fut-text-2" class="text-sm text-purple-100 leading-relaxed">
                 <strong>Un jefe de gabinete discreto que te devuelve horas de vida:</strong> ya no tendrás que pedirle cada cosa. Filtrará llamadas comerciales molestas antes de que suene el teléfono, te resumirá por la mañana solo las noticias de tus temas favoritos y te recordará: <em>"Hoy es el santo de tu amiga Rosa, ¿quieres que le enviemos una postal?"</em>.
@@ -1146,7 +1124,6 @@
           </div>
         </div>
 
-        <!-- Reflexión final para quedarse pensando -->
         <div class="p-5 rounded-2xl bg-black/30 border border-purple-400/30 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <span class="text-3xl shrink-0">💭</span>
           <div class="space-y-1">
@@ -1157,49 +1134,460 @@
           </div>
         </div>
       </div>
-
     </article>
 
-    <!-- BARRA DE PAGINACIÓN INFERIOR COMPLETA Y CÓMODA -->
-    <nav aria-label="Paginación de capítulos" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-purple-100 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-      <button onclick="switchChapter(currentChapter - 1)" id="btn-page-prev" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-purple-50 dark:bg-slate-800 hover:bg-purple-100 dark:hover:bg-slate-700 text-purple-900 dark:text-purple-200 font-semibold text-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
-        <span>←</span>
-        <span>Anterior</span>
+    <!-- BARRA DE PAGINACIÓN INFERIOR COMPLETA -->
+    <nav aria-label="Paginación de capítulos" class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-purple-100 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+      <button onclick="switchChapter(currentChapter - 1)" id="btn-page-prev" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-purple-50 dark:bg-slate-800 hover:bg-purple-100 dark:hover:bg-slate-700 text-purple-900 dark:text-purple-200 font-bold text-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+        <span>← Anterior</span>
       </button>
 
-      <!-- Números de página -->
-      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" id="pagination-numbers">
-        <button onclick="switchChapter(1)" data-page="1" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm">1</button>
-        <button onclick="switchChapter(2)" data-page="2" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">2</button>
-        <button onclick="switchChapter(3)" data-page="3" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">3</button>
-        <button onclick="switchChapter(4)" data-page="4" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">4</button>
-        <button onclick="switchChapter(5)" data-page="5" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">5</button>
-        <button onclick="switchChapter(6)" data-page="6" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">6</button>
-        <button onclick="switchChapter(7)" data-page="7" class="page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100">7</button>
+      <div class="flex flex-wrap items-center justify-center gap-1.5" id="pagination-numbers">
+        <button onclick="switchChapter(1)" data-page="1" class="page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs">1</button>
+        <button onclick="switchChapter(2)" data-page="2" class="page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2</button>
+        <button onclick="switchChapter(3)" data-page="3" class="page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">3</button>
+        <button onclick="switchChapter(4)" data-page="4" class="page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">4</button>
+        <button onclick="switchChapter(5)" data-page="5" class="page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">5</button>
+        <button onclick="switchChapter(6)" data-page="6" class="page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">6</button>
+        <button onclick="switchChapter(7)" data-page="7" class="page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">7</button>
       </div>
 
-      <button onclick="switchChapter(currentChapter + 1)" id="btn-page-next" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
-        <span>Siguiente</span>
-        <span>→</span>
+      <button onclick="switchChapter(currentChapter + 1)" id="btn-page-next" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+        <span>Siguiente →</span>
       </button>
     </nav>
 
   </main>
 
-  <!-- PIE DE PÁGINA AMABLE CON FIRMA -->
-  <footer class="border-t border-purple-100 dark:border-slate-800 mt-12 py-8 px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 space-y-3">
+  <!-- PIE DE PÁGINA CON FIRMA -->
+  <footer class="border-t border-purple-100 dark:border-slate-800 mt-10 py-8 px-4 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 space-y-3">
     <p class="max-w-xl mx-auto">
       Hecho para aprender sin prisas, experimentar con curiosidad y disfrutar de la tecnología con criterio propio.
     </p>
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 dark:bg-slate-900 border border-purple-200/70 dark:border-slate-800 text-purple-900 dark:text-purple-300 font-semibold text-xs shadow-sm">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 dark:bg-slate-900 border border-purple-200/70 dark:border-slate-800 text-purple-900 dark:text-purple-300 font-semibold text-xs shadow-xs">
       <span>✨ Created by Vittorio Adesso</span>
     </div>
   </footer>
 
-  <!-- LÓGICA INTERACTIVA DE LA APLICACIÓN -->
+  <!-- LÓGICA INTERACTIVA COMPLETA -->
   <script>
     // =========================================================================
-    // 4. NAVEGACIÓN POR CAPÍTULOS, MENÚ HAMBURGUESA Y PAGINACIÓN
+    // 1. ESTADO GLOBAL Y DICCIONARIO CAMALEÓNICO
+    // =========================================================================
+    let currentChapter = 1;
+    let currentPersona = 'leisure';
+    let memoryPercent = 25;
+
+    const PERSONA_DATA = {
+      leisure: {
+        label: '🌿 Tiempo Libre y Disfrute',
+        shortLabel: '🌿 Tiempo Libre',
+        heroTitle: 'Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)',
+        heroParagraphs: [
+          'Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.',
+          'Piensa en Gemini no como un programa informático frío, sino como <strong>un compañero de tertulia incansable</strong>: alguien que ha leído todas las bibliotecas del mundo, sabe cocinar, planifica viajes tranquilos, traduce cartas difíciles del banco y charla contigo sobre cine, historia o jardines a cualquier hora, sin prisas y sin juzgar nunca.'
+        ],
+        simSteps: [
+          {
+            prompt: '"Dime qué puedo hacer hoy."',
+            response: '"Puedes leer un libro, salir a caminar, ver una película, cocinar algo rico o llamar a un amigo." <em>(Aburrido y muy general, ¿verdad?)</em>'
+          },
+          {
+            prompt: '"Estoy recién jubilada, llueve fuera y me apetece una tarde tranquila en casa. Me gusta la historia, la cocina tradicional y el cine clásico."',
+            response: '"¡Plan perfecto para una tarde de lluvia! Puedes preparar un bizcocho de limón tradicional mientras escuchas un pódcast de historia, y luego ver una película clásica de Billy Wilder." <em>(¡Mucho más cercano!)</em>'
+          },
+          {
+            prompt: '"Actúa como un organizador cultural amable. Propónme 3 planes tranquilos para esta tarde lluviosa en casa combinando historia, cocina sencilla y cine clásico, en una lista clara con un toque de humor."',
+            response: '<strong>1. Merienda de época:</strong> Haz unas torrijas rápidas mientras te cuento la historia curiosa del café en Europa.<br><strong>2. Sesión de cine oro:</strong> Te recomiendo <em>Testigo de cargo</em> (1957) sin spoilers.<br><strong>3. Tertulia abierta:</strong> Cuando acabes, cuéntame qué te pareció el final y la comentamos juntos.'
+          }
+        ],
+        prompts: [
+          {
+            tag: '📄 Foto / Burocracia',
+            title: 'Traductor paciente de cartas o análisis',
+            how: 'Haz una foto al papel (tapando tu nombre/DNI), adjúntala con el botón + y pega esto:',
+            text: 'Hazme de traductor paciente. Explícame qué dice este documento en un lenguaje cotidiano y claro, sin tecnicismos. Divídelo en: 1) Qué significa en resumen, 2) Si hay algo importante a lo que prestar atención, y 3) Tres preguntas inteligentes que debería hacerle a mi médico o al banco.'
+          },
+          {
+            tag: '✈️ Viajes tranquilos',
+            title: 'Escapada cultural sin cuestas ni prisas',
+            how: 'Cambia el nombre del destino entre corchetes y disfruta del itinerario:',
+            text: 'Quiero hacer una escapada de 4 días en primavera por [Toledo / Sevilla / Asturias]. Viajo tranquila, me gusta la historia, los paseos bonitos sin cuestas imposibles y comer bien en sitios tradicionales. Hazme un itinerario día por día con ritmo relajado y dime qué plato típico pedir cada día.'
+          },
+          {
+            tag: '🎙️ Voz en directo (Gemini Live)',
+            title: 'Tertulia literaria o sobre jardinería',
+            how: 'Pulsa el icono de ondas de voz en tu móvil y háblale como a un amigo:',
+            text: 'Acabo de terminar de leer [Título de un libro] y me ha encantado por cómo retrata a los personajes. Recomiéndame 3 libros parecidos que enganchen desde el principio, sin destriparme el final, y dime por qué crees que me gustarán.'
+          },
+          {
+            tag: '📝 Canvas (Documentos)',
+            title: 'Escribir un discurso o carta emotiva',
+            how: 'Ideal en ordenador para editar juntos el texto en pantalla dividida:',
+            text: 'Abre un documento en Canvas. Quiero escribir una carta emotiva y con un toque de humor para el aniversario de boda de unos amigos muy queridos. Hazme primero 4 preguntas breves sobre ellos para que quede muy personal.'
+          },
+          {
+            tag: '🎨 Crear Imágenes',
+            title: 'Postal pintada en acuarela',
+            how: 'Pídeselo en el chat normal y mira cómo la dibuja en segundos:',
+            text: 'Dibuja una ilustración estilo acuarela luminosa de un jardín mediterráneo lleno de lavanda y limoneros, con una mesa de madera y dos tazas de té bajo una pérgola al atardecer.'
+          },
+          {
+            tag: '🎵 Música con IA',
+            title: 'Himno alegre celebrando el tiempo libre',
+            how: 'Pide la letra y las etiquetas musicales listas para usar:',
+            text: 'Escríbeme la letra de una canción alegre estilo bolero o rumba suave celebrando que por fin tengo todo el tiempo del mundo para disfrutar y ya no suena el despertador. Añade al final el estilo musical recomendado.'
+          }
+        ]
+      },
+      curious: {
+        label: '🚀 Mentes Curiosas',
+        shortLabel: '🚀 Mentes Curiosas',
+        heroTitle: 'Tu laboratorio de ideas, juegos y descubrimientos sin límites',
+        heroParagraphs: [
+          'Imagina tener un profesor particular que sabe de astronomía, dinosaurios, programación, idiomas y cómics, pero que <strong>nunca se aburre, nunca pone exámenes aburridos y convierte cualquier tema en una aventura</strong>.',
+          'Con Gemini puedes crear juegos de preguntas, inventar historias donde tú decides qué pasa, entender en dos minutos lo que en un libro tarda veinte páginas y dar vida a tus dibujos e ideas.'
+        ],
+        simSteps: [
+          {
+            prompt: '"Explícame los agujeros negros."',
+            response: '"Un agujero negro es una región del espacio con una gravedad tan fuerte que nada puede escapar de ella, ni siquiera la luz." <em>(Suena a enciclopedia...)</em>'
+          },
+          {
+            prompt: '"Explícame qué es un agujero negro como si tuviera 12 años y usando ejemplos de cosas cotidianas."',
+            response: '"Imagina una cama elástica gigante: si pones una canica, se hunde un poco; si pones una bola de bolos pesadísima, se hunde tanto que todo lo que pasa cerca cae dentro." <em>(¡Mucho más visual!)</em>'
+          },
+          {
+            prompt: '"Actúa como un astronauta divertido. Explícame qué pasaría si me acercara a un agujero negro en 4 pasos cortos y luego hazme 2 preguntas tipo concurso para ver si lo he entendido."',
+            response: '<strong>¡Abróchate el casco!</strong> 1) El tiempo iría más lento para ti. 2) Verías las estrellas deformadas como un espejo curvo... <strong>Pregunta 1:</strong> ¿Qué velocidad necesitarías para escapar?'
+          }
+        ],
+        prompts: [
+          {
+            tag: '🎮 Juego Interactivo',
+            title: 'Aventura donde tú eliges el camino',
+            how: 'Pega esto y ve respondiendo A, B o C en cada turno:',
+            text: 'Crea una aventura interactiva de misterio en el Antiguo Egipto. Descríbeme la primera escena en 5 líneas emocionantes y dame 3 opciones (A, B o C) para que yo decida qué hacer. Espera mi respuesta antes de continuar.'
+          },
+          {
+            tag: '🔬 Ciencia Visual',
+            title: 'Entender cualquier tema difícil al instante',
+            how: 'Cambia el tema entre corchetes por lo que quieras aprender:',
+            text: 'Explícame cómo funciona [la electricidad / el ADN / los volcanes] usando una comparación divertida de la vida diaria. Después, ponme un reto de 3 preguntas tipo trivial para comprobar lo que he aprendido.'
+          },
+          {
+            tag: '📷 Cámara en vivo',
+            title: 'Detective de naturaleza y objetos',
+            how: 'Haz una foto a una hoja, insecto, roca o monumento y pregunta:',
+            text: 'Mira esta foto. Dime qué es exactamente, cuéntame 3 curiosidades sorprendentes sobre ello que casi nadie sepa y dime si es seguro tocarlo o tenerlo cerca.'
+          },
+          {
+            tag: '📝 Canvas (Escritura)',
+            title: 'Co-escribir un cómic o relato corto',
+            how: 'Abre Canvas para ir editando la historia juntos:',
+            text: 'Abre un documento en Canvas. Vamos a escribir juntos el primer capítulo de una historia de ciencia ficción sobre un robot que aprende a cocinar. Escribe el primer párrafo y deja un hueco para que yo añada la siguiente idea.'
+          },
+          {
+            tag: '🎨 Crear Imágenes',
+            title: 'Diseñar tu propio personaje o mascota',
+            how: 'Describe los detalles que quieras ver en pantalla:',
+            text: 'Crea una ilustración estilo animación moderna 3D de un pequeño camaleón explorador con gafas de aviador y una mochila diminuta leyendo un mapa brillante en un bosque mágico.'
+          },
+          {
+            tag: '🎵 Música con IA',
+            title: 'Rap o canción pegadiza para memorizar',
+            how: 'Ideal para aprender tablas, planetas o vocabulario en inglés:',
+            text: 'Inventa una canción corta con ritmo pegadizo que me ayude a recordar el orden de los planetas del Sistema Solar de memoria y en español.'
+          }
+        ]
+      },
+      home: {
+        label: '🏡 Vida Práctica y Hogar',
+        shortLabel: '🏡 Vida y Hogar',
+        heroTitle: 'Tu copiloto doméstico para ahorrar tiempo, dinero y quebraderos de cabeza',
+        heroParagraphs: [
+          'Desde decidir qué cenar con lo que queda en la nevera hasta entender una factura de la luz o preparar la lista de la compra organizada por pasillos del supermercado: <strong>la IA es el ayudante práctico que siempre quisiste tener en casa</strong>.',
+          'No necesitas saber informática: solo enséñale una foto de lo que tienes delante o cuéntale qué necesitas resolver hoy y te dará soluciones claras paso a paso.'
+        ],
+        simSteps: [
+          {
+            prompt: '"Dame ideas para cenar."',
+            response: '"Puedes hacer tortilla francesa, ensalada mixta, pasta con tomate o pechuga a la plancha." <em>(Lo de siempre...)</em>'
+          },
+          {
+            prompt: '"Tengo huevos, calabacín, un poco de queso curado y cebolla. Quiero una cena rápida en menos de 20 minutos sin manchar mucho."',
+            response: '"Puedes hacer un revuelto jugoso de calabacín y cebolla caramelizada rápida con virutas de queso curado por encima. Tardarás 15 minutos usando solo una sartén."'
+          },
+          {
+            prompt: '"Actúa como un chef práctico. Con huevos, calabacín, cebolla y queso curado, dame 2 recetas distintas de menos de 20 minutos usando solo una sartén, con tiempos exactos y truco para que quede jugoso."',
+            response: '<strong>Opción 1: Tortilla abierta estilo frittata (15 min).</strong> 1) Pocha cebolla y calabacín 8 min... <strong>Truco:</strong> Ralla el queso al final con el fuego apagado.'
+          }
+        ],
+        prompts: [
+          {
+            tag: '📷 Foto a la Nevera',
+            title: 'Cocina de aprovechamiento sin bajar a comprar',
+            how: 'Abre la nevera, haz una foto, adjúntala con + y pega esto:',
+            text: 'Mira lo que tengo en la nevera. Sugiéreme 2 recetas sabrosas, fáciles y saludables para cenar hoy sin tener que bajar a comprar nada. Dime los pasos como si estuviéramos cocinando juntos.'
+          },
+          {
+            tag: '🛒 Organización Semanal',
+            title: 'Menú semanal y lista de compra por pasillos',
+            how: 'Ahorra tiempo en el súper con una lista ordenada:',
+            text: 'Prepara un menú equilibrado de comidas y cenas para 5 días (para 2 personas, comida casera y fácil). Debajo, créame la lista de la compra agrupada por secciones (Frutería, Carnicería/Pescadería, Despensa y Lácteos).'
+          },
+          {
+            tag: '🔧 Soluciones en Casa',
+            title: 'Manual de instrucciones instantáneo con foto',
+            how: 'Haz foto a la etiqueta de una prenda, a una planta o a un electrodoméstico:',
+            text: 'Mira esta foto. Explícame paso a paso y con lenguaje muy sencillo qué significa este símbolo o error y cómo puedo solucionarlo de forma segura en casa.'
+          },
+          {
+            tag: '📝 Canvas (Gestiones)',
+            title: 'Redactar una reclamación o correo formal',
+            how: 'Consigue un tono educado pero firme en segundos:',
+            text: 'Abre un documento en Canvas. Necesito escribir un correo educado pero firme a mi compañía de teléfono/luz porque me han cobrado un importe incorrecto este mes. Hazme 3 preguntas rápidas sobre el caso y redáctalo.'
+          },
+          {
+            tag: '🎨 Crear Imágenes',
+            title: 'Visualizar cómo quedaría un rincón decorado',
+            how: 'Antes de comprar muebles o pintar, visualiza la idea:',
+            text: 'Genera una imagen realista y luminosa de un salón acogedor pintado en tono blanco cálido con un sofá beige, plantas de interior grandes y estanterías de madera natural.'
+          },
+          {
+            tag: '🎙️ Voz en directo',
+            title: 'Manos ocupadas en la cocina',
+            how: 'Activa Gemini Live mientras cocinas para no tocar la pantalla:',
+            text: 'Estoy preparando unas lentejas caseras y voy paso a paso. Guíame por voz poco a poco y espera a que yo te diga "listo" antes de darme el siguiente paso.'
+          }
+        ]
+      },
+      creative: {
+        label: '🎨 Taller Creativo',
+        shortLabel: '🎨 Taller Creativo',
+        heroTitle: 'Tu estudio de arte, escritura y música abierto las 24 horas',
+        heroParagraphs: [
+          '¿Alguna vez quisiste escribir tus memorias, ilustrar un cuento para tus nietos, componer una canción para un cumpleaños o diseñar una invitación única, pero pensaste que no sabías dibujar o tocar un instrumento?',
+          '<strong>Hoy tu imaginación pone la idea y Gemini pone los pinceles, el papel y la orquesta.</strong> Tú diriges; la IA ejecuta tus indicaciones.'
+        ],
+        simSteps: [
+          {
+            prompt: '"Escríbeme un poema."',
+            response: '"El sol brilla en el cielo azul, las flores crecen en el jardín..." <em>(Demasiado genérico...)</em>'
+          },
+          {
+            prompt: '"Escribe un poema corto y alegre sobre el mar Mediterráneo en septiembre, cuando ya se han ido los turistas y queda la calma."',
+            response: '"Vuelve la calma a la orilla dorada, el agua templada respira en paz..." <em>(Ya tiene alma y atmósfera)</em>'
+          },
+          {
+            prompt: '"Actúa como un poeta mediterráneo luminoso. Escribe un poema de 3 estrofas sobre la playa tranquila en septiembre, usando imágenes sensoriales del olor a sal y la luz suave de la tarde."',
+            response: '<strong>Septiembre en la orilla:</strong><br>Se marchó el bullicio y quedó la sal,<br>la luz de septiembre se vuelve cristal...'
+          }
+        ],
+        prompts: [
+          {
+            tag: '📝 Canvas (Libro / Memorias)',
+            title: 'Escribir tus recuerdos o un cuento familiar',
+            how: 'Trabaja en un documento limpio que puedes ir puliendo frase a frase:',
+            text: 'Abre un documento en Canvas. Quiero escribir un relato corto y emotivo basado en un recuerdo de infancia en el pueblo. Entrevístame haciéndome 4 preguntas sobre los olores, las personas y el lugar para escribir juntos la primera página.'
+          },
+          {
+            tag: '🎨 Crear Imágenes',
+            title: 'Ilustración de cuento infantil personalizada',
+            how: 'Crea dibujos únicos para imprimir o enviar por WhatsApp:',
+            text: 'Ilustración estilo libro de cuentos clásico en acuarela y lápiz de color: un abuelo y su nieta mirando las estrellas con un telescopio antiguo desde una terraza llena de macetas de geranios, cielo azul noche lleno de constelaciones.'
+          },
+          {
+            tag: '🎵 Música con IA',
+            title: 'Canción personalizada para un cumpleaños',
+            how: 'Genera una letra a medida llena de guiños personales:',
+            text: 'Escribe la letra de una canción divertida y cariñosa para celebrar el cumpleaños de [Nombre], que cumple [Edad] años y le encanta [su afición]. Estilo pop acústico alegre.'
+          },
+          {
+            tag: '📷 Inspiración Visual',
+            title: 'Convertir una foto tuya en una historia',
+            how: 'Sube una foto antigua o de un paisaje con + y pide:',
+            text: 'Mira esta fotografía. Escribe una pequeña historia literaria de 2 párrafos imaginando qué estaba ocurriendo justo un minuto antes de que se hiciera esta foto.'
+          },
+          {
+            tag: '🎭 Teatro y Humor',
+            title: 'Monólogo humorístico para una cena',
+            how: 'Sorprende en una reunión familiar o de amigos:',
+            text: 'Escríbeme un monólogo breve de 2 minutos en tono de humor blanco y elegante sobre las diferencias entre cómo organizábamos los viajes antes con mapas de papel y cómo los organizamos ahora.'
+          },
+          {
+            tag: '🎙️ Lluvia de Ideas por Voz',
+            title: 'Charlar para desbloquear ideas',
+            how: 'Usa el micrófono para pensar en voz alta con Gemini:',
+            text: 'Quiero preparar un regalo muy original y hecho por mí para alguien especial, sin gastar mucho dinero. Hazme 3 preguntas rápidas sobre esa persona y dame 4 ideas creativas.'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. SISTEMA DE NOTIFICACIONES Y COPIADO
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-slate-900 dark:bg-purple-950 text-white border border-purple-400/40 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300';
+      toast.innerHTML = `<span class="text-base shrink-0">✨</span><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('¡Copiado! Pégalo ahora en Gemini para probarlo.');
+      } catch (err) {
+        showToast('Selecciona el texto y cópialo manualmente.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyPromptText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('¡Copiado! Pégalo ahora en Gemini para probarlo.'))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    // =========================================================================
+    // 3. ACCESIBILIDAD (TAMAÑO DE LETRA, PROTEGE VISTA Y BOTÓN SUBIR)
+    // =========================================================================
+    function setFontSize(size) {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.remove('font-large', 'font-xlarge');
+      if (size === 'large') htmlEl.classList.add('font-large');
+      if (size === 'xlarge') htmlEl.classList.add('font-xlarge');
+
+      const map = { normal: '.font-btn-normal', large: '.font-btn-large', xlarge: '.font-btn-xlarge' };
+      ['normal', 'large', 'xlarge'].forEach(key => {
+        document.querySelectorAll(map[key]).forEach(btn => {
+          if (key === size) {
+            btn.className = `${map[key].slice(1)} px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-600 text-white shadow-xs`;
+          } else {
+            btn.className = `${map[key].slice(1)} px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300`;
+          }
+        });
+      });
+      showToast(size === 'normal' ? 'Letra normal' : size === 'large' ? 'Letra grande activada' : 'Letra muy grande activada');
+    }
+
+    function toggleDarkMode() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      const icon = document.getElementById('eye-care-icon');
+      const label = document.getElementById('eye-care-label');
+
+      if (isDark) {
+        if (icon) icon.textContent = '☀️';
+        if (label) label.textContent = 'Modo día';
+        showToast('Modo descanso visual (oscuro) activado');
+      } else {
+        if (icon) icon.textContent = '👁️';
+        if (label) label.textContent = 'Protege vista';
+        showToast('Modo día luminoso activado');
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleScrollVisibility() {
+      const btn = document.getElementById('btn-scroll-top');
+      if (!btn) return;
+      if (window.scrollY > 280) {
+        btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        btn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        btn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    }
+
+    // =========================================================================
+    // 4. MODO CAMALEÓN (PERFILES DINÁMICOS)
+    // =========================================================================
+    function setPersona(personaKey, notify = false) {
+      const data = PERSONA_DATA[personaKey];
+      if (!data) return;
+      currentPersona = personaKey;
+
+      // Actualizar botones de perfil
+      document.querySelectorAll('.persona-btn').forEach(btn => {
+        if (btn.dataset.persona === personaKey) {
+          btn.className = 'persona-btn px-3 py-2 rounded-xl text-xs font-bold transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs text-center';
+        } else {
+          btn.className = 'persona-btn px-3 py-2 rounded-xl text-xs font-bold transition bg-purple-50/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-purple-200/80 dark:border-slate-700 text-center';
+        }
+      });
+
+      // Actualizar etiquetas y portada
+      const statusEl = document.getElementById('active-persona-status');
+      const heroBadge = document.getElementById('hero-persona-badge');
+      const chap6Pill = document.getElementById('chapter6-persona-pill');
+      const heroTitle = document.getElementById('hero-title');
+      const heroBody = document.getElementById('hero-body');
+
+      if (statusEl) statusEl.textContent = `Adaptado a: ${data.label}`;
+      if (heroBadge) heroBadge.textContent = data.shortLabel;
+      if (chap6Pill) chap6Pill.textContent = data.shortLabel;
+      if (heroTitle) heroTitle.textContent = data.heroTitle;
+      if (heroBody) {
+        heroBody.innerHTML = data.heroParagraphs.map(p => `<p>${p}</p>`).join('');
+      }
+
+      // Actualizar simulador del Capítulo 6
+      setPromptStep(1);
+
+      // Renderizar tarjetas de ejemplos del Capítulo 6
+      const grid = document.getElementById('prompts-grid');
+      if (grid) {
+        grid.innerHTML = data.prompts.map((item, idx) => `
+          <div class="p-5 rounded-2xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 text-xs font-bold">${item.tag}</span>
+              <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${item.title}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${item.how}</p>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-100 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 italic leading-relaxed">
+                "${item.text}"
+              </div>
+            </div>
+            <button onclick="copyPromptText(PERSONA_DATA['${personaKey}'].prompts[${idx}].text)" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm transition shadow-xs flex items-center justify-center gap-2">
+              <span>📋 Copiar ejemplo para Gemini</span>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      if (notify) {
+        showToast(`Modo cambiado a: ${data.label}`);
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVEGACIÓN POR CAPÍTULOS, MENÚ HAMBURGUESA Y PAGINACIÓN
     // =========================================================================
     const CHAPTER_META = {
       1: { icon: '🛸', title: '1. Ciencia Ficción y Niveles' },
@@ -1229,10 +1617,8 @@
       currentChapter = num;
       document.getElementById('chapter-counter').textContent = `Página ${num} de ${totalChapters}`;
 
-      // Cerrar menú desplegable si estaba abierto
       toggleChapterDrawer(false);
 
-      // Actualizar barra rápida móvil
       const meta = CHAPTER_META[num];
       if (meta) {
         const mIcon = document.getElementById('mobile-chap-icon');
@@ -1245,7 +1631,6 @@
       if (mPrev) mPrev.disabled = (num === 1);
       if (mNext) mNext.disabled = (num === totalChapters);
 
-      // Mostrar solo el capítulo seleccionado
       document.querySelectorAll('.chapter-panel').forEach(panel => {
         panel.classList.add('hidden');
       });
@@ -1254,7 +1639,6 @@
         activePanel.classList.remove('hidden');
       }
 
-      // Actualizar estilos de botones superiores de capítulo (escritorio)
       document.querySelectorAll('.chap-btn').forEach(btn => {
         const btnNum = parseInt(btn.dataset.chapter, 10);
         if (btnNum === num) {
@@ -1264,23 +1648,21 @@
         }
       });
 
-      // Actualizar tarjeta activa dentro del menú hamburguesa
       document.querySelectorAll('.drawer-chap-btn').forEach(btn => {
         const dNum = parseInt(btn.dataset.drawerChapter, 10);
         if (dNum === num) {
-          btn.className = 'drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-md';
+          btn.className = 'drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-purple-600 shadow-sm';
         } else {
-          btn.className = 'drawer-chap-btn w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700 hover:border-purple-400';
+          btn.className = 'drawer-chap-btn w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-purple-100 dark:border-slate-700';
         }
       });
 
-      // Actualizar barra de paginación inferior
       document.querySelectorAll('.page-num-btn').forEach(btn => {
         const pNum = parseInt(btn.dataset.page, 10);
         if (pNum === num) {
-          btn.className = 'page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm';
+          btn.className = 'page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs';
         } else {
-          btn.className = 'page-num-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100 dark:hover:bg-slate-700';
+          btn.className = 'page-num-btn w-9 h-9 rounded-xl font-bold text-sm transition bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
         }
       });
 
@@ -1289,14 +1671,13 @@
       if (prevBtn) prevBtn.disabled = (num === 1);
       if (nextBtn) nextBtn.disabled = (num === totalChapters);
 
-      // Subir automáticamente al inicio del capítulo tras recalcular el alto de la página
       if (shouldScroll) {
         requestAnimationFrame(() => {
           const headerEl = document.querySelector('header');
-          const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 125;
+          const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 64;
           const targetEl = document.getElementById('chapter-nav') || activePanel;
           if (targetEl) {
-            const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+            const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 10;
             window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
           } else {
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1306,26 +1687,24 @@
     }
 
     // =========================================================================
-    // 5. INTERACTIVIDADES ESPECÍFICAS DE CAPÍTULOS
+    // 6. INTERACTIVIDADES DE CAPÍTULOS (TRANSFORMERS, MOCHILA, TIMELINE, FUTURO)
     // =========================================================================
-    // Capítulo 2: Simulador Transformer (Cerradura vs Luz)
     function setTransformerMode(mode) {
       const btnOld = document.getElementById('btn-tf-old');
       const btnNew = document.getElementById('btn-tf-new');
       const explanation = document.getElementById('tf-explanation');
 
       if (mode === 'old') {
-        btnOld.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-purple-600 text-white shadow-sm';
-        btnNew.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm border border-purple-200 dark:border-slate-600';
+        btnOld.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-purple-600 text-white shadow-xs';
+        btnNew.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs border border-purple-200 dark:border-slate-600';
         explanation.innerHTML = `<strong>Mirando por la cerradura (Antes de 2017):</strong> Los programas antiguos leían palabra por palabra de izquierda a derecha. Al llegar a <em>"Fui al banco..."</em>, todavía no sabían el final de la frase y muchas veces traducían "banco" como una entidad financiera, metiendo la pata.`;
       } else {
-        btnNew.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-purple-600 text-white shadow-sm';
-        btnOld.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm border border-purple-200 dark:border-slate-600';
+        btnNew.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-purple-600 text-white shadow-xs';
+        btnOld.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs border border-purple-200 dark:border-slate-600';
         explanation.innerHTML = `<strong>Con la luz encendida (Transformer):</strong> La IA lee <em>toda la frase a la vez</em>. Conecta la palabra <strong>"banco"</strong> con <strong>"sentarme"</strong> y <strong>"pies"</strong>, así que sabe al instante que hablas de un asiento del parque y no de una sucursal bancaria. Por eso entiende el doble sentido, el humor y el contexto como una persona.`;
       }
     }
 
-    // Capítulo 5: Simulador de Mochila de Memoria (Contexto)
     function updateMemoryUI() {
       const bar = document.getElementById('memory-bar');
       const status = document.getElementById('memory-status');
@@ -1337,12 +1716,12 @@
         status.textContent = `Mochila al ${memoryPercent}%: La IA recuerda perfectamente todo lo que habéis hablado desde el principio.`;
       } else if (memoryPercent < 100) {
         bar.className = 'h-full bg-purple-500 transition-all duration-300';
-        status.className = 'text-sm font-medium text-purple-700 dark:text-purple-400';
+        status.className = 'text-sm font-medium text-purple-700 dark:text-purple-300';
         status.textContent = `Mochila al ${memoryPercent}%: El chat empieza a ser muy largo. Si cambias de tema ahora, puede mezclar ideas antiguas.`;
       } else {
         bar.className = 'h-full bg-rose-500 transition-all duration-300';
         status.className = 'text-sm font-bold text-rose-700 dark:text-rose-400';
-        status.textContent = `¡Mochila llena al 100%! La IA empieza a olvidar lo que le dijiste el primer día. Truco: Pulsa "Abrir Chat Nuevo".`;
+        status.textContent = `¡Mochila llena al 100%! La IA empieza a olvidar lo que le dijiste el primer día. Truco: Pulsa "Chat Nuevo".`;
       }
     }
 
@@ -1357,7 +1736,6 @@
       showToast('¡Chat nuevo abierto! Memoria limpia y fresca para un nuevo tema.');
     }
 
-    // Capítulo 6: Simulador de Prompt (Novato -> Gurú)
     function setPromptStep(step) {
       const personaObj = PERSONA_DATA[currentPersona];
       if (!personaObj) return;
@@ -1369,14 +1747,13 @@
 
       document.querySelectorAll('.pstep-btn').forEach(btn => {
         if (parseInt(btn.dataset.step, 10) === step) {
-          btn.className = 'pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-600 text-white shadow-sm transition';
+          btn.className = 'pstep-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-600 text-white shadow-xs transition';
         } else {
-          btn.className = 'pstep-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+          btn.className = 'pstep-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
         }
       });
     }
 
-    // Capítulo 7: Línea Temporal de Evolución y Hype
     const TIMELINE_MILESTONES = [
       {
         era: '1950 · La primera gran pregunta',
@@ -1425,7 +1802,6 @@
       document.getElementById('td-title').textContent = item.title;
       document.getElementById('td-desc').textContent = item.desc;
 
-      // Actualizar nodos del SVG
       for (let i = 0; i < TIMELINE_MILESTONES.length; i++) {
         const ring = document.getElementById(`tnode-ring-${i}`);
         if (ring) {
@@ -1441,7 +1817,6 @@
         }
       }
 
-      // Actualizar botones rápidos
       document.querySelectorAll('.tpill-btn').forEach((btn, i) => {
         if (i === idx) {
           btn.className = 'tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white transition';
@@ -1451,7 +1826,6 @@
       });
     }
 
-    // Capítulo 7: Comparador Hoy vs Mañana en los 3 pilares del futuro
     const FUTURE_PILLARS = [
       {
         today: '<strong>Hoy:</strong> Algunos frigoríficos llevan una pantalla en la puerta o te avisan si dejas la puerta abierta, pero tú sigues apuntando la lista en un papel y revisando fechas de caducidad a mano.',
@@ -1478,16 +1852,15 @@
       if (textEl) textEl.innerHTML = data[mode];
       if (btnToday && btnTomorrow) {
         if (mode === 'today') {
-          btnToday.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition';
+          btnToday.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-xs transition';
           btnTomorrow.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition';
         } else {
-          btnTomorrow.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-sm transition';
+          btnTomorrow.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-white shadow-xs transition';
           btnToday.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white/20 text-white transition';
         }
       }
     }
 
-    // Inicialización al cargar la página
     window.addEventListener('scroll', handleScrollVisibility, { passive: true });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') toggleChapterDrawer(false);
