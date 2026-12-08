@@ -70,7 +70,7 @@
 </head>
 <body class="bg-paper text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-purple-200 selection:text-slate-900 transition-colors duration-300">
 
-  <!-- NOTIFICACIÓN FLOTANTE (TOAST) PARA COPIADO Y AVISOS (Sin usar alert()) -->
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) PARA COPIADO Y AVISOS -->
   <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
 
   <!-- BOTÓN FLOTANTE PARA SUBIR ARRIBA AL HACER SCROLL -->
@@ -129,7 +129,7 @@
             🌿 Tiempo Libre y Disfrute
           </button>
           <button onclick="setPersona('curious', true)" data-persona="curious" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
-            🚀 Mentes Curiosas
+            🚀 Mentes Curiosas y Jóvenes
           </button>
           <button onclick="setPersona('home', true)" data-persona="home" class="persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400">
             🏡 Vida Práctica y Hogar
@@ -153,7 +153,7 @@
               <span>✨ Bienvenida a la revolución más amable de la historia</span>
             </div>
             <button onclick="switchChapter(6)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 text-xs font-bold hover:bg-purple-100 dark:hover:bg-slate-700 transition">
-              <span id="hero-persona-badge">🌿 Perfil: Tiempo Libre y Disfrute</span>
+              <span id="hero-persona-badge">Perfil: 🌿 Tiempo Libre y Disfrute</span>
               <span>· Ir a sus ejemplos →</span>
             </button>
           </div>
@@ -300,13 +300,13 @@
         </div>
       </div>
 
-      <!-- Los 5 Niveles de la Inteligencia Artificial -->
+      <!-- Los Niveles de la Inteligencia Artificial -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-stone-200 dark:border-slate-800 shadow-sm space-y-5">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Escalera del conocimiento</span>
           <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Los Niveles de la IA (Para no confundir churras con merinas)</h3>
           <p class="text-sm text-slate-600 dark:text-slate-300">
-            Cuando en las noticias hablen de IA, recuerda que no todas son iguales. Pulsa cada nivel para ver dónde estamos hoy:
+            Cuando en las noticias hablen de IA, recuerda que no todas son iguales. Mira cada escalón para ver dónde estamos hoy:
           </p>
         </div>
 
@@ -897,7 +897,7 @@
             </svg>
           </div>
 
-          <!-- Botones rápidos de época (por si se navega desde móvil pequeño) -->
+          <!-- Botones rápidos de época -->
           <div class="flex flex-wrap gap-1.5" id="timeline-pills">
             <button onclick="selectTimelineNode(0)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white transition">1950 · Turing</button>
             <button onclick="selectTimelineNode(1)" class="tpill-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-purple-200 dark:border-slate-700 transition">1956 · Dartmouth</button>
@@ -921,7 +921,7 @@
         </div>
       </div>
 
-      <!-- 2. Cuando la IA se fue viendo en el Cine (Películas icónicas vs Realidad) -->
+      <!-- 2. Cuando la IA se fue viendo en el Cine -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-purple-100 dark:border-slate-800 shadow-sm space-y-6">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">El espejo de la gran pantalla</span>
@@ -978,7 +978,7 @@
         </div>
       </div>
 
-      <!-- 3. PROYECCIÓN A FUTURO: EN QUÉ NOS VEMOS (FRIGOS, ROBOTS Y ASISTENTES TOP) -->
+      <!-- 3. PROYECCIÓN A FUTURO: EN QUÉ NOS VEMOS -->
       <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
         <div class="space-y-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/25 text-purple-200 text-xs font-bold uppercase tracking-wider">
@@ -1108,261 +1108,326 @@
   <!-- LÓGICA INTERACTIVA DE LA APLICACIÓN -->
   <script>
     // =========================================================================
-    // 1. DATOS CAMALEÓNICOS POR PERFIL (Intro + Batería de Prompts Reales)
+    // 1. ESTADO GLOBAL Y DATOS CAMALEÓNICOS POR PERFIL
     // =========================================================================
+    let currentChapter = 1;
+    let currentPersona = 'leisure';
+    let memoryPercent = 25;
+
     const PERSONA_DATA = {
       leisure: {
-        label: "🌿 Tiempo Libre y Disfrute",
-        title: "Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)",
+        label: '🌿 Tiempo Libre y Disfrute',
+        title: 'Tienes un genio paciente en el bolsillo (y llegas en el mejor momento)',
         introHtml: `
-          <p>Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.</p>
-          <p>Piensa en <strong>Gemini</strong> como <strong>un compañero de tertulia incansable</strong>: alguien que se ha leído todas las bibliotecas del mundo, que sabe cocinar, planificar viajes tranquilos, traducir cartas difíciles del banco y charlar sobre historia o cine a cualquier hora. Nunca tiene prisa y nunca te juzga.</p>
+          <p>
+            Olvídate de los vídeos llenos de palabras raras en inglés, de botones que cambian cada dos meses y de la sensación de "llegar tarde". <strong>No llegas tarde a nada; al contrario, llegas en el momento perfecto</strong>, cuando todo esto ya funciona de maravilla y puedes usarlo simplemente para disfrutar, aprender y curiosear a tu ritmo.
+          </p>
+          <p>
+            Piensa en <strong>Gemini</strong> (o ChatGPT) no como un programa informático frío, sino como <strong>un compañero de tertulia incansable</strong>: alguien que se ha leído todas las bibliotecas del mundo, que sabe cocinar, planificar viajes, traducir cartas difíciles del banco, contar historias y charlar contigo a las tres de la tarde o a las dos de la madrugada. Nunca tiene prisa, nunca se cansa si le pides que te repita algo tres veces y nunca te juzga.
+          </p>
         `,
         simSteps: [
           {
-            prompt: `"Dime qué puedo hacer hoy."`,
-            response: `"Puedes leer un libro, salir a caminar, ver una película, cocinar algo rico o llamar a un amigo." <em class="opacity-75">(Muy soso y general, ¿verdad?)</em>`
+            prompt: '"Dime qué puedo hacer hoy."',
+            response: '"Puedes leer un libro, salir a caminar, ver una película, cocinar algo rico o llamar a un amigo." <em>(Aburrido y muy general, ¿verdad?)</em>'
           },
           {
-            prompt: `"Tengo una tarde libre tranquila en casa, me encanta la historia, el cine clásico y cocinar algo dulce pero sencillo."`,
-            response: `"¡Qué planazo! Puedes preparar un bizcocho de limón tradicional mientras escuchas un pódcast de historia y luego ver 'El Golpe' o 'Casablanca'." <em class="opacity-75">(¡Mucho más cercano!)</em>`
+            prompt: '"Tengo la tarde libre, llueve fuera y me apetece algo tranquilo en casa sin pantallas ni estrés. Dame 3 ideas originales."',
+            response: '"1) Preparar una cata casera de tés o cafés con música suave, 2) Empezar un cuaderno de recuerdos o recetas familiares, 3) Escuchar un audiolibro de misterio mientras ordenas fotos antiguas." <em>(¡Mucho mejor!)</em>'
           },
           {
-            prompt: `"Actúa como un anfitrión cultural con mucho encanto. Tengo una tarde libre en casa y me gusta la historia y el cine clásico. Recomiéndame: 1) Una película inolvidable sin destripar el final, 2) Una curiosidad histórica real sobre esa época, y 3) Una bebida o merienda sencilla para acompañarla."`,
-            response: `"1) Te propongo <strong>'Testigo de cargo' (1957)</strong> de Billy Wilder... 2) Curiosidad: Marlene Dietrich guardó el secreto del final hasta el estreno... 3) Acompáñalo con un té Earl Grey con unas pastas de mantequilla." <em class="opacity-75">(¡Magia pura!)</em>`
+            prompt: '"Actúa como un anfitrión cultural con mucho encanto. Tengo la tarde lluviosa libre y me gusta la historia y la buena comida. Propónme un plan casero de 2 horas paso a paso con una receta sencilla y una historia curiosa para acompañar."',
+            response: '"¡Qué tarde tan apetecible! Paso 1 (30 min): Prepara unas torrijas templadas o un chocolate especiado al estilo del siglo XVIII. Paso 2: Mientras lo disfrutas, te cuento la fascinante historia de cómo llegó el cacao a Europa..." <em>(¡Pura magia personalizada!)</em>'
           }
         ],
         prompts: [
           {
-            badge: "📄 Adjuntar Foto o PDF",
-            title: "El Traductor de Burocracia y Análisis",
-            how: "Haz una foto con el móvil a una carta del banco o informe médico (tapando tu nombre), pulsa '+' en Gemini para adjuntarla y pega esto:",
-            text: "Hazme de traductor paciente. Explícame qué dice este documento en un lenguaje cotidiano y claro, sin tecnicismos. Divídelo en: 1) Qué significa en resumen, 2) Si hay algo importante a lo que prestar atención, y 3) Tres preguntas inteligentes que debería hacerle a mi médico o al banco."
+            badge: '✈️ Viajes y Paseos',
+            title: 'Escapada cultural sin prisas ni cuestas',
+            how: 'Pega este texto en Gemini y cambia [Ciudad o Región] por el destino que te apetezca:',
+            text: 'Quiero hacer una escapada tranquila de 3 días a [Ciudad o Región]. Me gusta la historia, los paseos bonitos sin cuestas imposibles, los mercados tradicionales y comer bien en sitios auténticos (nada de comida rápida). Hazme un itinerario relajado día por día con recomendaciones de platos típicos.'
           },
           {
-            badge: "✈️ Viajes y Cultura",
-            title: "Escapada Cultural a Ritmo Tranquilo",
-            how: "Pega este texto cambiando el destino y luego pídele cambios si quieres ajustar algo:",
-            text: "Quiero hacer una escapada de 4 días en primavera por [Asturias / Toledo / Andalucía]. Viajo tranquila, me gusta la historia, los paseos bonitos sin cuestas imposibles y comer bien en sitios tradicionales (nada de comida rápida). Hazme un itinerario día por día con ritmo relajado."
+            badge: '📷 Cámara / Fotos',
+            title: 'El traductor paciente de papeles médicos o bancos',
+            how: 'Haz una foto a una carta o análisis (tapando tu nombre), adjúntala con el botón + y pega esto:',
+            text: 'Hazme de traductor paciente. Explícame qué dice este documento en un lenguaje cotidiano y claro, sin tecnicismos. Divídelo en: 1) Qué significa en resumen, 2) Si hay algo importante a lo que prestar atención, y 3) Tres preguntas inteligentes que debería hacerle a mi médico o al banco.'
           },
           {
-            badge: "📝 Documento Canvas",
-            title: "Escribir Recuerdos, Cartas o Discursos",
-            how: "Gemini abrirá una hoja editable a la derecha (Canvas) donde podréis ir puliendo el texto juntos:",
-            text: "Abre un documento en Canvas. Quiero escribir una carta emotiva y con un toque de humor para el cumpleaños de alguien muy especial. Hazme primero 4 preguntas breves sobre esa persona para que el texto quede muy personal."
+            badge: '📚 Tertulia Literaria',
+            title: 'Recomendador de libros y películas a tu gusto',
+            how: 'Cuéntale una obra que te encantó y deja que acierte con tu próximo descubrimiento:',
+            text: 'Me encantó el libro o la película [Título que te guste] por cómo retrata a sus personajes y su ambiente. Recomiéndame 3 obras parecidas que enganchen desde el principio, sin destriparme el final, y dime por qué crees que me van a gustar.'
           },
           {
-            badge: "🎙️ Gemini Live (Voz)",
-            title: "Tertulia Literaria o de Cine de Viva Voz",
-            how: "Pulsa el icono de ondas de voz en el móvil y dile algo así mientras paseas o tomas un café:",
-            text: "Acabo de terminar de leer [Título de un libro] y me ha encantado por cómo retrata a los personajes. Recomiéndame 3 libros parecidos que enganchen desde el principio, sin destriparme el final, y dime por qué crees que me gustarán."
+            badge: '🎙️ Voz / Gemini Live',
+            title: 'Charla de sobremesa mientras paseas o cocinas',
+            how: 'Abre Gemini en el móvil, pulsa el icono de las ondas de voz (Live) y dile esto en voz alta:',
+            text: 'Hoy me apetece charlar un rato mientras doy un paseo. Cuéntame 3 curiosidades históricas sorprendentes sobre la vida cotidiana hace cien años y pregúntame qué opino de cada una.'
           },
           {
-            badge: "🎨 Creación de Imágenes",
-            title: "Pintar Postales y Jardines Soñados",
-            how: "Pídele que dibuje cualquier escena que imagines para enviarla por WhatsApp:",
-            text: "Dibuja una ilustración estilo acuarela luminosa de un jardín mediterráneo lleno de lavanda y limoneros, con una mesa de madera y dos tazas de té bajo una pérgola al atardecer."
+            badge: '🎨 Crear Imágenes',
+            title: 'Diseña una postal única en acuarela',
+            how: 'Prueba la capacidad artística de Gemini pidiéndole una ilustración con estilo:',
+            text: 'Dibuja una ilustración luminosa estilo acuarela de un jardín mediterráneo lleno de lavanda y limoneros, con una mesa de madera bajo una pérgola y dos tazas de té humeante al atardecer.'
           },
           {
-            badge: "🎵 Música y Letras",
-            title: "Componer una Canción Personalizada",
-            how: "Crea la letra de una canción divertida para celebrar una comida familiar o un aniversario:",
-            text: "Escríbeme la letra de una canción alegre estilo bolero o rumba suave celebrando que ya no suena el despertador por las mañanas y empieza una etapa para disfrutar. Incluye estribillo pegadizo."
+            badge: '🎵 Música y Canvas',
+            title: 'Compón una canción alegre para celebrar',
+            how: 'Pídele la letra y los acordes/estilo para cantar o usar en una app musical:',
+            text: 'Escríbeme la letra de una canción alegre y con humor estilo bolero o rumba suave celebrando el placer de tener tiempo libre y no tener que poner el despertador nunca más.'
           }
         ]
       },
-
       curious: {
-        label: "🚀 Mentes Curiosas",
-        title: "Tu laboratorio de exploración: pregunta sin límites y crea mundos",
+        label: '🚀 Mentes Curiosas y Jóvenes',
+        title: 'Tu laboratorio de superpoderes para imaginar, crear y descubrir',
         introHtml: `
-          <p>Imagina tener un profesor particular que sabe de dinosaurios, cohetes espaciales, videojuegos, idiomas y experimentos científicos, y al que puedes hacerle <strong>mil preguntas seguidas</strong> sin que jamás se aburra.</p>
-          <p>Con <strong>Gemini</strong> no se trata de que te haga los deberes (así no se aprende nada), sino de usarlo como <strong>un compañero de aventuras</strong>: pídele que te rete con acertijos, que te explique cosas difíciles como si fueran un videojuego o que cree historias donde tú eres el protagonista.</p>
+          <p>
+            Imagina tener un equipo entero de científicos, dibujantes, programadores, músicos y guionistas sentado contigo en la mesa, listo para construir cualquier idea que se te pase por la cabeza en segundos. <strong>Eso es exactamente lo que tienes delante.</strong>
+          </p>
+          <p>
+            La Inteligencia Artificial no sirve para hacer trampas ni para dejar de pensar; sirve para <strong>multiplicar tu curiosidad</strong>. Puedes pedirle que te explique cómo funciona un agujero negro como si tuvieras 10 años, inventar videojuegos de aventuras, crear ilustraciones épicas o aprender a programar tu primera web paso a paso.
+          </p>
         `,
         simSteps: [
           {
-            prompt: `"Explícame los agujeros negros."`,
-            response: `"Un agujero negro es una región del espacio-tiempo con una gravedad tan intensa que nada, ni siquiera la luz, puede escapar de él." <em class="opacity-75">(Suena a enciclopedia aburrida)</em>`
+            prompt: '"Explícame qué es un agujero negro."',
+            response: '"Un agujero negro es una región del espacio con una gravedad tan intensa que nada, ni siquiera la luz, puede escapar de él." <em>(Correcto, pero suena a libro de texto aburrido.)</em>'
           },
           {
-            prompt: `"Explícame qué es un agujero negro para alguien de 12 años usando ejemplos divertidos."`,
-            response: `"Imagina que el espacio es una cama elástica y pones una bola de bolos súper pesada en el centro: todo lo que pase cerca caerá hacia ella..." <em class="opacity-75">(¡Mucho más visual!)</em>`
+            prompt: '"Explícame qué es un agujero negro de forma divertida usando una comparación con cosas cotidianas."',
+            response: '"Imagina una cama elástica: si pones una canica, se hunde un poco; si pones una bola de bolos súper pesada, hace un pozo tan profundo que cualquier canica que pase cerca cae dentro sin poder subir." <em>(¡Ahora sí se entiende!)</em>'
           },
           {
-            prompt: `"Actúa como el comandante de una nave espacial. Explícame qué pasaría si nos acercamos a un agujero negro usando una metáfora cotidiana, y al final hazme una pregunta tipo test para ver si he entendido cómo funciona."`,
-            response: `"¡Atención a bordo! Imagina un río cuya corriente se acelera tanto cerca de una cascada que ni el mejor nadador puede volver atrás... Pregunta de control: ¿Qué le pasaría al tiempo si nos acercamos?" <em class="opacity-75">(¡Aprender jugando!)</em>`
+            prompt: '"Actúa como el comandante de una nave espacial exploradora. Explícame qué pasaría si nos acercamos demasiado a un agujero negro, divídelo en 3 fases emocionantes y hazme una pregunta final para ver si entendí cómo funciona la gravedad."',
+            response: '"¡Atención tripulación! Fase 1: El reloj de la cabina empieza a ir más lento que en la Tierra... ¿Sabrías decirme por qué ni siquiera el rayo láser de nuestra linterna puede salir?" <em>(¡Aprender jugando!)</em>'
           }
         ],
         prompts: [
           {
-            badge: "🧠 Aprender Jugando",
-            title: "El Profesor que te Reta",
-            how: "Ideal para estudiar cualquier tema difícil convirtiéndolo en un juego de preguntas:",
-            text: "Quiero aprender sobre [la Antigua Roma / cómo funciona la electricidad / las fracciones]. Explícamelo en 3 pasos súper visuales con ejemplos de la vida real y luego hazme un reto de 3 preguntas, de una en una, esperando mi respuesta."
+            badge: '🎮 Juego Interactivo',
+            title: 'Aventura gráfica donde tú decides la historia',
+            how: 'Pega este texto en Gemini y juega tomando decisiones en cada turno:',
+            text: 'Quiero jugar a una aventura interactiva de misterio y exploración en una isla perdida. Sé el narrador: descríbeme la primera escena con mucha emoción y dame 3 opciones numeradas (A, B o C) para que yo elija qué hacer a continuación. Espera mi respuesta antes de seguir.'
           },
           {
-            badge: "🌍 Idiomas sin Vergüenza",
-            title: "Compañero de Conversación en Inglés",
-            how: "Úsalo por voz con Gemini Live o escribiendo para perder el miedo a hablar:",
-            text: "Vamos a practicar inglés. Simula que estamos en una cafetería de Londres y tú eres el camarero. Háblame con frases cortas y naturales, y si cometo algún fallo importante, corrígeme con amabilidad entre paréntesis."
+            badge: '🧠 Tutor Genial',
+            title: 'Entiende cualquier tema difícil en 2 minutos',
+            how: 'Cambia [Tema] por cualquier cosa (los volcanes, el ADN, las fracciones, la electricidad):',
+            text: 'Explícame cómo funciona [Tema] como si tuviéramos 12 años y estuviéramos haciendo un experimento divertido. Usa ejemplos de la vida real y al final ponme un reto de 2 preguntas para comprobar si lo he pillado.'
           },
           {
-            badge: "📝 Documento Canvas",
-            title: "Aventura Interactiva 'Elige tu Camino'",
-            how: "Crea una historia donde tú tomas las decisiones en cada capítulo:",
-            text: "Abre un documento en Canvas y crea el primer capítulo de una historia de misterio y ciencia ficción donde yo soy el protagonista. Al final del capítulo dame 3 opciones (A, B o C) y espera a que yo elija cómo continúa."
+            badge: '📷 Cámara / Curiosidad',
+            title: 'Detective de naturaleza y objetos con fotos',
+            how: 'Haz una foto a un insecto, una piedra, una planta o un circuito, adjúntala y pregunta:',
+            text: 'Mira esta foto. Dime qué es exactamente, cuéntame 3 datos alucinantes sobre ello que casi nadie sepa y dime si es peligroso o inofensivo.'
           },
           {
-            badge: "📸 Cámara y Ciencia",
-            title: "Detective de la Naturaleza",
-            how: "Haz una foto a un insecto, una roca o una nube rara, adjúntala con '+' y pregunta:",
-            text: "¿Qué es exactamente lo que aparece en esta foto? Dime 3 datos curiosos que casi nadie sepa sobre ello y si es completamente inofensivo."
+            badge: '💻 Código y Canvas',
+            title: 'Crea tu primer minijuego en pantalla',
+            how: 'Usa Gemini en el ordenador para ver cómo escribe el código y lo ejecuta al instante:',
+            text: 'Crea en Canvas un juego sencillo y colorido en un solo archivo HTML donde tenga que atrapar estrellas que caen del cielo con el ratón o el dedo, con contador de puntos y récord.'
           },
           {
-            badge: "🎨 Creación de Imágenes",
-            title: "Diseñar Personajes o Escenarios",
-            how: "Convierte tus ideas en ilustraciones estilo cómic o película animada:",
-            text: "Crea una ilustración estilo película de animación 3D de un pequeño robot explorador con mochila descubriendo una biblioteca secreta dentro de un árbol gigante iluminado por luciérnagas."
+            badge: '🎨 Arte Digital',
+            title: 'Diseña personajes y mundos de ciencia ficción',
+            how: 'Pídele imágenes detalladas describiendo luz, estilo y escenario:',
+            text: 'Crea una ilustración estilo película de animación moderna de un pequeño robot explorador con mochila solar descubriendo un bosque bioluminiscente de noche lleno de luciérnagas azules.'
           },
           {
-            badge: "🎵 Música y Letras",
-            title: "Rap o Canción para Memorizar",
-            how: "La música ayuda a memorizar cualquier lista difícil:",
-            text: "Inventa la letra de una canción pegadiza estilo rap suave para ayudarme a memorizar los planetas del sistema solar en orden y una característica clave de cada uno."
+            badge: '🎵 Música y Rap',
+            title: 'Compón un rap para memorizar un tema de clase',
+            how: 'Convierte apuntes aburridos en una canción pegadiza:',
+            text: 'Escríbeme un rap con ritmo pegadizo y rimas ingeniosas para aprenderme los planetas del Sistema Solar en orden desde el Sol hacia fuera.'
           }
         ]
       },
-
       home: {
-        label: "🏡 Vida Práctica y Hogar",
-        title: "Orden en casa, ahorro de tiempo y cero dolores de cabeza",
+        label: '🏡 Vida Práctica y Hogar',
+        title: 'Tu asistente personal para resolver líos domésticos y ahorrar tiempo',
         introHtml: `
-          <p>El día a día está lleno de pequeñas tareas que roban energía: pensar qué cenar, entender una factura de la luz, organizar una compra o redactar una reclamación educada pero firme.</p>
-          <p>Piensa en <strong>Gemini</strong> como <strong>el organizador doméstico más eficiente que hayas tenido</strong>: le enseñas una foto de tu nevera, le pasas un contrato largo para que busque la letra pequeña o le pides que te planifique la semana en segundos.</p>
+          <p>
+            ¿Una lavadora con un código de error misterioso? ¿Una nevera medio vacía a las nueve de la noche? ¿Una carta del seguro escrita en un idioma imposible? <strong>Se acabó perder la tarde buscando soluciones.</strong>
+          </p>
+          <p>
+            Gemini funciona como ese amigo manitas, organizado y paciente que siempre sabe qué hacer. Puedes enseñarle fotos de lo que tienes delante, pedirle que te organice el menú semanal con lista de la compra o que redacte por ti una reclamación educada pero firme en diez segundos.
+          </p>
         `,
         simSteps: [
           {
-            prompt: `"Hazme un menú semanal."`,
-            response: `"Lunes: Lentejas. Martes: Pollo a la plancha. Miércoles: Pescado al horno..." <em class="opacity-75">(Genérico y sin lista de la compra)</em>`
+            prompt: '"Dame ideas para cenar."',
+            response: '"Puedes hacer una ensalada, tortilla francesa, pasta con tomate o pechuga a la plancha." <em>(Demasiado típico.)</em>'
           },
           {
-            prompt: `"Hazme un menú de cenas saludables para 5 días, rápidas de preparar en menos de 20 minutos."`,
-            response: `"Lunes: Tortilla de espinacas. Martes: Crema de calabacín y tostada de salmón..." <em class="opacity-75">(Mucho más adaptado a tu tiempo)</em>`
+            prompt: '"Tengo en la nevera calabacín, huevos, un trozo de queso y pechuga de pollo. Quiero una cena rápida en 15 minutos sin manchar mucho."',
+            response: '"Puedes hacer unos rollitos de calabacín a la plancha rellenos de pollo y queso fundido, o un revuelto cremoso de calabacín con taquitos de pollo." <em>(¡Ya aprovechas lo que tienes!)</em>'
           },
           {
-            prompt: `"Actúa como un nutricionista práctico. Créame un menú de cenas ligeras de lunes a viernes (máximo 20 minutos de cocina) para 2 personas. Al final, agrúpame todos los ingredientes en una lista de la compra ordenada por pasillos del supermercado."`,
-            response: `"Aquí tienes tu plan semanal equilibrado... Y tu lista ordenada: <strong>Verdulería:</strong> 2 calabacines, espinacas... <strong>Pescadería:</strong> 2 lomos de merluza..." <em class="opacity-75">(¡Listo para ir a comprar!)</em>`
+            prompt: '"Actúa como un chef práctico de cocina casera. Con calabacín, huevos, queso y pollo, dame 2 recetas saludables para cenar en 15 minutos. Indícame los pasos numerados, el tiempo exacto y qué sartén usar para fregar lo mínimo."',
+            response: '"Receta 1: Sartén única de calabacín dorado con pollo y corazón de queso (14 min). Paso 1: En una sola sartén antiadherente..." <em>(¡Solución lista para cocinar!)</em>'
           }
         ],
         prompts: [
           {
-            badge: "📸 Foto de la Nevera",
-            title: "Cocina de Aprovechamiento al Instante",
-            how: "Abre la nevera, haz una foto, adjúntala en Gemini con '+' y pega:",
-            text: "Mira lo que tengo en la nevera. Sugiéreme 2 recetas sabrosas, fáciles y saludables para cenar hoy sin tener que bajar a comprar nada. Dime los pasos de forma clara y rápida."
+            badge: '🥗 Cocina de Aprovechamiento',
+            title: 'Recetas con foto a tu nevera abierta',
+            how: 'Haz una foto al interior de tu nevera o despensa, adjúntala con + y pega esto:',
+            text: 'Mira lo que tengo en la nevera. Sugiéreme 2 recetas sabrosas, fáciles y saludables para comer hoy sin tener que bajar a comprar nada. Dime los pasos claros y el tiempo aproximado.'
           },
           {
-            badge: "📄 PDF o Foto de Factura",
-            title: "Cazador de Letra Pequeña",
-            how: "Adjunta una factura, póliza o contrato (ocultando datos bancarios) y pide:",
-            text: "Analiza este documento como si fueras un asesor de confianza. Resúmeme en 5 puntos qué estoy pagando, si hay alguna permanencia o subida escondida y qué debería preguntar para ahorrar."
+            badge: '🔧 Manitas en Casa',
+            title: 'Identifica averías, plantas o etiquetas con la cámara',
+            how: 'Fotografía el piloto encendido de un electrodoméstico, una mancha o una planta:',
+            text: 'Mira esta foto. Dime qué significa este aviso o qué le ocurre a lo que ves, y dame una solución segura paso a paso que pueda hacer yo en casa sin estropearlo.'
           },
           {
-            badge: "📝 Documento Canvas",
-            title: "Redactar una Reclamación Impecable",
-            how: "Abre Canvas para preparar un correo firme, educado y con peso legal:",
-            text: "Abre un documento en Canvas. Necesito redactar un correo de reclamación a [empresa de telefonía / aerolínea / tienda] porque [explica qué pasó]. Hazlo muy educado, firme, claro y dejando constancia de los hechos."
+            badge: '✉️ Cartas y Gestiones',
+            title: 'Redacta reclamaciones o correos impecables',
+            how: 'Explica tu problema con tus palabras y deja que Gemini le dé tono profesional:',
+            text: 'Necesito escribir un correo electrónico educado pero firme a [nombre de la empresa/compañía] porque [explica qué ha pasado]. Pide una solución clara y deja hueco para mis datos.'
           },
           {
-            badge: "🛠️ Arreglos del Hogar",
-            title: "Manual de Instrucciones Visual",
-            how: "Haz una foto al símbolo que parpadea en la lavadora o caldera y pregunta:",
-            text: "Este piloto de mi electrodoméstico [marca y modelo si lo sabes] está encendido. ¿Qué significa según el manual y qué comprobaciones seguras puedo hacer yo antes de llamar al técnico?"
+            badge: '📅 Organización Semanal',
+            title: 'Menú semanal equilibrado + lista de la compra',
+            how: 'Ahorra tiempo y dinero organizando toda la semana de un golpe:',
+            text: 'Organízame un menú semanal de lunes a viernes (comidas y cenas) variado, mediterráneo y rápido de preparar para [número] personas. Al final, agrúpame todos los ingredientes en una lista de la compra ordenada por secciones del súper.'
           },
           {
-            badge: "🎨 Decoración y Espacio",
-            title: "Visualizar Cambios en una Habitación",
-            how: "Pídele ideas visuales antes de comprar muebles o pintar:",
-            text: "Genera una imagen realista de un salón pequeño y luminoso decorado en tonos beige, madera clara y plantas verdes, aprovechando muy bien el espacio junto a una ventana."
+            badge: '🎙️ Manos Libres',
+            title: 'Guía de voz paso a paso mientras cocinas o arreglas algo',
+            how: 'Activa Gemini Live por voz en el móvil para no tocar la pantalla con las manos manchadas:',
+            text: 'Voy a preparar una bechamel sin grumos. Guíame paso a paso por voz y espera a que yo te diga "listo" antes de pasar al siguiente paso.'
           },
           {
-            badge: "🎙️ Gemini Live (Voz)",
-            title: "Asistente Manos Libres en la Cocina",
-            how: "Activa el modo voz en el móvil mientras tienes las manos manchadas cocinando:",
-            text: "Voy a hacer una salsa bechamel desde cero. Guíame paso a paso: dime el primer paso y espera a que yo te diga 'listo' antes de pasar al siguiente."
+            badge: '🪴 Decoración Visual',
+            title: 'Visualiza cómo quedaría un cambio en tu salón o terraza',
+            how: 'Haz una foto a un rincón de tu casa, adjúntala y pídele ideas:',
+            text: 'Mira esta foto de mi rincón de casa. Dame 3 ideas económicas y acogedoras para darle más luz y calidez con plantas, textiles y mejor iluminación.'
           }
         ]
       },
-
       creative: {
-        label: "🎨 Taller Creativo",
-        title: "Tu estudio creativo sin límites: escribe, diseña y compón",
+        label: '🎨 Taller Creativo',
+        title: 'Tu estudio de arte, escritura y música sin límites técnicos',
         introHtml: `
-          <p>Nunca ha sido tan fácil sacar las ideas de tu cabeza y darles forma real. Ya quieras escribir un relato, diseñar invitaciones, preparar una presentación o componer una canción, la pantalla en blanco ya no da miedo.</p>
-          <p>Piensa en <strong>Gemini</strong> como <strong>un equipo creativo a tu servicio</strong>: un editor que pule tus textos respetando tu estilo, un ilustrador que boceta tus ideas al instante y un productor que te ayuda a estructurar cualquier proyecto.</p>
+          <p>
+            Siempre has tenido historias en la cabeza, recuerdos que merecen ser escritos, ideas para regalos especiales o ganas de pintar sin saber dibujar una línea recta. <strong>Ahora tienes el taller creativo más completo del mundo.</strong>
+          </p>
+          <p>
+            Con <strong>Gemini</strong> y su espacio de trabajo <strong>Canvas</strong> puedes escribir relatos a cuatro manos, pulir discursos emotivos, generar ilustraciones en cualquier estilo artístico y componer letras de canciones personalizadas para sorprender a tu gente.
+          </p>
         `,
         simSteps: [
           {
-            prompt: `"Escríbeme un cuento corto."`,
-            response: `"Había una vez un bosque encantado donde vivía un pequeño zorro..." <em class="opacity-75">(Típico cuento genérico sin alma)</em>`
+            prompt: '"Escríbeme un discurso para una boda."',
+            response: '"Queridos novios, hoy es un día muy especial en el que celebramos vuestro amor..." <em>(Suena a plantilla copiada de internet.)</em>'
           },
           {
-            prompt: `"Escríbeme un relato corto ambientado en una librería antigua de Madrid en un día de lluvia."`,
-            response: `"El sonido de la lluvia golpeaba los cristales de la librería de Don Anselmo cuando sonó la campanilla..." <em class="opacity-75">(Mucho mejor ambientado)</em>`
+            prompt: '"Quiero escribir un discurso breve de 2 minutos para la boda de mi sobrina Laura. Somos muy cercanos, nos encanta viajar juntos y quiero que sea emotivo pero con un toque de humor."',
+            response: '"Querida Laura, desde aquel primer viaje en el que perdimos el tren supe que contigo la vida iba a ser una gran aventura..." <em>(¡Mucho más auténtico!)</em>'
           },
           {
-            prompt: `"Actúa como un editor literario. Escribe el inicio (300 palabras) de un relato de misterio ambientado en una librería antigua de Madrid en un día de lluvia, con un tono elegante y envolvente, terminando en un giro que deje ganas de seguir leyendo."`,
-            response: `"El agua resbalaba por el letrero dorado mientras Clara cerraba el paraguas. Sobre el mostrador no había ningún cliente, solo un libro abierto por la página 142 con su propio nombre escrito a lápiz..." <em class="opacity-75">(¡Nivel profesional!)</em>`
+            prompt: '"Abre un documento en Canvas. Actúa como un editor literario cercano. Quiero escribir un discurso de 2 minutos para la boda de mi sobrina Laura. Antes de redactarlo, hazme 4 preguntas rápidas sobre anécdotas nuestras para que quede inolvidable."',
+            response: '"¡Me encanta la idea! Para que todos se emocionen y rían contigo, cuéntame primero: 1) ¿Cuál es vuestro recuerdo más divertido juntas?..." <em>(¡Trabajo profesional a medida!)</em>'
           }
         ],
         prompts: [
           {
-            badge: "📝 Documento Canvas",
-            title: "Taller de Escritura Colaborativa",
-            how: "Canvas permite seleccionar un párrafo y pedirle que lo haga más poético, corto o divertido:",
-            text: "Abre un documento en Canvas. Tengo esta idea para un artículo o relato: [escribe tu idea en 2 líneas]. Créame un esquema en 4 bloques y redacta el primer borrador dejando espacio para que yo lo edite."
+            badge: '✍️ Escritura en Canvas',
+            title: 'Escribe memorias, cuentos o discursos a cuatro manos',
+            how: 'En ordenador, activa el botón Canvas en Gemini para editar el texto párrafo a párrafo:',
+            text: 'Abre un documento en Canvas. Quiero escribir un relato corto y emotivo sobre [tema o recuerdo familiar]. Hazme primero 4 preguntas breves para conocer los detalles y después redacta el primer borrador con un estilo cálido y literario.'
           },
           {
-            badge: "🎨 Creación de Imágenes",
-            title: "Carteles, Portadas e Ilustraciones",
-            how: "Describe el estilo artístico, la luz y los colores para obtener resultados espectaculares:",
-            text: "Crea una ilustración editorial minimalista y elegante para la portada de un cuaderno de viajes: una maleta vintage abierta de la que salen mapas antiguos, una brújula dorada y flores silvestres sobre fondo crema."
+            badge: '🎨 Estudio de Pintura',
+            title: 'Crea ilustraciones y portadas en cualquier estilo',
+            how: 'Prueba a combinar técnicas artísticas (óleo, acuarela, grabado, cómic):',
+            text: 'Crea una ilustración artística estilo óleo impresionista luminoso de una librería antigua junto al mar al atardecer, con gatos durmiendo entre pilas de libros y luz dorada entrando por el ventanal.'
           },
           {
-            badge: "🎵 Música y Letras",
-            title: "Letra + Estilo Musical Listo para Probar",
-            how: "Genera la estructura musical completa para usarla después en generadores de audio:",
-            text: "Escríbeme la letra original de una canción acústica íntima sobre el paso del tiempo y las amistades que duran toda la vida. Añade al principio una descripción del ritmo, instrumentos y estilo vocal."
+            badge: '🎵 Composición Musical',
+            title: 'Letra y estructura de una canción dedicada',
+            how: 'Ideal para cumpleaños, aniversarios o para llevar la letra a Suno/Udio:',
+            text: 'Compón la letra completa (con estrofas y estribillo pegadizo) de una canción acústica alegre dedicada a [Nombre], mencionando que le encanta [afición 1] y [afición 2]. Añade al principio el estilo musical recomendado.'
           },
           {
-            badge: "🧠 Lluvia de Ideas",
-            title: "El Método de los 6 Sombreros",
-            how: "Pon a prueba cualquier proyecto personal o evento desde varios ángulos:",
-            text: "Quiero organizar [un club de lectura / un taller / un proyecto personal]. Analiza la idea desde 3 puntos de vista: 1) Lo más ilusionante, 2) Los posibles problemas prácticos, y 3) Tres ideas originales para hacerlo inolvidable."
+            badge: '📸 Inspiración Visual',
+            title: 'Convierte una foto tuya en una historia o poema',
+            how: 'Adjunta una foto de un paisaje o un objeto antiguo con el botón + y pega esto:',
+            text: 'Observa los detalles, la luz y la atmósfera de esta fotografía. Escribe un poema breve o un microrrelato evocador inspirado en lo que transmite esta escena.'
           },
           {
-            badge: "📄 Análisis de Estilo",
-            title: "Aprender de tus Autores Favoritos",
-            how: "Pega un fragmento de un texto tuyo para recibir consejos constructivos:",
-            text: "Lee este texto que he escrito. No lo reescribas entero; dime qué es lo que mejor funciona y dame 3 sugerencias concretas para darle más ritmo y fuerza emocional: [pega tu texto]."
+            badge: '🎭 Lluvia de Ideas',
+            title: 'Desbloquea tu creatividad con asociaciones locas',
+            how: 'Cuando estés atascado con un proyecto, un regalo o una historia:',
+            text: 'Necesito 5 ideas originales y fuera de lo común para [hacer un regalo especial / empezar una novela / decorar una fiesta]. Ordénalas de la más sencilla a la más sorprendente.'
           },
           {
-            badge: "🎙️ Gemini Live (Voz)",
-            title: "Entrevista Creativa en Voz Alta",
-            how: "Ideal para grabar tus memorias o estructurar un proyecto hablando sin escribir:",
-            text: "Quiero ordenar mis ideas para un proyecto creativo. Hazme preguntas una a una sobre lo que quiero lograr, toma nota mental de mis respuestas y al final hazme un resumen estructurado."
+            badge: '🎙️ Entrevista Creativa',
+            title: 'Graba tus recuerdos hablando y conviértelos en libro',
+            how: 'Usa el micrófono de Gemini para contar una anécdota de tu infancia desordenadamente:',
+            text: 'Te voy a contar por voz un recuerdo de mi juventud tal y como me venga a la cabeza. Después, ordénalo y redáctalo como si fuera el capítulo de una novela autobiográfica, manteniendo mis expresiones.'
           }
         ]
       }
     };
 
-    // Estado global de la aplicación
-    let currentPersona = 'leisure';
-    let currentChapter = 1;
-    let memoryPercent = 25;
+    // =========================================================================
+    // 2. NOTIFICACIONES FLOTANTES Y COPIADO AL PORTAPAPELES
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-slate-900 dark:bg-purple-950 text-white border border-purple-400/50 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-2';
+      toast.innerHTML = `<span class="text-base shrink-0">✨</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function copyPromptText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('¡Ejemplo copiado! Pégalo ahora en Gemini.');
+        }).catch(() => {
+          fallbackCopyText(text);
+        });
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('¡Ejemplo copiado! Pégalo ahora en Gemini.');
+      } catch (err) {
+        showToast('Selecciona el texto y cópialo manualmente.');
+      }
+      document.body.removeChild(textarea);
+    }
 
     // =========================================================================
-    // 3. CONTROL DE ACCESIBILIDAD, SUBIR ARRIBA Y PERFIL CAMALEÓNICO
+    // 3. ACCESIBILIDAD, BOTÓN SUBIR Y MODO CAMALEÓN
     // =========================================================================
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1371,7 +1436,7 @@
     function handleScrollVisibility() {
       const btn = document.getElementById('btn-scroll-top');
       if (!btn) return;
-      if (window.scrollY > 240) {
+      if (window.scrollY > 280) {
         btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
         btn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
       } else {
@@ -1443,30 +1508,32 @@
 
       // Renderizar tarjetas de ejemplos prácticos del Capítulo 6
       const grid = document.getElementById('prompts-grid');
-      grid.innerHTML = '';
-      data.prompts.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 flex flex-col justify-between gap-4 hover:border-purple-400 transition';
-        card.innerHTML = `
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-bold">${item.badge}</span>
-              <span class="text-xs text-slate-400 font-mono">#${idx + 1}</span>
+      if (grid) {
+        grid.innerHTML = '';
+        data.prompts.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 flex flex-col justify-between gap-4 hover:border-purple-400 transition';
+          card.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-bold">${item.badge}</span>
+                <span class="text-xs text-slate-400 font-mono">#${idx + 1}</span>
+              </div>
+              <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${item.title}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${item.how}</p>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-100 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 italic leading-relaxed">
+                "${item.text}"
+              </div>
             </div>
-            <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${item.title}</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${item.how}</p>
-            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-100 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 italic leading-relaxed">
-              "${item.text}"
-            </div>
-          </div>
-          <button type="button" class="copy-card-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" /></svg>
-            <span>Copiar ejemplo para Gemini</span>
-          </button>
-        `;
-        card.querySelector('.copy-card-btn').addEventListener('click', () => copyPromptText(item.text));
-        grid.appendChild(card);
-      });
+            <button type="button" class="copy-card-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" /></svg>
+              <span>Copiar ejemplo para Gemini</span>
+            </button>
+          `;
+          card.querySelector('.copy-card-btn').addEventListener('click', () => copyPromptText(item.text));
+          grid.appendChild(card);
+        });
+      }
 
       // Si el usuario pulsó un botón de Modo Camaleón, subir arriba, resaltar portada y avisar
       if (userTriggered) {
@@ -1481,61 +1548,9 @@
     }
 
     // =========================================================================
-    // 3. CONTROL DE PERFIL CAMALEÓNICO
-    // =========================================================================
-    function setPersona(personaKey) {
-      currentPersona = personaKey;
-      const data = PERSONA_DATA[personaKey];
-      if (!data) return;
-
-      // Actualizar botones superiores
-      document.querySelectorAll('.persona-btn').forEach(btn => {
-        if (btn.dataset.persona === personaKey) {
-          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm';
-        } else {
-          btn.className = 'persona-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-purple-200/80 dark:border-slate-700 hover:border-purple-400';
-        }
-      });
-
-      // Actualizar Hero Intro
-      document.getElementById('hero-title').textContent = data.title;
-      document.getElementById('hero-body').innerHTML = data.introHtml;
-
-      // Actualizar Simulador del Capítulo 6
-      setPromptStep(1);
-
-      // Renderizar tarjetas de ejemplos prácticos del Capítulo 6
-      const grid = document.getElementById('prompts-grid');
-      grid.innerHTML = '';
-      data.prompts.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-800/80 border border-purple-100 dark:border-slate-700 flex flex-col justify-between gap-4 hover:border-purple-400 transition';
-        card.innerHTML = `
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-800 dark:text-purple-300 text-xs font-bold">${item.badge}</span>
-              <span class="text-xs text-slate-400 font-mono">#${idx + 1}</span>
-            </div>
-            <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${item.title}</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${item.how}</p>
-            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-100 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 italic leading-relaxed">
-              "${item.text}"
-            </div>
-          </div>
-          <button type="button" class="copy-card-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" /></svg>
-            <span>Copiar ejemplo para Gemini</span>
-          </button>
-        `;
-        card.querySelector('.copy-card-btn').addEventListener('click', () => copyPromptText(item.text));
-        grid.appendChild(card);
-      });
-    }
-
-    // =========================================================================
     // 4. NAVEGACIÓN POR CAPÍTULOS Y PAGINACIÓN
     // =========================================================================
-    function switchChapter(num) {
+    function switchChapter(num, shouldScroll = true) {
       const totalChapters = 7;
       if (num < 1 || num > totalChapters) return;
       currentChapter = num;
@@ -1576,11 +1591,19 @@
       if (prevBtn) prevBtn.disabled = (num === 1);
       if (nextBtn) nextBtn.disabled = (num === totalChapters);
 
-      // Desplazar suavemente hacia la barra de navegación
-      const navEl = document.getElementById('chapter-nav');
-      if (navEl) {
-        const y = navEl.getBoundingClientRect().top + window.scrollY - 125;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      // Subir automáticamente al inicio del capítulo tras recalcular el alto de la página
+      if (shouldScroll) {
+        requestAnimationFrame(() => {
+          const headerEl = document.querySelector('header');
+          const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 125;
+          const targetEl = document.getElementById('chapter-nav') || activePanel;
+          if (targetEl) {
+            const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+            window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
       }
     }
 
@@ -1638,8 +1661,9 @@
 
     // Capítulo 6: Simulador de Prompt (Novato -> Gurú)
     function setPromptStep(step) {
-      const steps = PERSONA_DATA[currentPersona].simSteps;
-      const item = steps[step - 1];
+      const personaObj = PERSONA_DATA[currentPersona];
+      if (!personaObj) return;
+      const item = personaObj.simSteps[step - 1];
       if (!item) return;
 
       document.getElementById('sim-prompt-text').textContent = item.prompt;
@@ -1770,7 +1794,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       setPersona('leisure', false);
       selectTimelineNode(0);
-      switchChapter(1);
+      switchChapter(1, false);
       handleScrollVisibility();
     });
   </script>
